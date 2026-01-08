@@ -1,0 +1,572 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Container */
+.container {
+    max-width: 1050px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px 40px;
+    text-align: center;
+    position: relative;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.subtitle {
+    font-size: 1.1em;
+    opacity: 0.95;
+    font-weight: 300;
+}
+
+.home-link {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 1em;
+    padding: 8px 15px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.home-link:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateX(-3px);
+}
+
+/* Search Bar */
+.search-container {
+    padding: 30px 40px;
+    background: #f8f9fa;
+    border-bottom: 2px solid #e9ecef;
+}
+
+#searchBar {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1em;
+    border: 2px solid #dee2e6;
+    border-radius: 50px;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+#searchBar:focus {
+    border-color: #667eea;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+}
+
+/* Main Content */
+main {
+    padding: 40px;
+}
+
+.topics-list h2 {
+    color: #667eea;
+    margin-bottom: 30px;
+    font-size: 1.8em;
+    text-align: center;
+}
+
+/* Topic Cards */
+.topic-card {
+    margin-bottom: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 2px solid #e9ecef;
+    background: white;
+}
+
+.topic-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.15);
+    border-color: #667eea;
+}
+
+.topic-card a {
+    display: flex;
+    padding: 25px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.topic-number {
+    font-size: 2em;
+    font-weight: bold;
+    color: #667eea;
+    margin-right: 20px;
+    min-width: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.topic-content h3 {
+    color: #2d3748;
+    margin-bottom: 8px;
+    font-size: 1.4em;
+}
+
+.topic-content p {
+    color: #718096;
+    font-size: 0.95em;
+}
+
+/* Topic Content Pages */
+.topic-content {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.topic-content h2 {
+    color: #667eea;
+    font-size: 2.2em;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #667eea;
+}
+
+.topic-content h3 {
+    color: #2d3748;
+    font-size: 1.6em;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.topic-content h4 {
+    color: #4a5568;
+    font-size: 1.2em;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.topic-content p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.topic-content ul {
+    margin-left: 25px;
+    margin-bottom: 20px;
+}
+
+.topic-content ul li {
+    margin-bottom: 10px;
+}
+
+.topic-content section {
+    margin-bottom: 40px;
+}
+
+/* Code Styling */
+code {
+    display: block;
+    background: #2d3748;
+    color: #68d391;
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.95em;
+    margin: 10px 0;
+    overflow-x: auto;
+    border-left: 4px solid #667eea;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    line-height: 1.6;
+}
+
+/* Info Box */
+.info-box {
+    background: #e6f7ff;
+    border-left: 4px solid #1890ff;
+    padding: 15px 20px;
+    margin: 20px 0;
+    border-radius: 5px;
+}
+
+.info-box strong {
+    color: #1890ff;
+}
+
+/* Tables */
+.table-container {
+    overflow-x: auto;
+    margin: 20px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+tbody tr:hover {
+    background: #f8f9fa;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Navigation Buttons */
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 40px;
+    background: #f8f9fa;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    flex: 1;
+    text-align: center;
+    min-width: 200px;
+}
+
+.nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.nav-btn.prev {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.nav-btn.next {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* Footer */
+footer {
+    background: #2d3748;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+}
+
+/* Links */
+a {
+    color: #667eea;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #764ba2;
+}
+
+.topic-content a {
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+}
+
+.topic-content a:hover {
+    border-bottom: 2px solid #667eea;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        border-radius: 10px;
+    }
+
+    header {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 1.8em;
+    }
+
+    .subtitle {
+        font-size: 0.9em;
+    }
+
+    .home-link {
+        position: static;
+        display: inline-block;
+        margin-bottom: 15px;
+    }
+
+    .search-container {
+        padding: 20px;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .topic-card a {
+        padding: 15px;
+    }
+
+    .topic-number {
+        font-size: 1.5em;
+        min-width: 50px;
+    }
+
+    .topic-content h2 {
+        font-size: 1.6em;
+    }
+
+    .topic-content h3 {
+        font-size: 1.3em;
+    }
+
+    .navigation {
+        padding: 20px;
+        flex-direction: column;
+    }
+
+    .nav-btn {
+        width: 100%;
+        min-width: auto;
+    }
+
+    table {
+        font-size: 0.85em;
+    }
+
+    th, td {
+        padding: 8px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.5em;
+    }
+
+    .topic-content h2 {
+        font-size: 1.4em;
+    }
+
+    code {
+        font-size: 0.85em;
+        padding: 10px 15px;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Selection Color */
+::selection {
+    background: #667eea;
+    color: white;
+}
+
+/* Hidden Class for Search */
+.hidden {
+    display: none !important;
+}
+
+/* Collapsible Section Styles */
+.section-header {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.section-header:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.section-header h3 {
+    margin: 0;
+    font-size: 1.3em;
+    color: white;
+}
+
+.collapse-icon {
+    font-size: 1.5em;
+    transition: transform 0.3s ease;
+    font-weight: bold;
+}
+
+.section-header.active .collapse-icon {
+    transform: rotate(180deg);
+}
+
+.section-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 20px;
+}
+
+.section-content.active {
+    max-height: 10000px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.collapsible-section {
+    margin-bottom: 15px;
+}
+
+/* Expand/Collapse All Button */
+.expand-collapse-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 1.5em;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.expand-collapse-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.expand-collapse-btn:active {
+    transform: scale(0.95);
+}
+
+/* Back to Index Button */
+.back-to-index-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 1.8em;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.back-to-index-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.back-to-index-btn:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 768px) {
+    .expand-collapse-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2em;
+        top: 15px;
+        right: 15px;
+    }
+    
+    .back-to-index-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5em;
+        bottom: 15px;
+        right: 15px;
+    }
+}

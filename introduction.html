@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to Python - Python Learning Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="expandCollapseBtn" class="expand-collapse-btn" onclick="toggleAllSections()" title="Expand All">▼</button>
+    <a href="index.html" class="back-to-index-btn" title="Back to Index">🏠</a>
+    
+    <div class="container">
+        <header>
+            <h1>🐍 Python Learning Hub</h1>
+        </header>
+
+        <main class="topic-content">
+            <h2>Introduction to Python</h2>
+            
+            <section id="what-is-python">
+                <h3>What is Python?</h3>
+                <p>Python is a simple programming language created by Guido van Rossum. It was first released in 1991. Now it is one of the most popular programming languages in the world.</p>
+                
+                <p><strong>Key Features of Python:</strong></p>
+                <ul>
+                    <li><strong>Easy to Learn:</strong> Python has simple words and rules. Good for beginners</li>
+                    <li><strong>Interpreted Language:</strong> Code runs line by line. Easy to find and fix errors</li>
+                    <li><strong>Dynamically Typed:</strong> No need to tell variable type. Python knows it automatically</li>
+                    <li><strong>Object-Oriented:</strong> Supports classes, objects, and inheritance</li>
+                    <li><strong>Many Libraries:</strong> Has many ready-made tools and packages</li>
+                    <li><strong>Cross-Platform:</strong> Works on Windows, macOS, Linux, and more</li>
+                    <li><strong>Versatile:</strong> Can be used for websites, data analysis, AI/ML, automation, and more</li>
+                </ul>
+            </section>
+
+            <section id="zen-philosophy">
+                <h3>Python Philosophy - The Zen of Python</h3>
+                <p>Python follows some important rules. You can see them by running:</p>
+                <code>import this</code>
+                <p>Some key rules are:</p>
+                <ul>
+                    <li>Beautiful is better than ugly</li>
+                    <li>Clear is better than hidden</li>
+                    <li>Simple is better than complex</li>
+                    <li>Code should be easy to read</li>
+                </ul>
+            </section>
+
+            <section id="version-history">
+                <h3>Python Version History</h3>
+                <p>Python has changed a lot since it started. Here is the history of Python versions:</p>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Version</th>
+                                <th>Year</th>
+                                <th>What's New</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Python 0.9.0</td>
+                                <td>1991</td>
+                                <td>First official release with classes, exceptions, functions, and modules</td>
+                            </tr>
+                            <tr>
+                                <td>Python 1.0</td>
+                                <td>1994</td>
+                                <td>Lambda, map, filter, reduce functions introduced</td>
+                            </tr>
+                            <tr>
+                                <td>Python 2.0</td>
+                                <td>2000</td>
+                                <td>List comprehensions, garbage collection, Unicode support</td>
+                            </tr>
+                            <tr>
+                                <td>Python 2.7</td>
+                                <td>2010</td>
+                                <td>Final 2.x release with backported features from 3.x</td>
+                            </tr>
+                            <tr>
+                                <td>Python 3.0</td>
+                                <td>2008</td>
+                                <td>Major overhaul: print function, better Unicode, removed old features</td>
+                            </tr>
+                            <tr>
+                                <td>Python 3.5</td>
+                                <td>2015</td>
+                                <td>Async/await syntax, type hints, matrix multiplication operator</td>
+                            </tr>
+                            <tr>
+                                <td>Python 3.6</td>
+                                <td>2016</td>
+                                <td>F-strings, underscores in numeric literals, async generators</td>
+                            </tr>
+                            <tr>
+                                <td>Python 3.7</td>
+                                <td>2018</td>
+                                <td>Data classes, guaranteed dictionary order, breakpoint() function</td>
+                            </tr>
+                            <tr>
+                                <td>Python 3.8</td>
+                                <td>2019</td>
+                                <td>Walrus operator (:=), positional-only parameters</td>
+                            </tr>
+                            <tr>
+                                <td>Python 3.9</td>
+                                <td>2020</td>
+                                <td>Dictionary merge operators, type hinting improvements</td>
+                            </tr>
+                            <tr>
+                                <td>Python 3.10</td>
+                                <td>2021</td>
+                                <td>Structural pattern matching (match-case), better error messages</td>
+                            </tr>
+                            <tr>
+                                <td>Python 3.11</td>
+                                <td>2022</td>
+                                <td>Faster performance (10-60%), better error locations</td>
+                            </tr>
+                            <tr>
+                                <td>Python 3.12</td>
+                                <td>2023</td>
+                                <td>Improved f-strings, per-interpreter GIL, type parameter syntax</td>
+                            </tr>
+                            <tr>
+                                <td>Python 3.13</td>
+                                <td>2024</td>
+                                <td>Experimental free-threaded mode, JIT compiler improvements</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h3>Getting Started with Python</h3>
+                <p>To check your Python version, open a terminal or command prompt and type:</p>
+                <code>python --version</code>
+                <p>or</p>
+                <code>python3 --version</code>
+                
+                <p class="info-box">
+                    <strong>💡 Note:</strong> Python 2 is very old (stopped in 2020). Always use Python 3 for new projects.
+                </p>
+            </section>
+
+            <section>
+                <h3>Your First Python Program</h3>
+                <p>Let's write the classic "Hello, World!" program:</p>
+                <code>print("Hello, World!")</code>
+                <p>Save this in a file named <strong>hello.py</strong> and run it:</p>
+                <code>python hello.py</code>
+            </section>
+
+            <section id="characteristics">
+                <h3>Python Characteristics (Interview Important)</h3>
+                <ul>
+                    <li><strong>Interpreted:</strong> Python runs code line by line. No need to compile first</li>
+                    <li><strong>High-Level Language:</strong> Python handles difficult things like memory automatically</li>
+                    <li><strong>Dynamically Typed:</strong> Python knows variable types automatically while running</li>
+                    <li><strong>Strongly Typed:</strong> Cannot mix different types without converting. Example: cannot add number + text directly</li>
+                    <li><strong>Case-Sensitive:</strong> 'Variable' and 'variable' are different names</li>
+                    <li><strong>Object-Oriented:</strong> Everything in Python is an object (numbers, text, functions, etc.)</li>
+                    <li><strong>Platform-Independent:</strong> Write code once, run on any computer (Windows, Mac, Linux)</li>
+                    <li><strong>Free and Open Source:</strong> Python is free to use. Anyone can download and use it</li>
+                    <li><strong>Extensible:</strong> Can connect with C/C++ code</li>
+                    <li><strong>Embeddable:</strong> Python code can be used inside other programs</li>
+                </ul>
+            </section>
+
+            <section id="advantages">
+                <h3>Advantages of Python</h3>
+                <ul>
+                    <li>✅ <strong>Easy to Learn & Read:</strong> Simple words like English</li>
+                    <li>✅ <strong>High Productivity:</strong> Write less code, do more work</li>
+                    <li>✅ <strong>Large Community:</strong> Many people to help you. Many learning materials available</li>
+                    <li>✅ <strong>Rich Libraries:</strong> More than 300,000 ready-made tools on PyPI</li>
+                    <li>✅ <strong>Rapid Development:</strong> Build programs quickly</li>
+                    <li>✅ <strong>Cross-Platform:</strong> Works on Windows, Linux, macOS, etc.</li>
+                    <li>✅ <strong>Integration:</strong> Can work with Java, C, C++, .NET</li>
+                    <li>✅ <strong>GUI Programming:</strong> Can create window programs using Tkinter, PyQt, Kivy, etc.</li>
+                    <li>✅ <strong>Database Connectivity:</strong> Easy to connect with databases</li>
+                </ul>
+            </section>
+
+            <section id="disadvantages">
+                <h3>Disadvantages of Python</h3>
+                <ul>
+                    <li>❌ <strong>Slow Speed:</strong> Slower than C/C++, Java</li>
+                    <li>❌ <strong>Uses More Memory:</strong> Python uses more computer memory than other languages</li>
+                    <li>❌ <strong>Mobile Development:</strong> Not commonly used for mobile apps</li>
+                    <li>❌ <strong>Runtime Errors:</strong> Some errors are found only when program runs</li>
+                    <li>❌ <strong>GIL Limitation:</strong> Cannot use multiple threads very well (technical limitation)</li>
+                    <li>❌ <strong>Not Good for Games:</strong> Too slow for games with heavy graphics</li>
+                </ul>
+            </section>
+
+            <section id="applications">
+                <h3>Applications of Python</h3>
+                <ul>
+                    <li>🌐 <strong>Web Development:</strong> Django, Flask, FastAPI, Pyramid</li>
+                    <li>📊 <strong>Data Science & Analytics:</strong> Pandas, NumPy, Matplotlib, Seaborn</li>
+                    <li>🤖 <strong>Machine Learning & AI:</strong> TensorFlow, PyTorch, Scikit-learn, Keras</li>
+                    <li>🔬 <strong>Scientific Computing:</strong> SciPy, SymPy, Biopython</li>
+                    <li>🤖 <strong>Automation & Scripting:</strong> System administration, DevOps, testing</li>
+                    <li>🎮 <strong>Game Development:</strong> Pygame, Panda3D</li>
+                    <li>🖥️ <strong>Desktop GUI Applications:</strong> Tkinter, PyQt, Kivy</li>
+                    <li>🌐 <strong>Network Programming:</strong> Socket programming, Twisted, asyncio</li>
+                    <li>🔐 <strong>Cybersecurity:</strong> Penetration testing, security analysis</li>
+                    <li>💰 <strong>FinTech:</strong> Trading algorithms, risk analysis</li>
+                </ul>
+            </section>
+
+            <section>
+                <h3>Python vs Other Languages</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Python</th>
+                                <th>Java</th>
+                                <th>C++</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Type</strong></td>
+                                <td>Interpreted</td>
+                                <td>Compiled</td>
+                                <td>Compiled</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Typing</strong></td>
+                                <td>Dynamic</td>
+                                <td>Static</td>
+                                <td>Static</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Speed</strong></td>
+                                <td>Slower</td>
+                                <td>Fast</td>
+                                <td>Very Fast</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Syntax</strong></td>
+                                <td>Simple, Readable</td>
+                                <td>Verbose</td>
+                                <td>Complex</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Memory</strong></td>
+                                <td>Automatic (GC)</td>
+                                <td>Automatic (GC)</td>
+                                <td>Manual</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Learning Curve</strong></td>
+                                <td>Easy</td>
+                                <td>Moderate</td>
+                                <td>Difficult</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="identifiers-naming">
+                <h3>Python Identifiers & Naming Rules</h3>
+                <p><strong>Identifiers:</strong> Names we give to variables, functions, classes, etc.</p>
+                
+                <h4>Rules for Names:</h4>
+                <ul>
+                    <li>Must start with a letter (A-Z, a-z) or underscore (_)</li>
+                    <li>Can have letters, numbers (0-9), and underscore (_)</li>
+                    <li>Cannot start with a number</li>
+                    <li>Cannot use Python keywords (like if, for, while, etc.)</li>
+                    <li>Case-sensitive (name and Name are different)</li>
+                </ul>
+                
+                <h4>Naming Standards (PEP 8):</h4>
+                <ul>
+                    <li><strong>Variables & Functions:</strong> use small letters with underscore (example: my_variable)</li>
+                    <li><strong>Classes:</strong> Start each word with capital letter (example: MyClass)</li>
+                    <li><strong>Constants:</strong> Use all CAPITAL letters (example: MAX_SIZE)</li>
+                    <li><strong>Private:</strong> Start with one underscore (example: _private_var)</li>
+                    <li><strong>Strongly Private:</strong> Start with two underscores (example: __very_private)</li>
+                    <li><strong>Magic Methods:</strong> Start and end with two underscores (example: __init__)</li>
+                </ul>
+                
+                <code># Valid Examples
+my_variable = 10
+_private_var = 20
+MyClass = "Class"
+MAX_SIZE = 100
+
+# Invalid Examples
+2variable = 10  # Cannot start with digit
+my-variable = 10  # Hyphen not allowed
+class = 10  # 'class' is a keyword</code>
+            </section>
+
+            <section id="keywords">
+                <h3>Python Keywords</h3>
+                <p>Keywords are special words in Python. You cannot use them as variable names.</p>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Control Flow</th>
+                                <th>Boolean & None</th>
+                                <th>Exception</th>
+                                <th>Others</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>if, elif, else</td>
+                                <td>True, False, None</td>
+                                <td>try, except, finally</td>
+                                <td>import, from, as</td>
+                            </tr>
+                            <tr>
+                                <td>for, while, break</td>
+                                <td>and, or, not</td>
+                                <td>raise, assert</td>
+                                <td>def, class, lambda</td>
+                            </tr>
+                            <tr>
+                                <td>continue, pass</td>
+                                <td>is, in</td>
+                                <td></td>
+                                <td>return, yield, global</td>
+                            </tr>
+                            <tr>
+                                <td>with</td>
+                                <td></td>
+                                <td></td>
+                                <td>nonlocal, del, async, await</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <p>To get all keywords programmatically:</p>
+                <code>import keyword
+print(keyword.kwlist)
+print(len(keyword.kwlist))  # 35 keywords in Python 3.x</code>
+            </section>
+
+            <section id="comments">
+                <h3>Comments in Python</h3>
+                <p>Comments are notes to explain code. Python ignores comments when running.</p>
+                
+                <h4>Single-line Comments:</h4>
+                <code># This is a single-line comment
+x = 10  # Inline comment</code>
+                
+                <h4>Multi-line Comments:</h4>
+                <code># Method 1: Multiple single-line comments
+# This is line 1
+# This is line 2
+# This is line 3
+
+# Method 2: Triple quotes (docstring)
+"""
+This is a multi-line comment
+using triple double quotes
+"""
+
+'''
+This is a multi-line comment
+using triple single quotes
+'''</code>
+            </section>
+
+            <section id="indentation">
+                <h3>Indentation in Python</h3>
+                <p>Python uses spaces at the start of lines to show code blocks. Other languages use { } but Python uses spaces.</p>
+                
+                <p class="info-box">
+                    <strong>💡 Important:</strong> Spaces are required in Python! Use 4 spaces for each level (standard rule).
+                </p>
+                
+                <code># Correct Indentation
+if True:
+    print("Correct")
+    if False:
+        print("Nested")
+
+# Incorrect - IndentationError
+if True:
+print("Error")  # This will raise IndentationError</code>
+            </section>
+
+            <section id="data-types">
+                <h3>Python Data Types (Interview Critical)</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Type</th>
+                                <th>Example</th>
+                                <th>Mutable?</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Numeric</strong></td>
+                                <td>int, float, complex</td>
+                                <td>10, 3.14, 2+3j</td>
+                                <td>❌</td>
+                            </tr>
+                            <tr>
+                                <td><strong>String</strong></td>
+                                <td>str</td>
+                                <td>"Hello", 'Python'</td>
+                                <td>❌</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sequence</strong></td>
+                                <td>list, tuple, range</td>
+                                <td>[1,2,3], (1,2,3), range(5)</td>
+                                <td>✅ (list only)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Binary</strong></td>
+                                <td>bytes, bytearray</td>
+                                <td>b"hello", bytearray(5)</td>
+                                <td>✅ (bytearray only)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mapping</strong></td>
+                                <td>dict</td>
+                                <td>{"key": "value"}</td>
+                                <td>✅</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Set</strong></td>
+                                <td>set, frozenset</td>
+                                <td>{1,2,3}, frozenset({1,2})</td>
+                                <td>✅ (set only)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Boolean</strong></td>
+                                <td>bool</td>
+                                <td>True, False</td>
+                                <td>❌</td>
+                            </tr>
+                            <tr>
+                                <td><strong>None</strong></td>
+                                <td>NoneType</td>
+                                <td>None</td>
+                                <td>❌</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <code># Checking data type
+x = 10
+print(type(x))  # &lt;class 'int'&gt;
+
+# Checking instance
+print(isinstance(x, int))  # True</code>
+            </section>
+
+            <section id="type-conversion">
+                <h3>Type Conversion/Casting</h3>
+                <p><strong>Automatic Conversion:</strong> Python changes types automatically</p>
+                <code>x = 10      # int
+y = 3.14    # float
+z = x + y   # z is float (13.14) - automatic conversion</code>
+                
+                <p><strong>Manual Conversion:</strong> We convert types ourselves using functions</p>
+                <code># String to Integer
+num = int("123")      # 123
+
+# Integer to String
+text = str(123)       # "123"
+
+# String to Float
+pi = float("3.14")    # 3.14
+
+# String to List
+chars = list("hello") # ['h', 'e', 'l', 'l', 'o']
+
+# List to Tuple
+t = tuple([1, 2, 3])  # (1, 2, 3)
+
+# List to Set (removes duplicates)
+s = set([1, 2, 2, 3]) # {1, 2, 3}</code>
+            </section>
+
+            <section id="input-output">
+                <h3>Input & Output in Python</h3>
+                <h4>Input Function:</h4>
+                <code># input() always returns string
+name = input("Enter your name: ")
+print("Hello, " + name)
+
+# Convert input to integer
+age = int(input("Enter your age: "))
+print("You are", age, "years old")</code>
+                
+                <h4>Output Function:</h4>
+                <code># Basic print
+print("Hello, World!")
+
+# Multiple arguments
+print("Python", "is", "awesome")  # Python is awesome
+
+# Custom separator
+print("A", "B", "C", sep="-")  # A-B-C
+
+# Custom end character
+print("Hello", end=" ")
+print("World")  # Hello World
+
+# String formatting
+name = "Python"
+version = 3.11
+print(f"{name} version {version}")  # Python version 3.11</code>
+            </section>
+
+            <section id="operators">
+                <h3>Python Operators</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Operators</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Arithmetic</strong></td>
+                                <td>+, -, *, /, //, %, **</td>
+                                <td>10 + 5 = 15, 10 ** 2 = 100</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Comparison</strong></td>
+                                <td>==, !=, &gt;, &lt;, &gt;=, &lt;=</td>
+                                <td>10 &gt; 5 returns True</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Logical</strong></td>
+                                <td>and, or, not</td>
+                                <td>True and False returns False</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Assignment</strong></td>
+                                <td>=, +=, -=, *=, /=, //=, %=, **=</td>
+                                <td>x += 5 (same as x = x + 5)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Identity</strong></td>
+                                <td>is, is not</td>
+                                <td>x is y (checks same object)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Membership</strong></td>
+                                <td>in, not in</td>
+                                <td>'a' in 'apple' returns True</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bitwise</strong></td>
+                                <td>&amp;, |, ^, ~, &lt;&lt;, &gt;&gt;</td>
+                                <td>5 &amp; 3 = 1 (binary AND)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <code># Important Operators Examples
+# Floor Division
+print(10 // 3)   # 3 (integer division)
+
+# Modulus
+print(10 % 3)    # 1 (remainder)
+
+# Exponentiation
+print(2 ** 3)    # 8 (2^3)
+
+# Identity vs Equality
+a = [1, 2, 3]
+b = [1, 2, 3]
+print(a == b)    # True (same values)
+print(a is b)    # False (different objects)
+
+# Walrus Operator (Python 3.8+)
+if (n := len([1, 2, 3])) &gt; 2:
+    print(f"List length is {n}")</code>
+            </section>
+
+            <section id="pep">
+                <h3>PEP (Python Enhancement Proposals)</h3>
+                <p>PEPs are documents that explain Python rules and new features.</p>
+                
+                <h4>Important PEPs for Interviews:</h4>
+                <ul>
+                    <li><strong>PEP 8:</strong> Style Guide for Python Code (coding standards)</li>
+                    <li><strong>PEP 20:</strong> The Zen of Python (design principles)</li>
+                    <li><strong>PEP 257:</strong> Docstring Conventions</li>
+                    <li><strong>PEP 484:</strong> Type Hints</li>
+                    <li><strong>PEP 3107:</strong> Function Annotations</li>
+                    <li><strong>PEP 572:</strong> Walrus Operator (:=)</li>
+                    <li><strong>PEP 636:</strong> Structural Pattern Matching</li>
+                </ul>
+            </section>
+
+            <section>
+                <h3>How Python Code is Executed</h3>
+                <ol>
+                    <li><strong>Source Code (.py):</strong> You write Python code</li>
+                    <li><strong>Compilation:</strong> Python compiles source code to bytecode (.pyc files)</li>
+                    <li><strong>Bytecode:</strong> Platform-independent intermediate code stored in __pycache__</li>
+                    <li><strong>Python Virtual Machine (PVM):</strong> Interprets and executes bytecode</li>
+                    <li><strong>Execution:</strong> Program runs and produces output</li>
+                </ol>
+                
+                <p class="info-box">
+                    <strong>💡 Note:</strong> .pyc files are saved compiled files. They make Python run faster next time. You can delete __pycache__ folder to create them again.
+                </p>
+            </section>
+
+            <section id="memory-management">
+                <h3>Python Memory Management</h3>
+                <h4>Key Concepts:</h4>
+                <ul>
+                    <li><strong>Private Heap:</strong> Python stores all objects in a special memory area</li>
+                    <li><strong>Reference Counting:</strong> Python counts how many times an object is used</li>
+                    <li><strong>Garbage Collection:</strong> Python automatically removes unused objects from memory</li>
+                    <li><strong>Memory Pools:</strong> Python uses separate memory areas for different types of objects</li>
+                </ul>
+                
+                <code># Reference counting example
+import sys
+
+a = [1, 2, 3]
+print(sys.getrefcount(a))  # Shows reference count
+
+b = a  # Creates another reference
+print(sys.getrefcount(a))  # Count increases</code>
+                
+                <h4>Garbage Collection:</h4>
+                <code>import gc
+
+# Get garbage collection stats
+print(gc.get_count())
+
+# Manually trigger garbage collection
+gc.collect()
+
+# Disable/Enable garbage collection
+gc.disable()
+gc.enable()</code>
+            </section>
+
+            <section id="gil">
+                <h3>Global Interpreter Lock (GIL)</h3>
+                <p>GIL is a lock that allows only one thread to run Python code at a time.</p>
+                
+                <h4>Key Points for Interviews:</h4>
+                <ul>
+                    <li>Only one thread can run Python code at one time</li>
+                    <li>Affects programs that do heavy calculations</li>
+                    <li>For heavy calculations, use multiprocessing (not threading)</li>
+                    <li>GIL exists to protect Python memory</li>
+                    <li>Some operations (like file reading, NumPy) can release GIL</li>
+                </ul>
+                
+                <p class="info-box">
+                    <strong>💡 Interview Tip:</strong> For heavy calculations, use multiprocessing. For file/network operations, threading is good.
+                </p>
+            </section>
+
+            <section id="mutable-immutable">
+                <h3>Mutable vs Immutable Objects</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Immutable (Cannot be changed)</th>
+                                <th>Mutable (Can be changed)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>int, float, complex</td>
+                                <td>list</td>
+                            </tr>
+                            <tr>
+                                <td>str (strings)</td>
+                                <td>dict</td>
+                            </tr>
+                            <tr>
+                                <td>tuple</td>
+                                <td>set</td>
+                            </tr>
+                            <tr>
+                                <td>frozenset</td>
+                                <td>bytearray</td>
+                            </tr>
+                            <tr>
+                                <td>bool, bytes</td>
+                                <td>user-defined classes (by default)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <code># Immutable Example (String)
+s = "hello"
+s[0] = "H"  # Error: Cannot change string
+s = "Hello"  # This creates a NEW object
+
+# Mutable Example (List)
+lst = [1, 2, 3]
+lst[0] = 10  # Works fine - can change list
+print(lst)   # [10, 2, 3] - Same object is modified</code>
+            </section>
+
+            <section id="dynamic-typing">
+                <h3>Python is Dynamically Typed</h3>
+                <code># No need to tell type
+x = 10          # x is int
+print(type(x))  # &lt;class 'int'&gt;
+
+x = "Hello"     # Now x is str (allowed!)
+print(type(x))  # &lt;class 'str'&gt;
+
+# Type hints (Python 3.5+) - only for information
+def greet(name: str) -> str:
+    return f"Hello, {name}"
+
+# Type hints don't force types when running
+print(greet(123))  # Still works, prints "Hello, 123"</code>
+            </section>
+
+            <section id="interview-tips">
+                <h3>Interview Quick Tips</h3>
+                <ul>
+                    <li>✅ Python is an <strong>interpreted</strong> language (no separate compilation step needed)</li>
+                    <li>✅ Python is <strong>dynamically typed</strong> but <strong>strongly typed</strong></li>
+                    <li>✅ Indentation is <strong>mandatory</strong>, not optional (usually 4 spaces)</li>
+                    <li>✅ Everything in Python is an <strong>object</strong></li>
+                    <li>✅ <strong>Pass by reference</strong> - but immutable objects behave like pass by value</li>
+                    <li>✅ Python uses <strong>duck typing</strong>: "If it walks like a duck and quacks like a duck, it's a duck"</li>
+                    <li>✅ <strong>\_\_name\_\_ == "\_\_main\_\_"</strong> - checks if script is run directly or imported</li>
+                    <li>✅ Use <strong>virtual environments</strong> to isolate project dependencies</li>
+                    <li>✅ <strong>pip</strong> is the package installer for Python</li>
+                    <li>✅ <strong>PyPI</strong> (Python Package Index) hosts 300,000+ packages</li>
+                </ul>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <a href="index.html" class="nav-btn prev">← Back to Index</a>
+            <a href="virtual-environments.html" class="nav-btn next">Next: Virtual Environments →</a>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Python Learning Hub | Made with ❤️ for Python learners</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

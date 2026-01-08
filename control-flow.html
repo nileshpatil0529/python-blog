@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Control Flow - Python Learning Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="expandCollapseBtn" class="expand-collapse-btn" onclick="toggleAllSections()" title="Expand All">▼</button>
+    <a href="index.html" class="back-to-index-btn" title="Back to Index">🏠</a>
+    
+    <div class="container">
+        <header>
+            <h1>🐍 Python Learning Hub</h1>
+        </header>
+
+        <main class="topic-content">
+            <h2>Python Control Flow</h2>
+            
+            <section id="what-is-control-flow">
+                <h3>What is Control Flow?</h3>
+                <p>Control flow is the order in which the program runs. By default, Python runs code from top to bottom. Control flow statements let us change this order and make decisions in our code.</p>
+                
+                <p><strong>Types of Control Flow:</strong></p>
+                <ul>
+                    <li><strong>Conditional Statements:</strong> Make decisions (if, elif, else)</li>
+                    <li><strong>Loops:</strong> Repeat code multiple times (for, while)</li>
+                    <li><strong>Control Keywords:</strong> Change loop behavior (break, continue, pass)</li>
+                </ul>
+            </section>
+
+            <section id="conditional-statements">
+                <h3>Conditional Statements</h3>
+                <p>Conditional statements allow you to run different code based on conditions. They help make decisions in your program.</p>
+            </section>
+
+            <section id="if-statement">
+                <h3>1. If Statement</h3>
+                <p>The <strong>if</strong> statement runs code only if a condition is True.</p>
+                
+                <h4>Syntax:</h4>
+                <code>if condition:
+    # code to run if condition is True</code>
+                
+                <h4>Example:</h4>
+                <code># Simple if statement
+age = 18
+
+if age >= 18:
+    print("You are an adult")
+    print("You can vote")
+
+# Output: You are an adult
+#         You can vote</code>
+
+                <code># Another example
+temperature = 35
+
+if temperature > 30:
+    print("It's hot outside!")
+
+# Output: It's hot outside!</code>
+            </section>
+
+            <section id="if-else-statement">
+                <h3>2. If-Else Statement</h3>
+                <p>The <strong>else</strong> statement runs code when the if condition is False.</p>
+                
+                <h4>Syntax:</h4>
+                <code>if condition:
+    # code if condition is True
+else:
+    # code if condition is False</code>
+                
+                <h4>Example:</h4>
+                <code># If-else example
+age = 15
+
+if age >= 18:
+    print("You can vote")
+else:
+    print("You cannot vote yet")
+    
+# Output: You cannot vote yet</code>
+
+                <code># Check even or odd
+number = 7
+
+if number % 2 == 0:
+    print(f"{number} is even")
+else:
+    print(f"{number} is odd")
+    
+# Output: 7 is odd</code>
+
+                <code># Check pass or fail
+marks = 45
+
+if marks >= 50:
+    print("Pass")
+else:
+    print("Fail")
+    
+# Output: Fail</code>
+            </section>
+
+            <section id="if-elif-else-statement">
+                <h3>3. If-Elif-Else Statement</h3>
+                <p>Use <strong>elif</strong> (else if) to check multiple conditions one by one.</p>
+                
+                <h4>Syntax:</h4>
+                <code>if condition1:
+    # code if condition1 is True
+elif condition2:
+    # code if condition2 is True
+elif condition3:
+    # code if condition3 is True
+else:
+    # code if all conditions are False</code>
+                
+                <h4>Example:</h4>
+                <code># Grade system
+marks = 85
+
+if marks >= 90:
+    print("Grade: A+")
+elif marks >= 80:
+    print("Grade: A")
+elif marks >= 70:
+    print("Grade: B")
+elif marks >= 60:
+    print("Grade: C")
+elif marks >= 50:
+    print("Grade: D")
+else:
+    print("Grade: F (Fail)")
+    
+# Output: Grade: A</code>
+
+                <code># Traffic light system
+light = "yellow"
+
+if light == "red":
+    print("Stop!")
+elif light == "yellow":
+    print("Slow down")
+elif light == "green":
+    print("Go")
+else:
+    print("Invalid light color")
+    
+# Output: Slow down</code>
+
+                <code># Temperature categories
+temp = 25
+
+if temp > 35:
+    print("Very Hot")
+elif temp > 25:
+    print("Hot")
+elif temp > 15:
+    print("Warm")
+elif temp > 5:
+    print("Cold")
+else:
+    print("Very Cold")
+    
+# Output: Warm</code>
+            </section>
+
+            <section id="nested-if">
+                <h3>4. Nested If Statements</h3>
+                <p>You can put if statements inside other if statements. This is called nesting.</p>
+                
+                <h4>Example:</h4>
+                <code># Check voting eligibility with citizenship
+age = 20
+is_citizen = True
+
+if age >= 18:
+    if is_citizen:
+        print("You can vote")
+    else:
+        print("You must be a citizen to vote")
+else:
+    print("You must be 18 or older to vote")
+    
+# Output: You can vote</code>
+
+                <code># Login system
+username = "admin"
+password = "12345"
+
+if username == "admin":
+    if password == "12345":
+        print("Login successful")
+    else:
+        print("Wrong password")
+else:
+    print("Wrong username")
+    
+# Output: Login successful</code>
+
+                <code># Number checking (positive/negative and even/odd)
+num = 12
+
+if num > 0:
+    print("Positive number")
+    if num % 2 == 0:
+        print("And it is even")
+    else:
+        print("And it is odd")
+elif num < 0:
+    print("Negative number")
+else:
+    print("Zero")
+    
+# Output: Positive number
+#         And it is even</code>
+            </section>
+
+            <section id="ternary-operator">
+                <h3>5. Ternary Operator (Short If-Else)</h3>
+                <p>A shorter way to write simple if-else statements in one line.</p>
+                
+                <h4>Syntax:</h4>
+                <code>variable = value_if_true if condition else value_if_false</code>
+                
+                <h4>Example:</h4>
+                <code># Simple ternary operator
+age = 20
+status = "Adult" if age >= 18 else "Minor"
+print(status)
+# Output: Adult</code>
+
+                <code># Find maximum of two numbers
+a = 15
+b = 20
+max_num = a if a > b else b
+print(f"Maximum: {max_num}")
+# Output: Maximum: 20</code>
+
+                <code># Check even or odd
+num = 7
+result = "Even" if num % 2 == 0 else "Odd"
+print(result)
+# Output: Odd</code>
+
+                <code># Nested ternary (not recommended, hard to read)
+marks = 85
+grade = "A" if marks >= 90 else "B" if marks >= 80 else "C"
+print(grade)
+# Output: B</code>
+
+                <p class="info-box">
+                    <strong>💡 Tip:</strong> Use ternary operators only for simple conditions. For complex logic, use regular if-else statements for better readability.
+                </p>
+            </section>
+
+            <section id="match-case">
+                <h3>6. Match-Case Statement (Python 3.10+)</h3>
+                <p>The <strong>match-case</strong> statement is like switch-case in other languages. Added in Python 3.10.</p>
+                
+                <h4>Syntax:</h4>
+                <code>match variable:
+    case value1:
+        # code for value1
+    case value2:
+        # code for value2
+    case _:
+        # default case (optional)</code>
+                
+                <h4>Example:</h4>
+                <code># Simple match-case
+day = 3
+
+match day:
+    case 1:
+        print("Monday")
+    case 2:
+        print("Tuesday")
+    case 3:
+        print("Wednesday")
+    case 4:
+        print("Thursday")
+    case 5:
+        print("Friday")
+    case 6:
+        print("Saturday")
+    case 7:
+        print("Sunday")
+    case _:
+        print("Invalid day")
+        
+# Output: Wednesday</code>
+
+                <code># HTTP status codes
+status_code = 404
+
+match status_code:
+    case 200:
+        print("OK - Success")
+    case 404:
+        print("Not Found")
+    case 500:
+        print("Internal Server Error")
+    case _:
+        print("Unknown status code")
+        
+# Output: Not Found</code>
+
+                <code># Multiple values in one case
+command = "start"
+
+match command:
+    case "start" | "begin" | "run":
+        print("Starting the program...")
+    case "stop" | "end" | "quit":
+        print("Stopping the program...")
+    case "pause":
+        print("Pausing the program...")
+    case _:
+        print("Unknown command")
+        
+# Output: Starting the program...</code>
+            </section>
+
+            <section id="loops">
+                <h3>Loops in Python</h3>
+                <p>Loops allow you to run the same code multiple times. Python has two types of loops: <strong>for</strong> and <strong>while</strong>.</p>
+            </section>
+
+            <section id="for-loop">
+                <h3>1. For Loop</h3>
+                <p>The <strong>for</strong> loop is used to repeat code for each item in a sequence (list, tuple, string, etc.).</p>
+                
+                <h4>Syntax:</h4>
+                <code>for variable in sequence:
+    # code to repeat</code>
+                
+                <h4>Example - Loop through a list:</h4>
+                <code># Loop through list
+fruits = ["apple", "banana", "orange"]
+
+for fruit in fruits:
+    print(fruit)
+    
+# Output: apple
+#         banana
+#         orange</code>
+
+                <h4>Example - Loop through a string:</h4>
+                <code># Loop through string
+name = "Python"
+
+for letter in name:
+    print(letter)
+    
+# Output: P
+#         y
+#         t
+#         h
+#         o
+#         n</code>
+
+                <h4>Example - Loop through a dictionary:</h4>
+                <code># Loop through dictionary
+student = {"name": "John", "age": 20, "grade": "A"}
+
+# Loop through keys
+for key in student:
+    print(key)
+# Output: name, age, grade
+
+# Loop through values
+for value in student.values():
+    print(value)
+# Output: John, 20, A
+
+# Loop through key-value pairs
+for key, value in student.items():
+    print(f"{key}: {value}")
+# Output: name: John
+#         age: 20
+#         grade: A</code>
+            </section>
+
+            <section id="range-function">
+                <h3>2. Range Function</h3>
+                <p>The <strong>range()</strong> function creates a sequence of numbers. Very useful with for loops.</p>
+                
+                <h4>Syntax:</h4>
+                <code>range(stop)           # 0 to stop-1
+range(start, stop)    # start to stop-1
+range(start, stop, step)  # start to stop-1 with step</code>
+                
+                <h4>Examples:</h4>
+                <code># Print numbers 0 to 4
+for i in range(5):
+    print(i)
+# Output: 0, 1, 2, 3, 4</code>
+
+                <code># Print numbers 1 to 5
+for i in range(1, 6):
+    print(i)
+# Output: 1, 2, 3, 4, 5</code>
+
+                <code># Print even numbers from 0 to 10
+for i in range(0, 11, 2):
+    print(i)
+# Output: 0, 2, 4, 6, 8, 10</code>
+
+                <code># Print numbers in reverse
+for i in range(10, 0, -1):
+    print(i)
+# Output: 10, 9, 8, 7, 6, 5, 4, 3, 2, 1</code>
+
+                <code># Multiplication table
+num = 5
+for i in range(1, 11):
+    print(f"{num} x {i} = {num * i}")
+# Output: 5 x 1 = 5
+#         5 x 2 = 10
+#         ... and so on</code>
+            </section>
+
+            <section id="while-loop">
+                <h3>3. While Loop</h3>
+                <p>The <strong>while</strong> loop runs code as long as a condition is True.</p>
+                
+                <h4>Syntax:</h4>
+                <code>while condition:
+    # code to repeat
+    # update condition to avoid infinite loop</code>
+                
+                <h4>Examples:</h4>
+                <code># Print numbers 1 to 5
+count = 1
+
+while count <= 5:
+    print(count)
+    count += 1
+    
+# Output: 1, 2, 3, 4, 5</code>
+
+                <code># Sum of numbers until user enters 0
+total = 0
+
+while True:
+    num = int(input("Enter a number (0 to stop): "))
+    if num == 0:
+        break
+    total += num
+    
+print(f"Total sum: {total}")</code>
+
+                <code># Password checker
+password = ""
+attempts = 3
+
+while attempts > 0:
+    password = input("Enter password: ")
+    if password == "python123":
+        print("Access granted!")
+        break
+    else:
+        attempts -= 1
+        print(f"Wrong password. {attempts} attempts left")
+        
+if attempts == 0:
+    print("Account locked!")</code>
+
+                <code># Factorial calculation
+num = 5
+factorial = 1
+i = 1
+
+while i <= num:
+    factorial *= i
+    i += 1
+    
+print(f"Factorial of {num} is {factorial}")
+# Output: Factorial of 5 is 120</code>
+
+                <p class="info-box">
+                    <strong>⚠️ Warning:</strong> Always make sure the while loop condition becomes False at some point. Otherwise, you will create an infinite loop!
+                </p>
+            </section>
+
+            <section id="break-continue-pass">
+                <h3>4. Break, Continue, and Pass</h3>
+                <p>These keywords control how loops run.</p>
+                
+                <h4>Break Statement:</h4>
+                <p>The <strong>break</strong> statement stops the loop immediately.</p>
+                <code># Stop loop when number is found
+numbers = [1, 5, 8, 10, 15, 20]
+search = 10
+
+for num in numbers:
+    if num == search:
+        print(f"Found {search}!")
+        break
+    print(f"Checking {num}...")
+    
+# Output: Checking 1...
+#         Checking 5...
+#         Checking 8...
+#         Found 10!</code>
+
+                <code># Break out of while loop
+count = 1
+while count <= 10:
+    print(count)
+    if count == 5:
+        break
+    count += 1
+    
+# Output: 1, 2, 3, 4, 5</code>
+
+                <h4>Continue Statement:</h4>
+                <p>The <strong>continue</strong> statement skips the rest of the current loop and goes to the next loop.</p>
+                <code># Skip even numbers
+for i in range(1, 11):
+    if i % 2 == 0:
+        continue
+    print(i)
+    
+# Output: 1, 3, 5, 7, 9</code>
+
+                <code># Skip negative numbers
+numbers = [10, -5, 20, -15, 30]
+
+for num in numbers:
+    if num < 0:
+        continue
+    print(num)
+    
+# Output: 10, 20, 30</code>
+
+                <h4>Pass Statement:</h4>
+                <p>The <strong>pass</strong> statement does nothing. Used as a placeholder.</p>
+                <code># Placeholder for future code
+for i in range(5):
+    if i == 3:
+        pass  # TODO: Add special handling later
+    print(i)
+    
+# Output: 0, 1, 2, 3, 4</code>
+
+                <code># Empty function (will add code later)
+def my_function():
+    pass  # Function body to be added
+
+# Empty class
+class MyClass:
+    pass  # Class body to be added</code>
+            </section>
+
+            <section id="nested-loops">
+                <h3>5. Nested Loops</h3>
+                <p>A loop inside another loop is called a nested loop.</p>
+                
+                <h4>Examples:</h4>
+                <code># Print a pattern
+for i in range(5):
+    for j in range(i + 1):
+        print("*", end=" ")
+    print()
+    
+# Output: *
+#         * *
+#         * * *
+#         * * * *
+#         * * * * *</code>
+
+                <code># Multiplication table (1 to 5)
+for i in range(1, 6):
+    for j in range(1, 6):
+        print(f"{i} x {j} = {i*j}", end="\t")
+    print()
+    
+# Output: 1x1=1  1x2=2  1x3=3  1x4=4  1x5=5
+#         2x1=2  2x2=4  2x3=6  2x4=8  2x5=10
+#         ... and so on</code>
+
+                <code># Print all pairs
+colors = ["red", "blue"]
+sizes = ["S", "M", "L"]
+
+for color in colors:
+    for size in sizes:
+        print(f"{color}-{size}")
+        
+# Output: red-S, red-M, red-L, blue-S, blue-M, blue-L</code>
+
+                <code># Find prime numbers from 2 to 20
+for num in range(2, 21):
+    is_prime = True
+    for i in range(2, num):
+        if num % i == 0:
+            is_prime = False
+            break
+    if is_prime:
+        print(num, end=" ")
+        
+# Output: 2 3 5 7 11 13 17 19</code>
+            </section>
+
+            <section id="loop-else">
+                <h3>6. Loop with Else Clause</h3>
+                <p>Python allows an <strong>else</strong> block with loops. The else runs when the loop finishes normally (not broken by break).</p>
+                
+                <h4>Examples:</h4>
+                <code># Check if number is prime
+num = 17
+is_prime = True
+
+for i in range(2, num):
+    if num % i == 0:
+        is_prime = False
+        print(f"{num} is not prime")
+        break
+else:
+    print(f"{num} is prime")
+    
+# Output: 17 is prime</code>
+
+                <code># Search in list
+numbers = [1, 3, 5, 7, 9]
+search = 6
+
+for num in numbers:
+    if num == search:
+        print(f"Found {search}!")
+        break
+else:
+    print(f"{search} not found in list")
+    
+# Output: 6 not found in list</code>
+
+                <code># While loop with else
+count = 1
+while count <= 5:
+    print(count)
+    count += 1
+else:
+    print("Loop completed successfully")
+    
+# Output: 1, 2, 3, 4, 5, Loop completed successfully</code>
+            </section>
+
+            <section id="enumerate">
+                <h3>7. Enumerate Function</h3>
+                <p>The <strong>enumerate()</strong> function adds a counter to a loop. Very useful when you need both index and value.</p>
+                
+                <h4>Syntax:</h4>
+                <code>enumerate(sequence, start=0)</code>
+                
+                <h4>Examples:</h4>
+                <code># Simple enumerate
+fruits = ["apple", "banana", "orange"]
+
+for index, fruit in enumerate(fruits):
+    print(f"{index}: {fruit}")
+    
+# Output: 0: apple
+#         1: banana
+#         2: orange</code>
+
+                <code># Start counting from 1
+fruits = ["apple", "banana", "orange"]
+
+for index, fruit in enumerate(fruits, start=1):
+    print(f"{index}. {fruit}")
+    
+# Output: 1. apple
+#         2. banana
+#         3. orange</code>
+
+                <code># Find position of item
+names = ["Alice", "Bob", "Charlie", "David"]
+search = "Charlie"
+
+for index, name in enumerate(names):
+    if name == search:
+        print(f"{search} found at position {index}")
+        break
+        
+# Output: Charlie found at position 2</code>
+            </section>
+
+            <section id="zip-function">
+                <h3>8. Zip Function</h3>
+                <p>The <strong>zip()</strong> function combines multiple lists together. It pairs items from each list.</p>
+                
+                <h4>Examples:</h4>
+                <code># Combine two lists
+names = ["Alice", "Bob", "Charlie"]
+ages = [25, 30, 35]
+
+for name, age in zip(names, ages):
+    print(f"{name} is {age} years old")
+    
+# Output: Alice is 25 years old
+#         Bob is 30 years old
+#         Charlie is 35 years old</code>
+
+                <code># Combine three lists
+subjects = ["Math", "Science", "English"]
+marks = [85, 90, 88]
+grades = ["A", "A+", "A"]
+
+for subject, mark, grade in zip(subjects, marks, grades):
+    print(f"{subject}: {mark} ({grade})")
+    
+# Output: Math: 85 (A)
+#         Science: 90 (A+)
+#         English: 88 (A)</code>
+
+                <code># Create dictionary from two lists
+keys = ["name", "age", "city"]
+values = ["John", 25, "New York"]
+
+result = dict(zip(keys, values))
+print(result)
+
+# Output: {'name': 'John', 'age': 25, 'city': 'New York'}</code>
+
+                <p class="info-box">
+                    <strong>💡 Note:</strong> If lists have different lengths, zip() stops at the shortest list.
+                </p>
+            </section>
+
+            <section id="list-comprehension">
+                <h3>9. List Comprehension</h3>
+                <p>List comprehension is a short way to create lists using loops. Very powerful and common in Python.</p>
+                
+                <h4>Syntax:</h4>
+                <code>[expression for item in sequence]
+[expression for item in sequence if condition]</code>
+                
+                <h4>Examples:</h4>
+                <code># Create list of squares
+squares = [x**2 for x in range(1, 6)]
+print(squares)
+# Output: [1, 4, 9, 16, 25]
+
+# Same as:
+squares = []
+for x in range(1, 6):
+    squares.append(x**2)</code>
+
+                <code># Create list of even numbers
+evens = [x for x in range(1, 11) if x % 2 == 0]
+print(evens)
+# Output: [2, 4, 6, 8, 10]</code>
+
+                <code># Convert to uppercase
+fruits = ["apple", "banana", "orange"]
+upper_fruits = [fruit.upper() for fruit in fruits]
+print(upper_fruits)
+# Output: ['APPLE', 'BANANA', 'ORANGE']</code>
+
+                <code># Filter positive numbers
+numbers = [5, -3, 8, -1, 10]
+positive = [num for num in numbers if num > 0]
+print(positive)
+# Output: [5, 8, 10]</code>
+
+                <code># Nested list comprehension (2D list)
+matrix = [[i*j for j in range(1, 4)] for i in range(1, 4)]
+print(matrix)
+# Output: [[1, 2, 3], [2, 4, 6], [3, 6, 9]]</code>
+
+                <code># With if-else
+numbers = [1, 2, 3, 4, 5]
+result = ["even" if x % 2 == 0 else "odd" for x in numbers]
+print(result)
+# Output: ['odd', 'even', 'odd', 'even', 'odd']</code>
+            </section>
+
+            <section id="practical-examples">
+                <h3>Practical Examples</h3>
+                
+                <h4>Example 1: Find Maximum Number</h4>
+                <code>numbers = [45, 12, 89, 23, 67]
+max_num = numbers[0]
+
+for num in numbers:
+    if num > max_num:
+        max_num = num
+        
+print(f"Maximum number: {max_num}")
+# Output: Maximum number: 89</code>
+
+                <h4>Example 2: Count Vowels in String</h4>
+                <code>text = "Hello World"
+vowels = "aeiouAEIOU"
+count = 0
+
+for char in text:
+    if char in vowels:
+        count += 1
+        
+print(f"Number of vowels: {count}")
+# Output: Number of vowels: 3</code>
+
+                <h4>Example 3: Reverse a String</h4>
+                <code>text = "Python"
+reversed_text = ""
+
+for char in text:
+    reversed_text = char + reversed_text
+    
+print(reversed_text)
+# Output: nohtyP</code>
+
+                <h4>Example 4: Sum of All Even Numbers</h4>
+                <code>numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+sum_even = 0
+
+for num in numbers:
+    if num % 2 == 0:
+        sum_even += num
+        
+print(f"Sum of even numbers: {sum_even}")
+# Output: Sum of even numbers: 30</code>
+
+                <h4>Example 5: Print Star Pattern (Triangle)</h4>
+                <code>rows = 5
+
+for i in range(1, rows + 1):
+    print("* " * i)
+    
+# Output: *
+#         * *
+#         * * *
+#         * * * *
+#         * * * * *</code>
+
+                <h4>Example 6: Fibonacci Series</h4>
+                <code># Print first 10 Fibonacci numbers
+n = 10
+a, b = 0, 1
+
+for i in range(n):
+    print(a, end=" ")
+    a, b = b, a + b
+    
+# Output: 0 1 1 2 3 5 8 13 21 34</code>
+
+                <h4>Example 7: Check Armstrong Number</h4>
+                <code># Armstrong number: 153 = 1³ + 5³ + 3³
+num = 153
+original = num
+sum_digits = 0
+digits = len(str(num))
+
+while num > 0:
+    digit = num % 10
+    sum_digits += digit ** digits
+    num //= 10
+    
+if sum_digits == original:
+    print(f"{original} is an Armstrong number")
+else:
+    print(f"{original} is not an Armstrong number")
+    
+# Output: 153 is an Armstrong number</code>
+
+                <h4>Example 8: Remove Duplicates from List</h4>
+                <code>numbers = [1, 2, 2, 3, 4, 4, 5, 5, 5]
+unique = []
+
+for num in numbers:
+    if num not in unique:
+        unique.append(num)
+        
+print(unique)
+# Output: [1, 2, 3, 4, 5]
+
+# Or simply use:
+unique = list(set(numbers))</code>
+            </section>
+
+            <section id="interview-tips-control-flow">
+                <h3>Interview Quick Tips</h3>
+                <ul>
+                    <li>✅ <strong>if-elif-else:</strong> Use elif (not else if) in Python</li>
+                    <li>✅ <strong>Indentation:</strong> Very important! Use 4 spaces for each level</li>
+                    <li>✅ <strong>for vs while:</strong> Use for when you know how many times to loop. Use while when condition-based</li>
+                    <li>✅ <strong>break:</strong> Exits the loop completely</li>
+                    <li>✅ <strong>continue:</strong> Skips current step, goes to next step</li>
+                    <li>✅ <strong>pass:</strong> Does nothing, used as placeholder</li>
+                    <li>✅ <strong>range():</strong> Creates numbers, commonly used with for loops</li>
+                    <li>✅ <strong>enumerate():</strong> Gives both index and value in loops</li>
+                    <li>✅ <strong>zip():</strong> Combines multiple lists together</li>
+                    <li>✅ <strong>List comprehension:</strong> Short way to create lists, very Pythonic</li>
+                    <li>✅ <strong>Loop else:</strong> Runs when loop completes without break</li>
+                    <li>✅ <strong>Nested loops:</strong> Loop inside another loop, time complexity increases</li>
+                    <li>✅ <strong>match-case:</strong> Available from Python 3.10+, like switch-case</li>
+                    <li>✅ <strong>Ternary operator:</strong> One-line if-else, keep it simple</li>
+                </ul>
+
+                <p class="info-box">
+                    <strong>💡 Interview Tip:</strong> Always write clean, readable code. Use meaningful variable names. Add comments for complex logic.
+                </p>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <a href="virtual-environments.html" class="nav-btn prev">← Previous: Virtual Environments</a>
+            <a href="data-structures.html" class="nav-btn next">Next: Inbuilt Data Structures →</a>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Python Learning Hub | Made with ❤️ for Python learners</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

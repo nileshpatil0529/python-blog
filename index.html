@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Learning Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 Python Learning Hub</h1>
+            <p class="subtitle">Your comprehensive guide to mastering Python</p>
+        </header>
+
+        <div class="search-container">
+            <input type="text" id="searchBar" placeholder="🔍 Search topics..." onkeyup="searchTopics()">
+        </div>
+
+        <main>
+            <div class="topics-list" id="topicsList">
+                <h2>📚 Table of Contents</h2>
+                
+                <div class="topic-card" 
+                     data-topic="introduction python basics history version characteristics advantages disadvantages applications identifiers naming keywords comments indentation data types operators type conversion input output print pep memory management gil garbage collection mutable immutable dynamic typing interview tips zen philosophy"
+                     data-page="introduction.html"
+                     data-sections='{"history":"version-history","version":"version-history","characteristics":"characteristics","advantages":"advantages","disadvantages":"disadvantages","applications":"applications","identifiers":"identifiers-naming","naming":"identifiers-naming","keywords":"keywords","comments":"comments","indentation":"indentation","data types":"data-types","types":"data-types","operators":"operators","conversion":"type-conversion","input":"input-output","output":"input-output","print":"input-output","pep":"pep","memory":"memory-management","gil":"gil","garbage":"memory-management","mutable":"mutable-immutable","immutable":"mutable-immutable","dynamic":"dynamic-typing","typing":"dynamic-typing","interview":"interview-tips","tips":"interview-tips","zen":"zen-philosophy","philosophy":"zen-philosophy"}'>
+                    <a href="introduction.html">
+                        <div class="topic-number">01</div>
+                        <div class="topic-content">
+                            <h3>Introduction to Python</h3>
+                            <p>Learn about Python, its history, and version evolution</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="topic-card" 
+                     data-topic="virtual environment venv virtualenv anaconda conda miniconda pipenv poetry pip packages dependencies isolation"
+                     data-page="virtual-environments.html"
+                     data-sections='{"venv":"venv","virtualenv":"virtualenv","anaconda":"anaconda","conda":"anaconda","miniconda":"miniconda","pipenv":"pipenv","poetry":"poetry","packages":"managing-packages","pip":"managing-packages","dependencies":"managing-packages"}'>
+                    <a href="virtual-environments.html">
+                        <div class="topic-number">02</div>
+                        <div class="topic-content">
+                            <h3>Virtual Environments</h3>
+                            <p>Different ways to create and manage Python virtual environments</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="topic-card" 
+                     data-topic="control flow conditional statements if elif else loops for while break continue pass range enumerate zip list comprehension nested match case ternary"
+                     data-page="control-flow.html"
+                     data-sections='{"if":"if-statement","elif":"if-elif-else-statement","else":"if-else-statement","conditional":"conditional-statements","loops":"loops","for":"for-loop","while":"while-loop","break":"break-continue-pass","continue":"break-continue-pass","pass":"break-continue-pass","range":"range-function","enumerate":"enumerate","zip":"zip-function","comprehension":"list-comprehension","nested":"nested-loops","match":"match-case","case":"match-case","ternary":"ternary-operator"}'>
+                    <a href="control-flow.html">
+                        <div class="topic-number">03</div>
+                        <div class="topic-content">
+                            <h3>Python Control Flow</h3>
+                            <p>Conditional statements, loops, and control flow in Python</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="topic-card" 
+                     data-topic="data structures list tuple set dictionary dict array collection mutable immutable indexing slicing methods operations comprehension append insert remove pop sort reverse union intersection difference nested key value"
+                     data-page="data-structures.html"
+                     data-sections='{"list":"lists","lists":"lists","indexing":"list-indexing","slicing":"list-indexing","methods":"list-methods","append":"list-methods","insert":"list-methods","remove":"list-methods","pop":"list-methods","sort":"list-methods","reverse":"list-methods","operations":"list-operations","comprehension":"list-comprehension","list comprehension":"list-comprehension","practice":"list-practice","tuple":"tuples","tuples":"tuples","immutable":"tuple-operations","tuple operations":"tuple-operations","unpacking":"tuple-operations","tuple practice":"tuple-practice","vs":"tuple-vs-list","set":"sets","sets":"sets","set methods":"set-methods","add":"set-methods","update":"set-methods","discard":"set-methods","union":"set-operations","intersection":"set-operations","difference":"set-operations","set operations":"set-operations","set practice":"set-practice","dictionary":"dictionaries","dictionaries":"dictionaries","dict":"dictionaries","key":"dictionary-access","value":"dictionary-access","access":"dictionary-access","get":"dictionary-access","dictionary methods":"dictionary-methods","nested":"nested-dictionaries","dictionary comprehension":"dictionary-comprehension","dictionary practice":"dictionary-practice","interview":"interview-tips-ds","tips":"interview-tips-ds"}'>
+                    <a href="data-structures.html">
+                        <div class="topic-number">04</div>
+                        <div class="topic-content">
+                            <h3>Inbuilt Data Structures</h3>
+                            <p>Lists, Tuples, Sets, and Dictionaries in Python</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Python Learning Hub | Made with ❤️ for Python learners</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

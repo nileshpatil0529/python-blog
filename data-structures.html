@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inbuilt Data Structures in Python - Python Learning Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <button id="expandCollapseBtn" class="expand-collapse-btn" onclick="toggleAllSections()" title="Expand All">▼</button>
+    <a href="index.html" class="back-to-index-btn" title="Back to Index">🏠</a>
+    
+    <div class="container">
+        <header>
+            <h1>🐍 Python Learning Hub</h1>
+        </header>
+
+        <main class="topic-content">
+            <h2>Inbuilt Data Structures in Python</h2>
+
+            <section id="what-are-data-structures">
+                <h3>What are Data Structures?</h3>
+                <p>Data structures are ways to store and organize data in Python. Python has four built-in data
+                    structures:</p>
+
+                <ul>
+                    <li><strong>List:</strong> Ordered, mutable (can change), allows duplicate values</li>
+                    <li><strong>Tuple:</strong> Ordered, immutable (cannot change), allows duplicate values</li>
+                    <li><strong>Set:</strong> Unordered, mutable, no duplicate values</li>
+                    <li><strong>Dictionary:</strong> Key-value pairs, ordered (Python 3.7+), mutable</li>
+                </ul>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data Structure</th>
+                                <th>Ordered?</th>
+                                <th>Mutable?</th>
+                                <th>Duplicates?</th>
+                                <th>Syntax</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>List</strong></td>
+                                <td>✅ Yes</td>
+                                <td>✅ Yes</td>
+                                <td>✅ Yes</td>
+                                <td>[1, 2, 3]</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tuple</strong></td>
+                                <td>✅ Yes</td>
+                                <td>❌ No</td>
+                                <td>✅ Yes</td>
+                                <td>(1, 2, 3)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Set</strong></td>
+                                <td>❌ No</td>
+                                <td>✅ Yes</td>
+                                <td>❌ No</td>
+                                <td>{1, 2, 3}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dictionary</strong></td>
+                                <td>✅ Yes</td>
+                                <td>✅ Yes</td>
+                                <td>No (keys)</td>
+                                <td>{"a": 1, "b": 2}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="lists">
+                <h3>Lists in Python</h3>
+                <p>A list is a collection of items that can be changed. Lists can hold different types of data (numbers,
+                    strings, etc.).</p>
+
+                <h4>Creating Lists:</h4>
+                <code># Empty list
+empty_list = []
+
+# List with numbers
+numbers = [1, 2, 3, 4, 5]
+
+# List with strings
+fruits = ["apple", "banana", "orange"]
+
+# List with mixed data types
+mixed = [1, "hello", 3.14, True]
+
+# List with duplicates
+duplicates = [1, 2, 2, 3, 3, 3]
+
+# Nested list (list inside list)
+matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+
+print(numbers)  # [1, 2, 3, 4, 5]</code>
+            </section>
+
+            <section id="list-indexing">
+                <h3>List Indexing and Slicing</h3>
+                <p>You can access list items using their position (index). Index starts from 0.</p>
+
+                <h4>Indexing:</h4>
+                <code># Indexing
+fruits = ["apple", "banana", "orange", "mango", "grape"]
+
+print(fruits[0])   # apple (first item)
+print(fruits[2])   # orange (third item)
+print(fruits[-1])  # grape (last item)
+print(fruits[-2])  # mango (second last item)</code>
+
+                <h4>Slicing:</h4>
+                <code># Slicing [start:end:step]
+numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+print(numbers[2:5])     # [2, 3, 4] (from index 2 to 4)
+print(numbers[:4])      # [0, 1, 2, 3] (from start to 3)
+print(numbers[5:])      # [5, 6, 7, 8, 9] (from 5 to end)
+print(numbers[::2])     # [0, 2, 4, 6, 8] (every 2nd item)
+print(numbers[::-1])    # [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] (reverse)
+print(numbers[1:8:2])   # [1, 3, 5, 7] (from 1 to 7, step 2)</code>
+            </section>
+
+            <section id="list-methods">
+                <h3>List Methods</h3>
+                <p>Python provides many built-in methods to work with lists.</p>
+
+                <h4>1. append() - Add item at end:</h4>
+                <code>fruits = ["apple", "banana"]
+fruits.append("orange")
+print(fruits)  # ['apple', 'banana', 'orange']</code>
+
+                <h4>2. insert() - Add item at specific position:</h4>
+                <code>fruits = ["apple", "banana", "orange"]
+fruits.insert(1, "mango")
+print(fruits)  # ['apple', 'mango', 'banana', 'orange']</code>
+
+                <h4>3. extend() - Add multiple items:</h4>
+                <code>fruits = ["apple", "banana"]
+more_fruits = ["orange", "mango"]
+fruits.extend(more_fruits)
+print(fruits)  # ['apple', 'banana', 'orange', 'mango']</code>
+
+                <h4>4. remove() - Remove specific item:</h4>
+                <code>fruits = ["apple", "banana", "orange"]
+fruits.remove("banana")
+print(fruits)  # ['apple', 'orange']</code>
+
+                <h4>5. pop() - Remove and return item:</h4>
+                <code>fruits = ["apple", "banana", "orange"]
+last = fruits.pop()      # Removes last item
+print(last)              # orange
+print(fruits)            # ['apple', 'banana']
+
+first = fruits.pop(0)    # Removes item at index 0
+print(first)             # apple</code>
+
+                <h4>6. clear() - Remove all items:</h4>
+                <code>fruits = ["apple", "banana", "orange"]
+fruits.clear()
+print(fruits)  # []</code>
+
+                <h4>7. index() - Find position of item:</h4>
+                <code>fruits = ["apple", "banana", "orange"]
+position = fruits.index("banana")
+print(position)  # 1</code>
+
+                <h4>8. count() - Count how many times item appears:</h4>
+                <code>numbers = [1, 2, 2, 3, 2, 4]
+count = numbers.count(2)
+print(count)  # 3</code>
+
+                <h4>9. sort() - Sort list:</h4>
+                <code>numbers = [3, 1, 4, 1, 5, 9, 2]
+numbers.sort()
+print(numbers)  # [1, 1, 2, 3, 4, 5, 9]
+
+# Sort in reverse
+numbers.sort(reverse=True)
+print(numbers)  # [9, 5, 4, 3, 2, 1, 1]</code>
+
+                <h4>10. reverse() - Reverse list:</h4>
+                <code>fruits = ["apple", "banana", "orange"]
+fruits.reverse()
+print(fruits)  # ['orange', 'banana', 'apple']</code>
+
+                <h4>11. copy() - Create a copy of list:</h4>
+                <code>fruits = ["apple", "banana"]
+new_fruits = fruits.copy()
+print(new_fruits)  # ['apple', 'banana']</code>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Description</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>append(x)</td>
+                                <td>Add item x at end</td>
+                                <td>list.append(5)</td>
+                            </tr>
+                            <tr>
+                                <td>insert(i, x)</td>
+                                <td>Add item x at position i</td>
+                                <td>list.insert(0, 10)</td>
+                            </tr>
+                            <tr>
+                                <td>extend(list)</td>
+                                <td>Add all items from another list</td>
+                                <td>list.extend([1, 2])</td>
+                            </tr>
+                            <tr>
+                                <td>remove(x)</td>
+                                <td>Remove first item with value x</td>
+                                <td>list.remove("apple")</td>
+                            </tr>
+                            <tr>
+                                <td>pop(i)</td>
+                                <td>Remove and return item at position i</td>
+                                <td>list.pop(0)</td>
+                            </tr>
+                            <tr>
+                                <td>clear()</td>
+                                <td>Remove all items</td>
+                                <td>list.clear()</td>
+                            </tr>
+                            <tr>
+                                <td>index(x)</td>
+                                <td>Find position of item x</td>
+                                <td>list.index("banana")</td>
+                            </tr>
+                            <tr>
+                                <td>count(x)</td>
+                                <td>Count occurrences of item x</td>
+                                <td>list.count(2)</td>
+                            </tr>
+                            <tr>
+                                <td>sort()</td>
+                                <td>Sort list in ascending order</td>
+                                <td>list.sort()</td>
+                            </tr>
+                            <tr>
+                                <td>reverse()</td>
+                                <td>Reverse list order</td>
+                                <td>list.reverse()</td>
+                            </tr>
+                            <tr>
+                                <td>copy()</td>
+                                <td>Create a copy of list</td>
+                                <td>new = list.copy()</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="list-operations">
+                <h3>List Operations</h3>
+
+                <h4>Concatenation (+):</h4>
+                <code>list1 = [1, 2, 3]
+list2 = [4, 5, 6]
+result = list1 + list2
+print(result)  # [1, 2, 3, 4, 5, 6]</code>
+
+                <h4>Repetition (*):</h4>
+                <code>numbers = [1, 2, 3]
+repeated = numbers * 3
+print(repeated)  # [1, 2, 3, 1, 2, 3, 1, 2, 3]</code>
+
+                <h4>Membership (in, not in):</h4>
+                <code>fruits = ["apple", "banana", "orange"]
+
+print("banana" in fruits)      # True
+print("mango" in fruits)        # False
+print("grape" not in fruits)    # True</code>
+
+                <h4>Length (len()):</h4>
+                <code>fruits = ["apple", "banana", "orange"]
+print(len(fruits))  # 3</code>
+
+                <h4>Min, Max, Sum:</h4>
+                <code>numbers = [10, 5, 20, 15]
+
+print(min(numbers))  # 5
+print(max(numbers))  # 20
+print(sum(numbers))  # 50</code>
+            </section>
+
+            <section id="list-comprehension">
+                <h3>List Comprehension</h3>
+                <p>List comprehension is a short way to create new lists from existing lists. Very powerful feature in
+                    Python!</p>
+
+                <h4>Basic Syntax:</h4>
+                <code>[expression for item in iterable]
+[expression for item in iterable if condition]</code>
+
+                <h4>Example 1: Create list of squares:</h4>
+                <code># Normal way
+squares = []
+for x in range(1, 6):
+    squares.append(x ** 2)
+print(squares)  # [1, 4, 9, 16, 25]
+
+# Using list comprehension
+squares = [x ** 2 for x in range(1, 6)]
+print(squares)  # [1, 4, 9, 16, 25]</code>
+
+                <h4>Example 2: Filter even numbers:</h4>
+                <code>numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+evens = [x for x in numbers if x % 2 == 0]
+print(evens)  # [2, 4, 6, 8, 10]</code>
+
+                <h4>Example 3: Convert to uppercase:</h4>
+                <code>fruits = ["apple", "banana", "orange"]
+upper = [fruit.upper() for fruit in fruits]
+print(upper)  # ['APPLE', 'BANANA', 'ORANGE']</code>
+
+                <h4>Example 4: Get length of strings:</h4>
+                <code>words = ["hello", "world", "python"]
+lengths = [len(word) for word in words]
+print(lengths)  # [5, 5, 6]</code>
+
+                <h4>Example 5: Nested list comprehension:</h4>
+                <code># Create 3x3 matrix
+matrix = [[i*j for j in range(1, 4)] for i in range(1, 4)]
+print(matrix)
+# [[1, 2, 3], [2, 4, 6], [3, 6, 9]]</code>
+
+                <h4>Example 6: With if-else:</h4>
+                <code>numbers = [1, 2, 3, 4, 5]
+result = ["even" if x % 2 == 0 else "odd" for x in numbers]
+print(result)  # ['odd', 'even', 'odd', 'even', 'odd']</code>
+
+                <h4>Example 7: Flatten nested list:</h4>
+                <code>matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+flat = [num for row in matrix for num in row]
+print(flat)  # [1, 2, 3, 4, 5, 6, 7, 8, 9]</code>
+            </section>
+
+            <section id="list-practice">
+                <h3>List Practice Examples</h3>
+
+                <h4>Example 1: Find second largest number:</h4>
+                <code>numbers = [10, 20, 4, 45, 99, 99, 60]
+unique = list(set(numbers))
+unique.sort()
+second_largest = unique[-2]
+print(second_largest)  # 60</code>
+
+                <h4>Example 2: Remove duplicates:</h4>
+                <code>numbers = [1, 2, 2, 3, 4, 4, 5]
+unique = []
+for num in numbers:
+    if num not in unique:
+        unique.append(num)
+print(unique)  # [1, 2, 3, 4, 5]
+
+# Or use set
+unique = list(set(numbers))</code>
+
+                <h4>Example 3: Merge and sort two lists:</h4>
+                <code>list1 = [1, 5, 9]
+list2 = [2, 4, 6, 8]
+merged = list1 + list2
+merged.sort()
+print(merged)  # [1, 2, 4, 5, 6, 8, 9]</code>
+
+                <h4>Example 4: Count positive and negative numbers:</h4>
+                <code>numbers = [1, -2, 3, -4, 5, -6, 7]
+positive = len([x for x in numbers if x > 0])
+negative = len([x for x in numbers if x < 0])
+print(f"Positive: {positive}, Negative: {negative}")
+# Positive: 4, Negative: 3</code>
+
+                <h4>Example 5: Rotate list by n positions:</h4>
+                <code>def rotate_list(lst, n):
+    n = n % len(lst)
+    return lst[n:] + lst[:n]
+
+numbers = [1, 2, 3, 4, 5]
+rotated = rotate_list(numbers, 2)
+print(rotated)  # [3, 4, 5, 1, 2]</code>
+            </section>
+
+            <section id="tuples">
+                <h3>Tuples in Python</h3>
+                <p>A tuple is like a list, but you cannot change it after creating. Tuples are immutable (cannot be
+                    modified).</p>
+
+                <h4>Why Use Tuples?</h4>
+                <ul>
+                    <li>Faster than lists (better performance)</li>
+                    <li>Protect data from accidental changes</li>
+                    <li>Can be used as dictionary keys (lists cannot)</li>
+                    <li>Good for returning multiple values from functions</li>
+                </ul>
+
+                <h4>Creating Tuples:</h4>
+                <code># Empty tuple
+empty = ()
+
+# Tuple with numbers
+numbers = (1, 2, 3, 4, 5)
+
+# Tuple with strings
+fruits = ("apple", "banana", "orange")
+
+# Mixed data types
+mixed = (1, "hello", 3.14, True)
+
+# Single item tuple (note the comma)
+single = (5,)  # Correct
+not_tuple = (5)  # This is just an integer!
+
+# Without parentheses (tuple packing)
+coordinates = 10, 20, 30
+
+print(numbers)      # (1, 2, 3, 4, 5)
+print(type(single)) # <class 'tuple'>
+print(type(not_tuple))  # <class 'int'></code>
+            </section>
+
+            <section id="tuple-operations">
+                <h3>Tuple Operations</h3>
+
+                <h4>Indexing and Slicing:</h4>
+                <code>numbers = (0, 1, 2, 3, 4, 5)
+
+print(numbers[0])      # 0
+print(numbers[-1])     # 5
+print(numbers[1:4])    # (1, 2, 3)
+print(numbers[::2])    # (0, 2, 4)</code>
+
+                <h4>Tuple Methods:</h4>
+                <code># count() - count occurrences
+numbers = (1, 2, 2, 3, 2, 4)
+print(numbers.count(2))  # 3
+
+# index() - find position
+fruits = ("apple", "banana", "orange")
+print(fruits.index("banana"))  # 1</code>
+
+                <p class="info-box">
+                    <strong>💡 Note:</strong> Tuples have only 2 methods: count() and index(). They don't have methods
+                    like append, remove, etc. because tuples cannot be changed.
+                </p>
+
+                <h4>Concatenation and Repetition:</h4>
+                <code>tuple1 = (1, 2, 3)
+tuple2 = (4, 5, 6)
+
+# Concatenation
+result = tuple1 + tuple2
+print(result)  # (1, 2, 3, 4, 5, 6)
+
+# Repetition
+repeated = (1, 2) * 3
+print(repeated)  # (1, 2, 1, 2, 1, 2)</code>
+
+                <h4>Tuple Unpacking:</h4>
+                <code># Basic unpacking
+point = (10, 20)
+x, y = point
+print(f"x = {x}, y = {y}")  # x = 10, y = 20
+
+# Multiple unpacking
+data = (1, 2, 3, 4, 5)
+a, b, *rest = data
+print(a)     # 1
+print(b)     # 2
+print(rest)  # [3, 4, 5]
+
+# Swap variables
+a = 5
+b = 10
+a, b = b, a
+print(f"a = {a}, b = {b}")  # a = 10, b = 5</code>
+
+                <h4>Nested Tuples:</h4>
+                <code>nested = ((1, 2), (3, 4), (5, 6))
+print(nested[0])     # (1, 2)
+print(nested[1][0])  # 3</code>
+            </section>
+
+            <section id="tuple-vs-list">
+                <h3>Tuple vs List</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>List</th>
+                                <th>Tuple</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Syntax</strong></td>
+                                <td>[1, 2, 3]</td>
+                                <td>(1, 2, 3)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mutable</strong></td>
+                                <td>✅ Yes (can change)</td>
+                                <td>❌ No (cannot change)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Speed</strong></td>
+                                <td>Slower</td>
+                                <td>Faster</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Memory</strong></td>
+                                <td>More</td>
+                                <td>Less</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Methods</strong></td>
+                                <td>Many (append, remove, etc.)</td>
+                                <td>Only 2 (count, index)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Use Case</strong></td>
+                                <td>When data needs to change</td>
+                                <td>When data should not change</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <code># List - Mutable
+my_list = [1, 2, 3]
+my_list[0] = 10  # Works fine
+print(my_list)   # [10, 2, 3]
+
+# Tuple - Immutable
+my_tuple = (1, 2, 3)
+# my_tuple[0] = 10  # Error! Cannot modify tuple</code>
+            </section>
+
+            <section id="tuple-practice">
+                <h3>Tuple Practice Examples</h3>
+
+                <h4>Example 1: Return multiple values from function:</h4>
+                <code>def get_student_info():
+    name = "John"
+    age = 20
+    grade = "A"
+    return name, age, grade  # Returns tuple
+
+# Unpack the values
+name, age, grade = get_student_info()
+print(f"{name}, {age}, {grade}")  # John, 20, A</code>
+
+                <h4>Example 2: Count vowels and consonants:</h4>
+                <code>def count_letters(text):
+    vowels = "aeiouAEIOU"
+    v_count = sum(1 for char in text if char in vowels)
+    c_count = sum(1 for char in text if char.isalpha() and char not in vowels)
+    return v_count, c_count
+
+vowels, consonants = count_letters("Hello World")
+print(f"Vowels: {vowels}, Consonants: {consonants}")
+# Vowels: 3, Consonants: 7</code>
+
+                <h4>Example 3: Find min and max:</h4>
+                <code>numbers = (10, 5, 20, 15, 30)
+result = (min(numbers), max(numbers))
+print(result)  # (5, 30)</code>
+            </section>
+
+            <section id="sets">
+                <h3>Sets in Python</h3>
+                <p>A set is a collection of unique items. Sets do not allow duplicate values. Sets are unordered (no
+                    index).</p>
+
+                <h4>Creating Sets:</h4>
+                <code># Empty set (cannot use {})
+empty = set()
+
+# Set with numbers
+numbers = {1, 2, 3, 4, 5}
+
+# Set with strings
+fruits = {"apple", "banana", "orange"}
+
+# Duplicates are automatically removed
+duplicates = {1, 2, 2, 3, 3, 3}
+print(duplicates)  # {1, 2, 3}
+
+# Create set from list
+my_list = [1, 2, 2, 3, 4, 4]
+my_set = set(my_list)
+print(my_set)  # {1, 2, 3, 4}
+
+# Note: {} creates empty dictionary, not set!
+empty_dict = {}
+empty_set = set()</code>
+            </section>
+
+            <section id="set-methods">
+                <h3>Set Methods</h3>
+
+                <h4>1. add() - Add single item:</h4>
+                <code>fruits = {"apple", "banana"}
+fruits.add("orange")
+print(fruits)  # {'apple', 'banana', 'orange'}</code>
+
+                <h4>2. update() - Add multiple items:</h4>
+                <code>fruits = {"apple", "banana"}
+fruits.update(["orange", "mango", "grape"])
+print(fruits)  # {'apple', 'banana', 'orange', 'mango', 'grape'}</code>
+
+                <h4>3. remove() - Remove item (error if not found):</h4>
+                <code>fruits = {"apple", "banana", "orange"}
+fruits.remove("banana")
+print(fruits)  # {'apple', 'orange'}
+
+# fruits.remove("mango")  # Error! KeyError</code>
+
+                <h4>4. discard() - Remove item (no error if not found):</h4>
+                <code>fruits = {"apple", "banana", "orange"}
+fruits.discard("banana")
+fruits.discard("mango")  # No error
+print(fruits)  # {'apple', 'orange'}</code>
+
+                <h4>5. pop() - Remove and return random item:</h4>
+                <code>fruits = {"apple", "banana", "orange"}
+removed = fruits.pop()
+print(removed)  # Any one item
+print(fruits)   # Remaining items</code>
+
+                <h4>6. clear() - Remove all items:</h4>
+                <code>fruits = {"apple", "banana", "orange"}
+fruits.clear()
+print(fruits)  # set()</code>
+
+                <h4>7. union() - Combine two sets:</h4>
+                <code>set1 = {1, 2, 3}
+set2 = {3, 4, 5}
+result = set1.union(set2)
+print(result)  # {1, 2, 3, 4, 5}
+# Original sets remain unchanged</code>
+
+                <h4>8. intersection() - Get common elements:</h4>
+                <code>set1 = {1, 2, 3, 4}
+set2 = {3, 4, 5, 6}
+result = set1.intersection(set2)
+print(result)  # {3, 4}</code>
+
+                <h4>9. difference() - Elements in first but not in second:</h4>
+                <code>set1 = {1, 2, 3, 4}
+set2 = {3, 4, 5, 6}
+result = set1.difference(set2)
+print(result)  # {1, 2}</code>
+
+                <h4>10. symmetric_difference() - Elements in either but not both:</h4>
+                <code>set1 = {1, 2, 3, 4}
+set2 = {3, 4, 5, 6}
+result = set1.symmetric_difference(set2)
+print(result)  # {1, 2, 5, 6}</code>
+
+                <h4>11. intersection_update() - Update with common elements:</h4>
+                <code>set1 = {1, 2, 3, 4}
+set2 = {3, 4, 5, 6}
+set1.intersection_update(set2)
+print(set1)  # {3, 4} (set1 is modified)</code>
+
+                <h4>12. difference_update() - Remove elements that exist in another set:</h4>
+                <code>set1 = {1, 2, 3, 4}
+set2 = {3, 4, 5, 6}
+set1.difference_update(set2)
+print(set1)  # {1, 2} (set1 is modified)</code>
+
+                <h4>13. symmetric_difference_update() - Keep only unique elements:</h4>
+                <code>set1 = {1, 2, 3, 4}
+set2 = {3, 4, 5, 6}
+set1.symmetric_difference_update(set2)
+print(set1)  # {1, 2, 5, 6} (set1 is modified)</code>
+
+                <h4>14. issubset() - Check if all elements are in another set:</h4>
+                <code>set1 = {1, 2, 3}
+set2 = {1, 2, 3, 4, 5}
+print(set1.issubset(set2))  # True
+print(set2.issubset(set1))  # False</code>
+
+                <h4>15. issuperset() - Check if contains all elements of another set:</h4>
+                <code>set1 = {1, 2, 3, 4, 5}
+set2 = {1, 2, 3}
+print(set1.issuperset(set2))  # True
+print(set2.issuperset(set1))  # False</code>
+
+                <h4>16. isdisjoint() - Check if sets have no common elements:</h4>
+                <code>set1 = {1, 2, 3}
+set2 = {4, 5, 6}
+set3 = {3, 4, 5}
+print(set1.isdisjoint(set2))  # True
+print(set1.isdisjoint(set3))  # False (3 is common)</code>
+
+                <h4>17. copy() - Create a copy of set:</h4>
+                <code>original = {1, 2, 3}
+copied = original.copy()
+print(copied)  # {1, 2, 3}</code>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Description</th>
+                                <th>Modifies Set?</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>add(x)</td>
+                                <td>Add element x to set</td>
+                                <td>✅ Yes</td>
+                            </tr>
+                            <tr>
+                                <td>update(iterable)</td>
+                                <td>Add multiple elements</td>
+                                <td>✅ Yes</td>
+                            </tr>
+                            <tr>
+                                <td>remove(x)</td>
+                                <td>Remove x (error if not found)</td>
+                                <td>✅ Yes</td>
+                            </tr>
+                            <tr>
+                                <td>discard(x)</td>
+                                <td>Remove x (no error if not found)</td>
+                                <td>✅ Yes</td>
+                            </tr>
+                            <tr>
+                                <td>pop()</td>
+                                <td>Remove and return random element</td>
+                                <td>✅ Yes</td>
+                            </tr>
+                            <tr>
+                                <td>clear()</td>
+                                <td>Remove all elements</td>
+                                <td>✅ Yes</td>
+                            </tr>
+                            <tr>
+                                <td>union(set)</td>
+                                <td>Return combined set</td>
+                                <td>❌ No</td>
+                            </tr>
+                            <tr>
+                                <td>intersection(set)</td>
+                                <td>Return common elements</td>
+                                <td>❌ No</td>
+                            </tr>
+                            <tr>
+                                <td>difference(set)</td>
+                                <td>Return elements in first not in second</td>
+                                <td>❌ No</td>
+                            </tr>
+                            <tr>
+                                <td>symmetric_difference(set)</td>
+                                <td>Return elements in either but not both</td>
+                                <td>❌ No</td>
+                            </tr>
+                            <tr>
+                                <td>intersection_update(set)</td>
+                                <td>Keep only common elements</td>
+                                <td>✅ Yes</td>
+                            </tr>
+                            <tr>
+                                <td>difference_update(set)</td>
+                                <td>Remove elements that exist in other set</td>
+                                <td>✅ Yes</td>
+                            </tr>
+                            <tr>
+                                <td>symmetric_difference_update(set)</td>
+                                <td>Keep only unique elements</td>
+                                <td>✅ Yes</td>
+                            </tr>
+                            <tr>
+                                <td>issubset(set)</td>
+                                <td>Check if subset of another set</td>
+                                <td>❌ No</td>
+                            </tr>
+                            <tr>
+                                <td>issuperset(set)</td>
+                                <td>Check if superset of another set</td>
+                                <td>❌ No</td>
+                            </tr>
+                            <tr>
+                                <td>isdisjoint(set)</td>
+                                <td>Check if no common elements</td>
+                                <td>❌ No</td>
+                            </tr>
+                            <tr>
+                                <td>copy()</td>
+                                <td>Create shallow copy</td>
+                                <td>❌ No</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="set-operations">
+                <h3>Set Operations (Mathematical Operations)</h3>
+
+                <h4>Union (|) - Combine both sets:</h4>
+                <code>set1 = {1, 2, 3}
+set2 = {3, 4, 5}
+
+# Using | operator
+result = set1 | set2
+print(result)  # {1, 2, 3, 4, 5}
+
+# Using union() method
+result = set1.union(set2)
+print(result)  # {1, 2, 3, 4, 5}</code>
+
+                <h4>Intersection (&) - Common elements:</h4>
+                <code>set1 = {1, 2, 3, 4}
+set2 = {3, 4, 5, 6}
+
+# Using & operator
+result = set1 & set2
+print(result)  # {3, 4}
+
+# Using intersection() method
+result = set1.intersection(set2)
+print(result)  # {3, 4}</code>
+
+                <h4>Difference (-) - Elements in first but not in second:</h4>
+                <code>set1 = {1, 2, 3, 4}
+set2 = {3, 4, 5, 6}
+
+# Using - operator
+result = set1 - set2
+print(result)  # {1, 2}
+
+# Using difference() method
+result = set1.difference(set2)
+print(result)  # {1, 2}</code>
+
+                <h4>Symmetric Difference (^) - Elements in either but not both:</h4>
+                <code>set1 = {1, 2, 3, 4}
+set2 = {3, 4, 5, 6}
+
+# Using ^ operator
+result = set1 ^ set2
+print(result)  # {1, 2, 5, 6}
+
+# Using symmetric_difference() method
+result = set1.symmetric_difference(set2)
+print(result)  # {1, 2, 5, 6}</code>
+
+                <h4>Subset and Superset:</h4>
+                <code>set1 = {1, 2, 3}
+set2 = {1, 2, 3, 4, 5}
+
+# Check if set1 is subset of set2
+print(set1.issubset(set2))    # True
+
+# Check if set2 is superset of set1
+print(set2.issuperset(set1))  # True
+
+# Check if sets have no common elements
+set3 = {6, 7, 8}
+print(set1.isdisjoint(set3))  # True</code>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Operation</th>
+                                <th>Operator</th>
+                                <th>Method</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Union</strong></td>
+                                <td>|</td>
+                                <td>union()</td>
+                                <td>All elements from both sets</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Intersection</strong></td>
+                                <td>&</td>
+                                <td>intersection()</td>
+                                <td>Common elements</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Difference</strong></td>
+                                <td>-</td>
+                                <td>difference()</td>
+                                <td>Elements in first not in second</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Symmetric Difference</strong></td>
+                                <td>^</td>
+                                <td>symmetric_difference()</td>
+                                <td>Elements in either but not both</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="set-practice">
+                <h3>Set Practice Examples</h3>
+
+                <h4>Example 1: Remove duplicates from list:</h4>
+                <code>numbers = [1, 2, 2, 3, 4, 4, 5, 5, 5]
+unique = list(set(numbers))
+print(unique)  # [1, 2, 3, 4, 5]</code>
+
+                <h4>Example 2: Find common subjects:</h4>
+                <code>student1_subjects = {"Math", "English", "Science"}
+student2_subjects = {"Math", "History", "Science"}
+
+common = student1_subjects & student2_subjects
+print(common)  # {'Math', 'Science'}</code>
+
+                <h4>Example 3: Find unique words in text:</h4>
+                <code>text = "hello world hello python world"
+words = text.split()
+unique_words = set(words)
+print(unique_words)  # {'hello', 'world', 'python'}</code>
+
+                <h4>Example 4: Check if all elements are unique:</h4>
+                <code>def all_unique(numbers):
+    return len(numbers) == len(set(numbers))
+
+print(all_unique([1, 2, 3, 4]))     # True
+print(all_unique([1, 2, 2, 3]))     # False</code>
+            </section>
+
+            <section id="dictionaries">
+                <h3>Dictionaries in Python</h3>
+                <p>A dictionary stores data as key-value pairs. Each key must be unique. Dictionaries are ordered
+                    (Python 3.7+) and mutable.</p>
+
+                <h4>Creating Dictionaries:</h4>
+                <code># Empty dictionary
+empty = {}
+
+# Dictionary with data
+student = {
+    "name": "John",
+    "age": 20,
+    "grade": "A"
+}
+
+# Using dict() constructor
+person = dict(name="Alice", age=25, city="New York")
+
+# Mixed data types
+mixed = {
+    "name": "Bob",
+    "age": 30,
+    "scores": [90, 85, 95],
+    "active": True
+}
+
+print(student)  # {'name': 'John', 'age': 20, 'grade': 'A'}</code>
+            </section>
+
+            <section id="dictionary-access">
+                <h3>Accessing Dictionary Items</h3>
+
+                <h4>Using square brackets:</h4>
+                <code>student = {"name": "John", "age": 20, "grade": "A"}
+
+print(student["name"])   # John
+print(student["age"])    # 20
+# print(student["city"])  # Error! KeyError</code>
+
+                <h4>Using get() method (safer):</h4>
+                <code>student = {"name": "John", "age": 20, "grade": "A"}
+
+print(student.get("name"))        # John
+print(student.get("city"))        # None (no error)
+print(student.get("city", "N/A")) # N/A (default value)</code>
+
+                <h4>Get all keys, values, items:</h4>
+                <code>student = {"name": "John", "age": 20, "grade": "A"}
+
+print(student.keys())    # dict_keys(['name', 'age', 'grade'])
+print(student.values())  # dict_values(['John', 20, 'A'])
+print(student.items())   # dict_items([('name', 'John'), ('age', 20), ('grade', 'A')])
+
+# Convert to list
+keys_list = list(student.keys())
+print(keys_list)  # ['name', 'age', 'grade']</code>
+            </section>
+
+            <section id="dictionary-methods">
+                <h3>Dictionary Methods</h3>
+
+                <h4>1. Add or Update items:</h4>
+                <code>student = {"name": "John", "age": 20}
+
+# Add new item
+student["grade"] = "A"
+
+# Update existing item
+student["age"] = 21
+
+print(student)  # {'name': 'John', 'age': 21, 'grade': 'A'}</code>
+
+                <h4>2. update() - Add multiple items:</h4>
+                <code>student = {"name": "John", "age": 20}
+student.update({"grade": "A", "city": "New York"})
+print(student)
+# {'name': 'John', 'age': 20, 'grade': 'A', 'city': 'New York'}</code>
+
+                <h4>3. pop() - Remove and return value:</h4>
+                <code>student = {"name": "John", "age": 20, "grade": "A"}
+grade = student.pop("grade")
+print(grade)    # A
+print(student)  # {'name': 'John', 'age': 20}</code>
+
+                <h4>4. popitem() - Remove and return last item:</h4>
+                <code>student = {"name": "John", "age": 20, "grade": "A"}
+item = student.popitem()
+print(item)     # ('grade', 'A')
+print(student)  # {'name': 'John', 'age': 20}</code>
+
+                <h4>5. del - Delete item or entire dictionary:</h4>
+                <code>student = {"name": "John", "age": 20, "grade": "A"}
+
+# Delete specific key
+del student["age"]
+print(student)  # {'name': 'John', 'grade': 'A'}
+
+# Delete entire dictionary
+# del student  # Now student doesn't exist</code>
+
+                <h4>6. clear() - Remove all items:</h4>
+                <code>student = {"name": "John", "age": 20, "grade": "A"}
+student.clear()
+print(student)  # {}</code>
+
+                <h4>7. copy() - Create a copy:</h4>
+                <code>student = {"name": "John", "age": 20}
+new_student = student.copy()
+print(new_student)  # {'name': 'John', 'age': 20}</code>
+
+                <h4>8. setdefault() - Get value or set default:</h4>
+                <code>student = {"name": "John", "age": 20}
+
+# If key exists, return value
+print(student.setdefault("name", "Unknown"))  # John
+
+# If key doesn't exist, add it with default value
+print(student.setdefault("grade", "B"))  # B
+print(student)  # {'name': 'John', 'age': 20, 'grade': 'B'}</code>
+
+                <h4>9. fromkeys() - Create dictionary with same value:</h4>
+                <code>keys = ["name", "age", "grade"]
+default_dict = dict.fromkeys(keys, "N/A")
+print(default_dict)
+# {'name': 'N/A', 'age': 'N/A', 'grade': 'N/A'}</code>
+            </section>
+
+            <section id="dictionary-loops">
+                <h3>Looping Through Dictionaries</h3>
+
+                <h4>Loop through keys:</h4>
+                <code>student = {"name": "John", "age": 20, "grade": "A"}
+
+for key in student:
+    print(key)
+# Output: name, age, grade
+
+# Or explicitly
+for key in student.keys():
+    print(key)</code>
+
+                <h4>Loop through values:</h4>
+                <code>student = {"name": "John", "age": 20, "grade": "A"}
+
+for value in student.values():
+    print(value)
+# Output: John, 20, A</code>
+
+                <h4>Loop through key-value pairs:</h4>
+                <code>student = {"name": "John", "age": 20, "grade": "A"}
+
+for key, value in student.items():
+    print(f"{key}: {value}")
+# Output: name: John
+#         age: 20
+#         grade: A</code>
+            </section>
+
+            <section id="nested-dictionaries">
+                <h3>Nested Dictionaries</h3>
+                <p>A dictionary can contain another dictionary as its value.</p>
+
+                <code># Nested dictionary
+students = {
+    "student1": {
+        "name": "John",
+        "age": 20,
+        "grade": "A"
+    },
+    "student2": {
+        "name": "Alice",
+        "age": 22,
+        "grade": "B"
+    }
+}
+
+# Access nested values
+print(students["student1"]["name"])  # John
+print(students["student2"]["grade"]) # B
+
+# Loop through nested dictionary
+for student_id, info in students.items():
+    print(f"\n{student_id}:")
+    for key, value in info.items():
+        print(f"  {key}: {value}")</code>
+            </section>
+
+            <section id="dictionary-comprehension">
+                <h3>Dictionary Comprehension</h3>
+                <p>Create dictionaries in a short way, similar to list comprehension.</p>
+
+                <h4>Basic Syntax:</h4>
+                <code>{key: value for item in iterable}</code>
+
+                <h4>Example 1: Squares dictionary:</h4>
+                <code>squares = {x: x**2 for x in range(1, 6)}
+print(squares)
+# {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}</code>
+
+                <h4>Example 2: Convert list to dictionary:</h4>
+                <code>fruits = ["apple", "banana", "orange"]
+fruit_dict = {fruit: len(fruit) for fruit in fruits}
+print(fruit_dict)
+# {'apple': 5, 'banana': 6, 'orange': 6}</code>
+
+                <h4>Example 3: Filter dictionary:</h4>
+                <code>prices = {"apple": 10, "banana": 5, "orange": 15, "mango": 20}
+expensive = {item: price for item, price in prices.items() if price > 10}
+print(expensive)
+# {'orange': 15, 'mango': 20}</code>
+
+                <h4>Example 4: Swap keys and values:</h4>
+                <code>original = {"a": 1, "b": 2, "c": 3}
+swapped = {value: key for key, value in original.items()}
+print(swapped)
+# {1: 'a', 2: 'b', 3: 'c'}</code>
+            </section>
+
+            <section id="dictionary-practice">
+                <h3>Dictionary Practice Examples</h3>
+
+                <h4>Example 1: Count character frequency:</h4>
+                <code>text = "hello"
+freq = {}
+
+for char in text:
+    freq[char] = freq.get(char, 0) + 1
+    
+print(freq)  # {'h': 1, 'e': 1, 'l': 2, 'o': 1}
+
+# Or using Counter
+from collections import Counter
+freq = dict(Counter(text))
+print(freq)</code>
+
+                <h4>Example 2: Merge two dictionaries:</h4>
+                <code>dict1 = {"a": 1, "b": 2}
+dict2 = {"c": 3, "d": 4}
+
+# Method 1: update()
+merged = dict1.copy()
+merged.update(dict2)
+print(merged)  # {'a': 1, 'b': 2, 'c': 3, 'd': 4}
+
+# Method 2: ** operator (Python 3.5+)
+merged = {**dict1, **dict2}
+print(merged)
+
+# Method 3: | operator (Python 3.9+)
+merged = dict1 | dict2
+print(merged)</code>
+
+                <h4>Example 3: Find key with maximum value:</h4>
+                <code>scores = {"John": 85, "Alice": 92, "Bob": 78}
+max_student = max(scores, key=scores.get)
+print(max_student)  # Alice
+print(scores[max_student])  # 92</code>
+
+                <h4>Example 4: Group by first letter:</h4>
+                <code>names = ["Alice", "Bob", "Anna", "Charlie", "Alex"]
+grouped = {}
+
+for name in names:
+    first_letter = name[0]
+    if first_letter not in grouped:
+        grouped[first_letter] = []
+    grouped[first_letter].append(name)
+    
+print(grouped)
+# {'A': ['Alice', 'Anna', 'Alex'], 'B': ['Bob'], 'C': ['Charlie']}</code>
+
+                <h4>Example 5: Invert dictionary (list of values):</h4>
+                <code>original = {
+    "fruit": ["apple", "banana"],
+    "vegetable": ["carrot", "potato"],
+    "dairy": ["milk"]
+}
+
+inverted = {}
+for category, items in original.items():
+    for item in items:
+        inverted[item] = category
+        
+print(inverted)
+# {'apple': 'fruit', 'banana': 'fruit', 'carrot': 'vegetable', 
+#  'potato': 'vegetable', 'milk': 'dairy'}</code>
+            </section>
+
+            <section id="interview-tips-ds">
+                <h3>Interview Quick Tips</h3>
+
+                <h4>Lists:</h4>
+                <ul>
+                    <li>✅ Use append() to add at end, insert() to add at position</li>
+                    <li>✅ List comprehension is more Pythonic than loops</li>
+                    <li>✅ sort() modifies original, sorted() returns new list</li>
+                    <li>✅ Time complexity: Access O(1), Search O(n), Insert O(n)</li>
+                    <li>✅ Lists are mutable - be careful when copying</li>
+                </ul>
+
+                <h4>Tuples:</h4>
+                <ul>
+                    <li>✅ Use tuples for data that shouldn't change</li>
+                    <li>✅ Tuples are faster than lists</li>
+                    <li>✅ Can be used as dictionary keys (lists cannot)</li>
+                    <li>✅ Good for returning multiple values from functions</li>
+                    <li>✅ Single item tuple needs comma: (5,)</li>
+                </ul>
+
+                <h4>Sets:</h4>
+                <ul>
+                    <li>✅ Use sets to remove duplicates</li>
+                    <li>✅ Very fast membership testing: x in set is O(1)</li>
+                    <li>✅ Great for mathematical operations (union, intersection, etc.)</li>
+                    <li>✅ Sets are unordered - no indexing</li>
+                    <li>✅ {} creates dict, use set() for empty set</li>
+                </ul>
+
+                <h4>Dictionaries:</h4>
+                <ul>
+                    <li>✅ Use get() instead of [] to avoid KeyError</li>
+                    <li>✅ Keys must be immutable (strings, numbers, tuples)</li>
+                    <li>✅ Very fast lookup: O(1) time complexity</li>
+                    <li>✅ Use items() to get both keys and values</li>
+                    <li>✅ Ordered by insertion (Python 3.7+)</li>
+                </ul>
+
+                <h4>General Tips:</h4>
+                <ul>
+                    <li>✅ Choose right data structure for your problem</li>
+                    <li>✅ List: When order matters and data changes</li>
+                    <li>✅ Tuple: When order matters and data is fixed</li>
+                    <li>✅ Set: When uniqueness matters</li>
+                    <li>✅ Dictionary: When you need key-value mapping</li>
+                </ul>
+
+                <p class="info-box">
+                    <strong>💡 Interview Tip:</strong> Always explain your choice of data structure. Know the time and
+                    space complexity of operations.
+                </p>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <a href="control-flow.html" class="nav-btn prev">← Previous: Python Control Flow</a>
+            <a href="index.html" class="nav-btn next">Back to Index →</a>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Python Learning Hub | Made with ❤️ for Python learners</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+
+</html>
