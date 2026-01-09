@@ -12,6 +12,118 @@ body {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     min-height: 100vh;
     padding: 20px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #e0e0e0;
+}
+
+body.dark-mode header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+}
+
+body.dark-mode .search-container {
+    background: rgba(26, 26, 46, 0.6);
+}
+
+body.dark-mode #searchBar {
+    background: #16213e;
+    color: #e0e0e0;
+    border: 2px solid #334155;
+}
+
+body.dark-mode #searchBar::placeholder {
+    color: #94a3b8;
+}
+
+body.dark-mode #searchBar:focus {
+    border-color: #667eea;
+    background: #1a1a2e;
+}
+
+body.dark-mode .container {
+    background: #0f3460;
+    color: #e0e0e0;
+}
+
+body.dark-mode .topic-card {
+    background: #16213e;
+    border: 1px solid #334155;
+}
+
+body.dark-mode .topic-card:hover {
+    border-color: #667eea;
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+body.dark-mode .topic-content h2,
+body.dark-mode .topic-content h3,
+body.dark-mode .topic-content h4 {
+    color: #e0e0e0;
+}
+
+body.dark-mode .section-content {
+    background: #1a1a2e;
+    color: #e0e0e0;
+}
+
+body.dark-mode code {
+    background: #1a1a2e;
+    border: 1px solid #334155;
+    color: #e0e0e0;
+}
+
+body.dark-mode .info-box {
+    background: rgba(102, 126, 234, 0.1);
+    border-left-color: #667eea;
+    color: #e0e0e0;
+}
+
+body.dark-mode table {
+    border-color: #475569;
+    background: #1a1a2e;
+}
+
+body.dark-mode th {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    border-color: #475569;
+}
+
+body.dark-mode td {
+    border-color: #475569;
+    color: #e0e0e0;
+    background: #16213e;
+}
+
+body.dark-mode tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode tbody tr:nth-child(even) td {
+    background: #1a1a2e;
+}
+
+body.dark-mode tbody tr:hover {
+    background: rgba(102, 126, 234, 0.2);
+}
+
+body.dark-mode tbody tr:hover td {
+    background: rgba(102, 126, 234, 0.2);
+}
+
+body.dark-mode .nav-btn {
+    background: #1a1a2e;
+    color: #e0e0e0;
+    border: 2px solid #667eea;
+}
+
+body.dark-mode .nav-btn:hover {
+    background: #667eea;
+    color: white;
 }
 
 /* Container */
@@ -48,6 +160,36 @@ header {
 header h1 {
     font-size: 2.5em;
     margin-bottom: 10px;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 1.3em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(180deg);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.theme-toggle:active {
+    transform: rotate(180deg) scale(0.9);
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
 }
 

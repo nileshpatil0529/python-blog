@@ -250,16 +250,33 @@ function printPage() {
     window.print();
 }
 
-// Dark mode toggle (optional feature)
-function toggleDarkMode() {
+// Dark mode toggle
+function toggleTheme() {
     document.body.classList.toggle('dark-mode');
-    localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+    const isDark = document.body.classList.contains('dark-mode');
+    localStorage.setItem('darkMode', isDark);
+    
+    // Update button icon
+    const themeBtn = document.getElementById('themeToggle');
+    if (themeBtn) {
+        themeBtn.textContent = isDark ? '☀️' : '🌙';
+        themeBtn.title = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+    }
 }
 
-// Load dark mode preference
+// Load theme preference on page load
 document.addEventListener('DOMContentLoaded', function() {
-    if (localStorage.getItem('darkMode') === 'true') {
+    const isDark = localStorage.getItem('darkMode') === 'true';
+    
+    if (isDark) {
         document.body.classList.add('dark-mode');
+    }
+    
+    // Update button icon based on current theme
+    const themeBtn = document.getElementById('themeToggle');
+    if (themeBtn) {
+        themeBtn.textContent = isDark ? '☀️' : '🌙';
+        themeBtn.title = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
     }
 });
 
