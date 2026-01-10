@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modules and Packages - Python Learning Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="expandCollapseBtn" class="expand-collapse-btn" onclick="toggleAllSections()" title="Expand All">▼</button>
+    <a href="index.html" class="back-to-index-btn" title="Back to Index">🏠</a>
+    
+    <div class="container">
+        <header>
+            <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" title="Switch to Dark Mode">🌙</button>
+            <h1>🐍 Python Learning Hub</h1>
+        </header>
+
+        <main class="topic-content">
+            <h2>Modules and Packages in Python</h2>
+            
+            <section id="what-are-modules">
+                <h3>What are Modules?</h3>
+                <p>A module is a file containing Python code (functions, classes, variables) that can be imported and used in other Python programs. Modules help organize code and promote reusability.</p>
+                
+                <p><strong>Benefits of Modules:</strong></p>
+                <ul>
+                    <li><strong>Code Reusability:</strong> Write once, use in multiple programs</li>
+                    <li><strong>Organization:</strong> Keep related code together</li>
+                    <li><strong>Namespace:</strong> Avoid naming conflicts</li>
+                    <li><strong>Maintainability:</strong> Easy to update and debug</li>
+                    <li><strong>Collaboration:</strong> Team members can work on different modules</li>
+                </ul>
+
+                <p class="info-box">
+                    <strong>💡 Note:</strong> Any Python file (.py) can be a module. For example, a file named <strong>mymodule.py</strong> is a module named <strong>mymodule</strong>.
+                </p>
+            </section>
+
+            <section id="creating-module">
+                <h3>Creating a Custom Module</h3>
+                
+                <h4>Example: Create mymodule.py</h4>
+                <code># mymodule.py
+
+# Variables
+PI = 3.14159
+greeting = "Hello from mymodule"
+
+# Function
+def add(a, b):
+    """Add two numbers"""
+    return a + b
+
+def multiply(a, b):
+    """Multiply two numbers"""
+    return a * b
+
+# Class
+class Calculator:
+    def __init__(self):
+        self.result = 0
+    
+    def add(self, x):
+        self.result += x
+        return self.result</code>
+            </section>
+
+            <section id="import-methods">
+                <h3>Different Ways to Import Modules</h3>
+                
+                <h4>1. Import Entire Module</h4>
+                <code>import mymodule
+
+print(mymodule.PI)              # 3.14159
+print(mymodule.greeting)        # Hello from mymodule
+result = mymodule.add(5, 3)     # 8
+calc = mymodule.Calculator()    # Create object</code>
+
+                <h4>2. Import with Alias (as)</h4>
+                <code>import mymodule as mm
+
+print(mm.PI)                    # 3.14159
+result = mm.multiply(4, 5)      # 20</code>
+
+                <h4>3. Import Specific Items (from...import)</h4>
+                <code>from mymodule import add, PI
+
+print(PI)                       # 3.14159 (no prefix needed)
+result = add(10, 20)            # 30</code>
+
+                <h4>4. Import All Items (from...import *)</h4>
+                <code>from mymodule import *
+
+print(PI)                       # 3.14159
+result = add(5, 5)              # 10
+result2 = multiply(3, 4)        # 12</code>
+
+                <p class="info-box">
+                    <strong>⚠️ Warning:</strong> Avoid using <strong>from module import *</strong> as it can cause naming conflicts and makes code harder to understand.
+                </p>
+
+                <h4>5. Import Multiple Items with Alias</h4>
+                <code>from mymodule import add as addition, multiply as mult
+
+result1 = addition(5, 3)        # 8
+result2 = mult(4, 6)            # 24</code>
+            </section>
+
+            <section id="module-search-path">
+                <h3>Module Search Path</h3>
+                <p>When you import a module, Python searches for it in the following order:</p>
+                
+                <ol>
+                    <li><strong>Current Directory:</strong> The directory of the script being run</li>
+                    <li><strong>PYTHONPATH:</strong> Environment variable with list of directories</li>
+                    <li><strong>Standard Library:</strong> Default installation directory</li>
+                    <li><strong>Site-Packages:</strong> Third-party packages directory</li>
+                </ol>
+
+                <code>import sys
+
+# View all search paths
+print(sys.path)
+
+# Add custom path
+sys.path.append('/path/to/your/modules')</code>
+            </section>
+
+            <section id="built-in-attributes">
+                <h3>Module Attributes</h3>
+                
+                <h4>Important Module Attributes:</h4>
+                <code>import mymodule
+
+# Module name
+print(mymodule.__name__)        # 'mymodule'
+
+# Module file path
+print(mymodule.__file__)        # Full path to mymodule.py
+
+# Module docstring
+print(mymodule.__doc__)         # Module's docstring
+
+# List all attributes
+print(dir(mymodule))            # All functions, classes, variables</code>
+
+                <h4>__name__ == "__main__"</h4>
+                <p>Special check to see if module is being run directly or imported.</p>
+                <code># mymodule.py
+
+def main():
+    print("Running as main program")
+
+if __name__ == "__main__":
+    # This code runs only when module is executed directly
+    main()
+else:
+    # This code runs when module is imported
+    print("Module imported")</code>
+            </section>
+
+            <section id="standard-library">
+                <h3>Python Standard Library Overview</h3>
+                <p>Python comes with a rich standard library containing many built-in modules.</p>
+
+                <h4>1. math - Mathematical Functions</h4>
+                <code>import math
+
+print(math.pi)                  # 3.141592653589793
+print(math.sqrt(16))            # 4.0
+print(math.ceil(4.3))           # 5
+print(math.floor(4.9))          # 4
+print(math.pow(2, 3))           # 8.0
+print(math.factorial(5))        # 120
+print(math.sin(math.pi/2))      # 1.0
+print(math.log(10))             # 2.302585092994046
+print(math.degrees(math.pi))    # 180.0
+print(math.radians(180))        # 3.141592653589793</code>
+
+                <h4>2. random - Random Number Generation</h4>
+                <code>import random
+
+# Random float between 0 and 1
+print(random.random())          # 0.572846...
+
+# Random integer in range
+print(random.randint(1, 10))    # 7
+
+# Random choice from list
+colors = ["red", "green", "blue"]
+print(random.choice(colors))    # green
+
+# Shuffle list
+numbers = [1, 2, 3, 4, 5]
+random.shuffle(numbers)
+print(numbers)                  # [3, 1, 5, 2, 4]
+
+# Random sample (multiple items)
+print(random.sample(range(1, 50), 5))  # [23, 7, 41, 12, 33]
+
+# Random float in range
+print(random.uniform(1.5, 5.5)) # 3.847251...</code>
+
+                <h4>3. datetime - Date and Time</h4>
+                <code>from datetime import datetime, date, time, timedelta
+
+# Current date and time
+now = datetime.now()
+print(now)                      # 2026-01-11 10:30:45.123456
+
+# Current date
+today = date.today()
+print(today)                    # 2026-01-11
+
+# Create specific date
+birthday = date(1990, 5, 15)
+print(birthday)                 # 1990-05-15
+
+# Format date
+print(now.strftime("%d/%m/%Y"))       # 11/01/2026
+print(now.strftime("%B %d, %Y"))      # January 11, 2026
+print(now.strftime("%H:%M:%S"))       # 10:30:45
+
+# Date arithmetic
+tomorrow = today + timedelta(days=1)
+next_week = today + timedelta(weeks=1)
+print(tomorrow)                 # 2026-01-12</code>
+
+                <h4>4. os - Operating System Interface</h4>
+                <code>import os
+
+# Current working directory
+print(os.getcwd())              # C:\Users\name\Documents
+
+# Change directory
+os.chdir('C:\\Users')
+
+# List files in directory
+print(os.listdir('.'))          # ['file1.txt', 'file2.py']
+
+# Check if path exists
+print(os.path.exists('file.txt'))  # True or False
+
+# Check if it's a file
+print(os.path.isfile('file.txt'))  # True or False
+
+# Check if it's a directory
+print(os.path.isdir('folder'))     # True or False
+
+# Join paths (platform independent)
+path = os.path.join('folder', 'subfolder', 'file.txt')
+print(path)                     # folder\subfolder\file.txt
+
+# Get file size
+size = os.path.getsize('file.txt')
+
+# Create directory
+os.mkdir('new_folder')
+
+# Remove file
+os.remove('file.txt')
+
+# Rename file
+os.rename('old.txt', 'new.txt')
+
+# Environment variables
+print(os.environ.get('PATH'))</code>
+
+                <h4>5. sys - System-specific Parameters</h4>
+                <code>import sys
+
+# Python version
+print(sys.version)              # 3.11.0
+
+# Platform
+print(sys.platform)             # win32, linux, darwin
+
+# Command line arguments
+print(sys.argv)                 # ['script.py', 'arg1', 'arg2']
+
+# Exit program
+# sys.exit()
+
+# Module search path
+print(sys.path)
+
+# Standard input/output
+sys.stdout.write("Hello\n")
+line = sys.stdin.readline()</code>
+
+                <h4>6. json - JSON Encoder/Decoder</h4>
+                <code>import json
+
+# Python to JSON (serialize)
+data = {"name": "Alice", "age": 25, "city": "New York"}
+json_string = json.dumps(data)
+print(json_string)              # {"name": "Alice", "age": 25, "city": "New York"}
+
+# JSON to Python (deserialize)
+json_str = '{"name": "Bob", "age": 30}'
+python_dict = json.loads(json_str)
+print(python_dict)              # {'name': 'Bob', 'age': 30}
+
+# Write to file
+with open('data.json', 'w') as f:
+    json.dump(data, f, indent=4)
+
+# Read from file
+with open('data.json', 'r') as f:
+    loaded_data = json.load(f)</code>
+
+                <h4>7. re - Regular Expressions</h4>
+                <code>import re
+
+text = "My email is test@example.com and phone is 123-456-7890"
+
+# Search for pattern
+match = re.search(r'\d{3}-\d{3}-\d{4}', text)
+if match:
+    print(match.group())        # 123-456-7890
+
+# Find all occurrences
+emails = re.findall(r'\S+@\S+', text)
+print(emails)                   # ['test@example.com']
+
+# Replace pattern
+new_text = re.sub(r'\d', 'X', text)
+print(new_text)                 # My email is test@example.com and phone is XXX-XXX-XXXX
+
+# Split by pattern
+words = re.split(r'\s+', "Hello   World  Python")
+print(words)                    # ['Hello', 'World', 'Python']</code>
+
+                <h4>8. collections - Container Data Types</h4>
+                <code>from collections import Counter, defaultdict, OrderedDict, deque
+
+# Counter - Count elements
+words = ['apple', 'banana', 'apple', 'cherry', 'banana', 'apple']
+counter = Counter(words)
+print(counter)                  # Counter({'apple': 3, 'banana': 2, 'cherry': 1})
+print(counter.most_common(2))   # [('apple', 3), ('banana', 2)]
+
+# defaultdict - Dict with default value
+dd = defaultdict(int)
+dd['count'] += 1
+print(dd['count'])              # 1
+
+# deque - Double-ended queue
+dq = deque([1, 2, 3])
+dq.append(4)                    # Add to right
+dq.appendleft(0)                # Add to left
+print(dq)                       # deque([0, 1, 2, 3, 4])</code>
+
+                <h4>9. time - Time Access and Conversions</h4>
+                <code>import time
+
+# Current time (seconds since epoch)
+print(time.time())              # 1736596245.123456
+
+# Sleep for seconds
+print("Waiting...")
+time.sleep(2)                   # Pause for 2 seconds
+print("Done!")
+
+# Measure execution time
+start = time.time()
+# Your code here
+end = time.time()
+print(f"Execution time: {end - start} seconds")
+
+# Format time
+print(time.strftime("%Y-%m-%d %H:%M:%S"))  # 2026-01-11 10:30:45</code>
+
+                <h4>10. pathlib - Object-oriented File Paths</h4>
+                <code>from pathlib import Path
+
+# Create path object
+path = Path('folder/subfolder/file.txt')
+
+# Check if exists
+print(path.exists())            # True or False
+
+# Get parent directory
+print(path.parent)              # folder/subfolder
+
+# Get file name
+print(path.name)                # file.txt
+
+# Get extension
+print(path.suffix)              # .txt
+
+# Create directory
+Path('new_folder').mkdir(exist_ok=True)
+
+# List all files
+for file in Path('.').glob('*.py'):
+    print(file)</code>
+
+                <h4>11. itertools - Iterator Functions</h4>
+                <code>from itertools import count, cycle, repeat, chain, combinations, permutations
+
+# Infinite counter
+# for i in count(10, 2):  # Start at 10, step by 2
+#     print(i)  # 10, 12, 14, 16...
+
+# Cycle through items
+colors = cycle(['red', 'green', 'blue'])
+for i in range(6):
+    print(next(colors))  # red, green, blue, red, green, blue
+
+# Repeat value
+for x in repeat('Hello', 3):
+    print(x)  # Hello, Hello, Hello
+
+# Chain iterables
+combined = chain([1, 2], [3, 4], [5, 6])
+print(list(combined))           # [1, 2, 3, 4, 5, 6]
+
+# Combinations
+print(list(combinations([1, 2, 3], 2)))  # [(1, 2), (1, 3), (2, 3)]
+
+# Permutations
+print(list(permutations([1, 2, 3], 2)))  # [(1, 2), (1, 3), (2, 1), (2, 3), (3, 1), (3, 2)]</code>
+
+                <h4>12. statistics - Statistical Functions</h4>
+                <code>import statistics
+
+data = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+print(statistics.mean(data))        # 5.5 (average)
+print(statistics.median(data))      # 5.5 (middle value)
+print(statistics.mode([1, 1, 2, 3])) # 1 (most common)
+print(statistics.stdev(data))       # 3.02... (standard deviation)
+print(statistics.variance(data))    # 9.16... (variance)</code>
+            </section>
+
+            <section id="packages">
+                <h3>What are Packages?</h3>
+                <p>A package is a collection of modules organized in a directory hierarchy. Packages help structure large projects.</p>
+                
+                <p><strong>Package Structure:</strong></p>
+                <code>mypackage/
+    __init__.py          # Makes it a package (can be empty)
+    module1.py           # Module 1
+    module2.py           # Module 2
+    subpackage/
+        __init__.py      # Subpackage
+        module3.py       # Module 3</code>
+
+                <h4>Creating a Package Example:</h4>
+                
+                <p><strong>1. Create directory structure:</strong></p>
+                <code># mypackage/__init__.py
+print("Initializing mypackage")
+
+# mypackage/module1.py
+def function1():
+    return "Function from module1"
+
+# mypackage/module2.py
+def function2():
+    return "Function from module2"
+
+# mypackage/subpackage/__init__.py
+print("Initializing subpackage")
+
+# mypackage/subpackage/module3.py
+def function3():
+    return "Function from module3"</code>
+
+                <h4>Using the Package:</h4>
+                <code># Import from package
+from mypackage import module1
+print(module1.function1())
+
+# Import from subpackage
+from mypackage.subpackage import module3
+print(module3.function3())
+
+# Import specific function
+from mypackage.module2 import function2
+print(function2())</code>
+            </section>
+
+            <section id="init-file">
+                <h3>__init__.py File</h3>
+                <p>The <strong>__init__.py</strong> file makes a directory a Python package. It can be empty or contain initialization code.</p>
+                
+                <h4>Using __init__.py for Easy Imports:</h4>
+                <code># mypackage/__init__.py
+from .module1 import function1
+from .module2 import function2
+from .subpackage.module3 import function3
+
+__all__ = ['function1', 'function2', 'function3']
+
+# Now you can do:
+# from mypackage import function1, function2, function3</code>
+            </section>
+
+            <section id="third-party">
+                <h3>Third-Party Packages</h3>
+                <p>Python has a vast ecosystem of third-party packages available through PyPI (Python Package Index).</p>
+                
+                <h4>Installing Packages with pip:</h4>
+                <code># Install a package
+pip install package_name
+
+# Install specific version
+pip install package_name==1.2.3
+
+# Install from requirements.txt
+pip install -r requirements.txt
+
+# Upgrade package
+pip install --upgrade package_name
+
+# Uninstall package
+pip uninstall package_name
+
+# List installed packages
+pip list
+
+# Show package information
+pip show package_name
+
+# Freeze current packages
+pip freeze > requirements.txt</code>
+
+                <h4>Popular Third-Party Packages:</h4>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Package</th>
+                                <th>Purpose</th>
+                                <th>Installation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>requests</strong></td>
+                                <td>HTTP library for API calls</td>
+                                <td>pip install requests</td>
+                            </tr>
+                            <tr>
+                                <td><strong>numpy</strong></td>
+                                <td>Numerical computing</td>
+                                <td>pip install numpy</td>
+                            </tr>
+                            <tr>
+                                <td><strong>pandas</strong></td>
+                                <td>Data analysis and manipulation</td>
+                                <td>pip install pandas</td>
+                            </tr>
+                            <tr>
+                                <td><strong>matplotlib</strong></td>
+                                <td>Data visualization</td>
+                                <td>pip install matplotlib</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Flask</strong></td>
+                                <td>Web framework</td>
+                                <td>pip install flask</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Django</strong></td>
+                                <td>Full-stack web framework</td>
+                                <td>pip install django</td>
+                            </tr>
+                            <tr>
+                                <td><strong>pytest</strong></td>
+                                <td>Testing framework</td>
+                                <td>pip install pytest</td>
+                            </tr>
+                            <tr>
+                                <td><strong>beautifulsoup4</strong></td>
+                                <td>Web scraping</td>
+                                <td>pip install beautifulsoup4</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Using requests Package:</h4>
+                <code>import requests
+
+# Make GET request
+response = requests.get('https://api.github.com')
+print(response.status_code)     # 200
+print(response.json())          # JSON response
+
+# Make POST request
+data = {'name': 'Alice', 'age': 25}
+response = requests.post('https://api.example.com', json=data)
+
+# With parameters
+params = {'page': 1, 'limit': 10}
+response = requests.get('https://api.example.com', params=params)</code>
+            </section>
+
+            <section id="import-best-practices">
+                <h3>Import Best Practices</h3>
+                
+                <ul>
+                    <li>✅ <strong>Import Order:</strong> Standard library → Third-party → Local modules</li>
+                    <li>✅ <strong>One Import Per Line:</strong> Makes code clearer</li>
+                    <li>✅ <strong>Use Absolute Imports:</strong> More readable than relative imports</li>
+                    <li>✅ <strong>Avoid Wildcard Imports:</strong> Don't use <code>from module import *</code></li>
+                    <li>✅ <strong>Group Imports:</strong> Separate groups with blank lines</li>
+                </ul>
+
+                <h4>Good Import Style:</h4>
+                <code># Standard library imports
+import os
+import sys
+from datetime import datetime
+
+# Third-party imports
+import numpy as np
+import pandas as pd
+import requests
+
+# Local application imports
+from mypackage import module1
+from mypackage.subpackage import module3</code>
+
+                <h4>Bad Import Style:</h4>
+                <code># ❌ Don't do this
+from math import *
+from os import *
+import sys, os, json  # Multiple on one line</code>
+            </section>
+
+            <section id="reload-module">
+                <h3>Reloading Modules</h3>
+                <p>Once imported, a module is cached. To reload changes, use importlib.</p>
+                
+                <code>import mymodule
+import importlib
+
+# Make changes to mymodule.py
+
+# Reload the module
+importlib.reload(mymodule)</code>
+            </section>
+
+            <section id="interview-tips">
+                <h3>Interview Quick Tips</h3>
+                <ul>
+                    <li>✅ A <strong>module</strong> is a single Python file (.py)</li>
+                    <li>✅ A <strong>package</strong> is a directory containing modules and __init__.py</li>
+                    <li>✅ Use <strong>import module</strong> to import entire module</li>
+                    <li>✅ Use <strong>from module import item</strong> to import specific items</li>
+                    <li>✅ Use <strong>import module as alias</strong> for shorter names</li>
+                    <li>✅ <strong>__name__ == "__main__"</strong> checks if script is run directly</li>
+                    <li>✅ <strong>__init__.py</strong> makes a directory a package</li>
+                    <li>✅ Python searches: Current dir → PYTHONPATH → Standard lib → Site-packages</li>
+                    <li>✅ <strong>dir(module)</strong> lists all attributes in module</li>
+                    <li>✅ <strong>help(module)</strong> shows module documentation</li>
+                    <li>✅ <strong>pip</strong> is Python's package installer (pip install package_name)</li>
+                    <li>✅ <strong>PyPI</strong> is the Python Package Index (pypi.org)</li>
+                    <li>✅ Standard library includes: math, random, datetime, os, sys, json, re</li>
+                    <li>✅ Avoid <strong>from module import *</strong> (wildcard imports)</li>
+                    <li>✅ Use <strong>importlib.reload()</strong> to reload modified modules</li>
+                </ul>
+            </section>
+
+            <section id="practice-questions">
+                <h3>Practice Questions with Solutions</h3>
+                
+                <h4>Question 1: What's the difference between a module and a package?</h4>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                    <li><strong>Module:</strong> A single Python file (.py) containing code</li>
+                    <li><strong>Package:</strong> A directory containing multiple modules and an __init__.py file</li>
+                    <li>Example: <code>math</code> is a module, <code>numpy</code> is a package</li>
+                </ul>
+
+                <h4>Question 2: Create a module called calculator.py with add, subtract, multiply, divide functions</h4>
+                <p><strong>Solution:</strong></p>
+                <code># calculator.py
+
+def add(a, b):
+    """Add two numbers"""
+    return a + b
+
+def subtract(a, b):
+    """Subtract b from a"""
+    return a - b
+
+def multiply(a, b):
+    """Multiply two numbers"""
+    return a * b
+
+def divide(a, b):
+    """Divide a by b"""
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
+    return a / b
+
+# Usage:
+# import calculator
+# result = calculator.add(5, 3)  # 8</code>
+
+                <h4>Question 3: What will be the output?</h4>
+                <code># mymodule.py
+print("Module imported")
+
+def greet():
+    print("Hello")
+
+if __name__ == "__main__":
+    print("Running directly")
+    greet()
+
+# When you run: python mymodule.py
+# Output: ?</code>
+                <p><strong>Solution:</strong></p>
+                <code># Output:
+Module imported
+Running directly
+Hello
+
+# When you import mymodule in another file
+# Output:
+Module imported</code>
+
+                <h4>Question 4: Create a package structure for a library management system</h4>
+                <p><strong>Solution:</strong></p>
+                <code>library/
+    __init__.py
+    books/
+        __init__.py
+        fiction.py
+        nonfiction.py
+    members/
+        __init__.py
+        student.py
+        faculty.py
+    utils/
+        __init__.py
+        database.py
+        helpers.py</code>
+
+                <h4>Question 5: How to install multiple packages at once?</h4>
+                <p><strong>Solution:</strong></p>
+                <code># Method 1: Create requirements.txt
+# requirements.txt:
+requests==2.28.0
+numpy==1.24.0
+pandas==1.5.0
+
+# Install all:
+pip install -r requirements.txt
+
+# Method 2: Install multiple on command line:
+pip install requests numpy pandas</code>
+
+                <h4>Question 6: Write code to find all .py files in current directory using os module</h4>
+                <p><strong>Solution:</strong></p>
+                <code>import os
+
+# Method 1: Using os.listdir()
+py_files = [f for f in os.listdir('.') if f.endswith('.py')]
+print(py_files)
+
+# Method 2: Using os.walk()
+for root, dirs, files in os.walk('.'):
+    for file in files:
+        if file.endswith('.py'):
+            print(os.path.join(root, file))</code>
+
+                <h4>Question 7: Use datetime to calculate days between two dates</h4>
+                <p><strong>Solution:</strong></p>
+                <code>from datetime import datetime
+
+date1 = datetime(2026, 1, 1)
+date2 = datetime(2026, 12, 31)
+
+difference = date2 - date1
+print(f"Days: {difference.days}")  # 364 days
+
+# With today's date
+from datetime import date
+today = date.today()
+birthday = date(2026, 5, 15)
+days_until = (birthday - today).days
+print(f"Days until birthday: {days_until}")</code>
+
+                <h4>Question 8: Use random module to create a simple dice game</h4>
+                <p><strong>Solution:</strong></p>
+                <code>import random
+
+def roll_dice():
+    """Roll a dice and return number 1-6"""
+    return random.randint(1, 6)
+
+def play_game():
+    """Simple dice game"""
+    player1 = roll_dice()
+    player2 = roll_dice()
+    
+    print(f"Player 1 rolled: {player1}")
+    print(f"Player 2 rolled: {player2}")
+    
+    if player1 > player2:
+        print("Player 1 wins!")
+    elif player2 > player1:
+        print("Player 2 wins!")
+    else:
+        print("It's a tie!")
+
+play_game()</code>
+
+                <h4>Question 9: Use json module to save and load dictionary to file</h4>
+                <p><strong>Solution:</strong></p>
+                <code>import json
+
+# Data to save
+student = {
+    "name": "Alice",
+    "age": 20,
+    "grades": [85, 90, 92],
+    "enrolled": True
+}
+
+# Save to file
+with open('student.json', 'w') as f:
+    json.dump(student, f, indent=4)
+
+# Load from file
+with open('student.json', 'r') as f:
+    loaded_student = json.load(f)
+    print(loaded_student)</code>
+
+                <h4>Question 10: Create a custom exception in a module</h4>
+                <p><strong>Solution:</strong></p>
+                <code># mymodule.py
+
+class InvalidAgeError(Exception):
+    """Custom exception for invalid age"""
+    def __init__(self, age, message="Age must be between 0 and 120"):
+        self.age = age
+        self.message = message
+        super().__init__(self.message)
+
+def validate_age(age):
+    """Validate age"""
+    if age < 0 or age > 120:
+        raise InvalidAgeError(age)
+    return True
+
+# Usage:
+# from mymodule import validate_age, InvalidAgeError
+# try:
+#     validate_age(150)
+# except InvalidAgeError as e:
+#     print(f"Error: {e}")</code>
+            </section>
+
+            <section id="common-modules-reference">
+                <h3>Quick Reference: Common Standard Library Modules</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Modules</th>
+                                <th>Common Use</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Math</strong></td>
+                                <td>math, random, statistics</td>
+                                <td>Mathematical operations, random numbers, statistics</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Date/Time</strong></td>
+                                <td>datetime, time, calendar</td>
+                                <td>Date and time operations</td>
+                            </tr>
+                            <tr>
+                                <td><strong>File/Path</strong></td>
+                                <td>os, pathlib, shutil</td>
+                                <td>File system operations</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Data</strong></td>
+                                <td>json, csv, pickle</td>
+                                <td>Data serialization and file formats</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Text</strong></td>
+                                <td>re, string</td>
+                                <td>String operations and regex</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Collections</strong></td>
+                                <td>collections, itertools</td>
+                                <td>Specialized data structures and iterators</td>
+                            </tr>
+                            <tr>
+                                <td><strong>System</strong></td>
+                                <td>sys, argparse, logging</td>
+                                <td>System operations, command-line args, logging</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Internet</strong></td>
+                                <td>urllib, http, email</td>
+                                <td>Network operations</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <a href="functions.html" class="nav-btn prev">← Previous: Functions</a>
+            <a href="index.html" class="nav-btn next">Back to Index →</a>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Python Learning Hub | Made with ❤️ for Python learners</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

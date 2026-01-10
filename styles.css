@@ -8,8 +8,8 @@
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
-    color: #333;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #1f2937;
+    background: linear-gradient(135deg, #fdfbf7 0%, #f8f5f0 100%);
     min-height: 100vh;
     padding: 20px;
     transition: background 0.3s ease, color 0.3s ease;

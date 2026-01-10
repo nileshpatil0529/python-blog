@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Handling - Python Learning Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="expandCollapseBtn" class="expand-collapse-btn" onclick="toggleAllSections()" title="Expand All">▼</button>
+    <a href="index.html" class="back-to-index-btn" title="Back to Index">🏠</a>
+    
+    <div class="container">
+        <header>
+            <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" title="Switch to Dark Mode">🌙</button>
+            <h1>🐍 Python Learning Hub</h1>
+        </header>
+
+        <main class="topic-content">
+            <h2>File Handling in Python</h2>
+            
+            <section id="what-is-file-handling">
+                <h3>What is File Handling?</h3>
+                <p>File handling is the process of reading from and writing to files on your computer's storage. Python provides built-in functions and methods to work with files easily.</p>
+                
+                <p><strong>Why File Handling is Important:</strong></p>
+                <ul>
+                    <li><strong>Data Persistence:</strong> Save data permanently (survives program restarts)</li>
+                    <li><strong>Data Processing:</strong> Read large datasets, process, and save results</li>
+                    <li><strong>Configuration:</strong> Store application settings and configurations</li>
+                    <li><strong>Logging:</strong> Record program events and errors</li>
+                    <li><strong>Data Exchange:</strong> Share data between different programs</li>
+                </ul>
+            </section>
+
+            <section id="file-types">
+                <h3>Types of Files</h3>
+                
+                <h4>1. Text Files (.txt, .csv, .json, .xml)</h4>
+                <p>Files containing human-readable text. Opened in text mode.</p>
+                <code>example.txt
+data.csv
+config.json</code>
+
+                <h4>2. Binary Files (.jpg, .png, .pdf, .exe, .mp3)</h4>
+                <p>Files containing binary data (not human-readable). Opened in binary mode.</p>
+                <code>image.jpg
+document.pdf
+video.mp4</code>
+            </section>
+
+            <section id="opening-files">
+                <h3>Opening Files - open() Function</h3>
+                <p>The <strong>open()</strong> function is used to open files in Python.</p>
+                
+                <h4>Syntax:</h4>
+                <code>file_object = open(filename, mode, encoding)</code>
+
+                <h4>File Modes:</h4>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mode</th>
+                                <th>Description</th>
+                                <th>Creates File?</th>
+                                <th>Cursor Position</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>'r'</strong></td>
+                                <td>Read (default). File must exist</td>
+                                <td>❌ Error if not exists</td>
+                                <td>Beginning</td>
+                            </tr>
+                            <tr>
+                                <td><strong>'w'</strong></td>
+                                <td>Write. Overwrites existing content</td>
+                                <td>✅ Creates if not exists</td>
+                                <td>Beginning</td>
+                            </tr>
+                            <tr>
+                                <td><strong>'a'</strong></td>
+                                <td>Append. Adds to end of file</td>
+                                <td>✅ Creates if not exists</td>
+                                <td>End</td>
+                            </tr>
+                            <tr>
+                                <td><strong>'x'</strong></td>
+                                <td>Exclusive creation. Fails if exists</td>
+                                <td>✅ Only if not exists</td>
+                                <td>Beginning</td>
+                            </tr>
+                            <tr>
+                                <td><strong>'r+'</strong></td>
+                                <td>Read and Write. File must exist</td>
+                                <td>❌ Error if not exists</td>
+                                <td>Beginning</td>
+                            </tr>
+                            <tr>
+                                <td><strong>'w+'</strong></td>
+                                <td>Read and Write. Overwrites content</td>
+                                <td>✅ Creates if not exists</td>
+                                <td>Beginning</td>
+                            </tr>
+                            <tr>
+                                <td><strong>'a+'</strong></td>
+                                <td>Read and Append</td>
+                                <td>✅ Creates if not exists</td>
+                                <td>End</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Binary Modes (add 'b'):</h4>
+                <code>'rb'  - Read binary
+'wb'  - Write binary
+'ab'  - Append binary
+'rb+' - Read and write binary</code>
+
+                <p class="info-box">
+                    <strong>💡 Important:</strong> Always close files after use with <strong>close()</strong> or use <strong>with</strong> statement for automatic closing.
+                </p>
+            </section>
+
+            <section id="reading-files">
+                <h3>Reading Files</h3>
+                
+                <h4>Method 1: read() - Read Entire File</h4>
+                <code># Read entire file content
+file = open('example.txt', 'r')
+content = file.read()
+print(content)
+file.close()
+
+# Read specific number of characters
+file = open('example.txt', 'r')
+content = file.read(10)  # Read first 10 characters
+print(content)
+file.close()</code>
+
+                <h4>Method 2: readline() - Read One Line</h4>
+                <code># Read one line at a time
+file = open('example.txt', 'r')
+line1 = file.readline()
+line2 = file.readline()
+print(line1)
+print(line2)
+file.close()</code>
+
+                <h4>Method 3: readlines() - Read All Lines as List</h4>
+                <code># Read all lines into a list
+file = open('example.txt', 'r')
+lines = file.readlines()
+print(lines)  # ['Line 1\n', 'Line 2\n', 'Line 3\n']
+file.close()
+
+# Process each line
+for line in lines:
+    print(line.strip())  # Remove \n</code>
+
+                <h4>Method 4: Iterate Over File Object (Best Practice)</h4>
+                <code># Most memory efficient way
+file = open('example.txt', 'r')
+for line in file:
+    print(line.strip())
+file.close()</code>
+
+                <h4>Using with Statement (Recommended):</h4>
+                <code># Automatically closes file
+with open('example.txt', 'r') as file:
+    content = file.read()
+    print(content)
+# File is automatically closed here</code>
+            </section>
+
+            <section id="writing-files">
+                <h3>Writing to Files</h3>
+                
+                <h4>Method 1: write() - Write String</h4>
+                <code># Write to file (overwrites existing content)
+with open('output.txt', 'w') as file:
+    file.write("Hello, World!\n")
+    file.write("This is line 2\n")
+
+# Note: write() doesn't add newline automatically</code>
+
+                <h4>Method 2: writelines() - Write List of Strings</h4>
+                <code># Write multiple lines
+lines = ["Line 1\n", "Line 2\n", "Line 3\n"]
+
+with open('output.txt', 'w') as file:
+    file.writelines(lines)
+
+# Note: writelines() doesn't add newlines automatically</code>
+
+                <h4>Append Mode Example:</h4>
+                <code># Append to existing file
+with open('output.txt', 'a') as file:
+    file.write("New line appended\n")
+    file.write("Another line\n")</code>
+
+                <h4>Write with Formatting:</h4>
+                <code>name = "Alice"
+age = 25
+score = 95.5
+
+with open('data.txt', 'w') as file:
+    file.write(f"Name: {name}\n")
+    file.write(f"Age: {age}\n")
+    file.write(f"Score: {score:.2f}\n")</code>
+            </section>
+
+            <section id="with-statement">
+                <h3>with Statement (Context Manager)</h3>
+                <p>The <strong>with</strong> statement automatically handles file closing, even if errors occur.</p>
+                
+                <h4>Without with Statement:</h4>
+                <code># Manual handling (not recommended)
+file = open('example.txt', 'r')
+try:
+    content = file.read()
+    print(content)
+finally:
+    file.close()  # Must remember to close</code>
+
+                <h4>With with Statement (Recommended):</h4>
+                <code># Automatic handling (recommended)
+with open('example.txt', 'r') as file:
+    content = file.read()
+    print(content)
+# File automatically closed, even if error occurs</code>
+
+                <h4>Multiple Files:</h4>
+                <code># Open multiple files
+with open('input.txt', 'r') as infile, open('output.txt', 'w') as outfile:
+    content = infile.read()
+    outfile.write(content.upper())</code>
+            </section>
+
+            <section id="file-methods">
+                <h3>File Object Methods</h3>
+                
+                <h4>1. tell() - Get Current Position</h4>
+                <code>with open('example.txt', 'r') as file:
+    print(file.tell())      # 0 (beginning)
+    file.read(5)
+    print(file.tell())      # 5 (after reading 5 chars)</code>
+
+                <h4>2. seek() - Move to Specific Position</h4>
+                <code>with open('example.txt', 'r') as file:
+    file.seek(10)           # Move to position 10
+    content = file.read()
+    print(content)
+    
+    file.seek(0)            # Move back to beginning
+    first_line = file.readline()</code>
+
+                <h4>3. readable() - Check if File is Readable</h4>
+                <code>with open('example.txt', 'r') as file:
+    print(file.readable())  # True
+
+with open('example.txt', 'w') as file:
+    print(file.readable())  # False</code>
+
+                <h4>4. writable() - Check if File is Writable</h4>
+                <code>with open('example.txt', 'r') as file:
+    print(file.writable())  # False
+
+with open('example.txt', 'w') as file:
+    print(file.writable())  # True</code>
+
+                <h4>5. closed - Check if File is Closed</h4>
+                <code>file = open('example.txt', 'r')
+print(file.closed)          # False
+file.close()
+print(file.closed)          # True</code>
+
+                <h4>6. name - Get File Name</h4>
+                <code>with open('example.txt', 'r') as file:
+    print(file.name)        # example.txt</code>
+
+                <h4>7. mode - Get File Mode</h4>
+                <code>with open('example.txt', 'r') as file:
+    print(file.mode)        # r</code>
+            </section>
+
+            <section id="binary-files">
+                <h3>Working with Binary Files</h3>
+                
+                <h4>Reading Binary Files:</h4>
+                <code># Read image file
+with open('image.jpg', 'rb') as file:
+    data = file.read()
+    print(len(data))        # Size in bytes
+
+# Copy binary file
+with open('image.jpg', 'rb') as source:
+    with open('copy.jpg', 'wb') as destination:
+        destination.write(source.read())</code>
+
+                <h4>Working with Bytes:</h4>
+                <code># Write binary data
+binary_data = bytes([65, 66, 67, 68])  # ABCD in ASCII
+with open('data.bin', 'wb') as file:
+    file.write(binary_data)
+
+# Read binary data
+with open('data.bin', 'rb') as file:
+    data = file.read()
+    print(data)             # b'ABCD'
+    print(list(data))       # [65, 66, 67, 68]</code>
+            </section>
+
+            <section id="file-paths">
+                <h3>Working with File Paths</h3>
+                
+                <h4>Using os Module:</h4>
+                <code>import os
+
+# Current working directory
+print(os.getcwd())
+# Output: C:\Users\name\Documents
+
+# Change directory
+os.chdir('C:\\Users\\name\\Downloads')
+
+# Absolute path
+abs_path = os.path.abspath('file.txt')
+print(abs_path)
+# Output: C:\Users\name\Documents\file.txt
+
+# Join paths (platform independent)
+path = os.path.join('folder', 'subfolder', 'file.txt')
+print(path)
+# Windows: folder\subfolder\file.txt
+# Linux/Mac: folder/subfolder/file.txt
+
+# Split path
+dir_name, file_name = os.path.split('folder/file.txt')
+print(dir_name)             # folder
+print(file_name)            # file.txt
+
+# Get directory name
+print(os.path.dirname('/home/user/file.txt'))  # /home/user
+
+# Get file name
+print(os.path.basename('/home/user/file.txt'))  # file.txt
+
+# Split extension
+name, ext = os.path.splitext('document.txt')
+print(name)                 # document
+print(ext)                  # .txt</code>
+
+                <h4>Checking Path Existence:</h4>
+                <code>import os
+
+# Check if path exists
+print(os.path.exists('file.txt'))       # True or False
+
+# Check if it's a file
+print(os.path.isfile('file.txt'))       # True or False
+
+# Check if it's a directory
+print(os.path.isdir('folder'))          # True or False
+
+# Check if it's absolute path
+print(os.path.isabs('/home/user'))      # True
+print(os.path.isabs('file.txt'))        # False</code>
+
+                <h4>File and Directory Information:</h4>
+                <code>import os
+
+# Get file size (in bytes)
+size = os.path.getsize('file.txt')
+print(f"Size: {size} bytes")
+
+# Get last modification time
+mod_time = os.path.getmtime('file.txt')
+from datetime import datetime
+print(datetime.fromtimestamp(mod_time))
+
+# List directory contents
+files = os.listdir('.')
+print(files)
+
+# List with full paths
+for file in os.listdir('.'):
+    full_path = os.path.join('.', file)
+    print(full_path)</code>
+            </section>
+
+            <section id="pathlib-module">
+                <h3>Using pathlib Module (Modern Approach)</h3>
+                <p>The <strong>pathlib</strong> module provides an object-oriented approach to file paths.</p>
+                
+                <h4>Creating Path Objects:</h4>
+                <code>from pathlib import Path
+
+# Current directory
+current = Path('.')
+print(current.resolve())    # Absolute path
+
+# Create path
+path = Path('folder/subfolder/file.txt')
+print(path)
+
+# Home directory
+home = Path.home()
+print(home)                 # C:\Users\name
+
+# Join paths using /
+path = Path('folder') / 'subfolder' / 'file.txt'
+print(path)</code>
+
+                <h4>Path Properties:</h4>
+                <code>from pathlib import Path
+
+path = Path('C:/Users/name/documents/file.txt')
+
+print(path.name)            # file.txt
+print(path.stem)            # file (without extension)
+print(path.suffix)          # .txt
+print(path.parent)          # C:\Users\name\documents
+print(path.parents[0])      # C:\Users\name\documents
+print(path.parents[1])      # C:\Users\name
+print(path.anchor)          # C:\</code>
+
+                <h4>Path Methods:</h4>
+                <code>from pathlib import Path
+
+path = Path('file.txt')
+
+# Check existence
+print(path.exists())        # True or False
+
+# Check if file
+print(path.is_file())       # True or False
+
+# Check if directory
+print(path.is_dir())        # True or False
+
+# Get absolute path
+print(path.absolute())
+
+# Get file size
+print(path.stat().st_size)
+
+# List directory
+folder = Path('.')
+for item in folder.iterdir():
+    print(item)
+
+# Find all .py files
+for py_file in folder.glob('*.py'):
+    print(py_file)
+
+# Recursive search
+for py_file in folder.rglob('*.py'):
+    print(py_file)</code>
+
+                <h4>Reading/Writing with pathlib:</h4>
+                <code>from pathlib import Path
+
+# Read text file
+path = Path('example.txt')
+content = path.read_text()
+print(content)
+
+# Write text file
+path.write_text("Hello, World!")
+
+# Read binary
+data = path.read_bytes()
+
+# Write binary
+path.write_bytes(b'Binary data')</code>
+
+                <h4>Creating Directories:</h4>
+                <code>from pathlib import Path
+
+# Create single directory
+path = Path('new_folder')
+path.mkdir()
+
+# Create with parents (like mkdir -p)
+path = Path('parent/child/grandchild')
+path.mkdir(parents=True, exist_ok=True)
+
+# Remove directory
+path.rmdir()  # Only works if empty</code>
+            </section>
+
+            <section id="directory-operations">
+                <h3>Directory Operations</h3>
+                
+                <h4>Creating Directories:</h4>
+                <code>import os
+
+# Create single directory
+os.mkdir('new_folder')
+
+# Create nested directories
+os.makedirs('parent/child/grandchild')
+
+# Create if not exists
+os.makedirs('folder', exist_ok=True)</code>
+
+                <h4>Removing Directories:</h4>
+                <code>import os
+import shutil
+
+# Remove empty directory
+os.rmdir('folder')
+
+# Remove directory and contents
+shutil.rmtree('folder')</code>
+
+                <h4>Walking Through Directory Tree:</h4>
+                <code>import os
+
+# Walk through all subdirectories
+for root, dirs, files in os.walk('.'):
+    print(f"Directory: {root}")
+    print(f"Subdirectories: {dirs}")
+    print(f"Files: {files}")
+    print("-" * 50)</code>
+            </section>
+
+            <section id="file-operations">
+                <h3>File Operations (Copy, Move, Delete)</h3>
+                
+                <h4>Using shutil Module:</h4>
+                <code>import shutil
+
+# Copy file
+shutil.copy('source.txt', 'destination.txt')
+
+# Copy with metadata
+shutil.copy2('source.txt', 'destination.txt')
+
+# Copy entire directory
+shutil.copytree('source_folder', 'destination_folder')
+
+# Move file or directory
+shutil.move('old_location.txt', 'new_location.txt')
+
+# Remove directory tree
+shutil.rmtree('folder')</code>
+
+                <h4>Using os Module:</h4>
+                <code>import os
+
+# Rename file
+os.rename('old_name.txt', 'new_name.txt')
+
+# Remove file
+os.remove('file.txt')
+
+# Check before removing
+if os.path.exists('file.txt'):
+    os.remove('file.txt')</code>
+            </section>
+
+            <section id="csv-files">
+                <h3>Working with CSV Files</h3>
+                
+                <h4>Reading CSV Files:</h4>
+                <code>import csv
+
+# Method 1: Using csv.reader()
+with open('data.csv', 'r') as file:
+    csv_reader = csv.reader(file)
+    
+    # Read header
+    header = next(csv_reader)
+    print(header)
+    
+    # Read data rows
+    for row in csv_reader:
+        print(row)
+
+# Method 2: Using DictReader
+with open('data.csv', 'r') as file:
+    csv_reader = csv.DictReader(file)
+    
+    for row in csv_reader:
+        print(row['name'], row['age'], row['city'])</code>
+
+                <h4>Writing CSV Files:</h4>
+                <code>import csv
+
+# Method 1: Using csv.writer()
+data = [
+    ['Name', 'Age', 'City'],
+    ['Alice', 25, 'New York'],
+    ['Bob', 30, 'London'],
+    ['Charlie', 35, 'Paris']
+]
+
+with open('output.csv', 'w', newline='') as file:
+    csv_writer = csv.writer(file)
+    csv_writer.writerows(data)
+
+# Method 2: Using DictWriter
+data = [
+    {'name': 'Alice', 'age': 25, 'city': 'New York'},
+    {'name': 'Bob', 'age': 30, 'city': 'London'},
+    {'name': 'Charlie', 'age': 35, 'city': 'Paris'}
+]
+
+with open('output.csv', 'w', newline='') as file:
+    fieldnames = ['name', 'age', 'city']
+    csv_writer = csv.DictWriter(file, fieldnames=fieldnames)
+    
+    csv_writer.writeheader()
+    csv_writer.writerows(data)</code>
+            </section>
+
+            <section id="json-files">
+                <h3>Working with JSON Files</h3>
+                
+                <h4>Writing JSON:</h4>
+                <code>import json
+
+# Python data
+data = {
+    "name": "Alice",
+    "age": 25,
+    "city": "New York",
+    "skills": ["Python", "JavaScript", "SQL"],
+    "is_student": False
+}
+
+# Write to JSON file
+with open('data.json', 'w') as file:
+    json.dump(data, file, indent=4)
+
+# Convert to JSON string
+json_string = json.dumps(data, indent=2)
+print(json_string)</code>
+
+                <h4>Reading JSON:</h4>
+                <code>import json
+
+# Read from JSON file
+with open('data.json', 'r') as file:
+    data = json.load(file)
+    print(data['name'])
+    print(data['skills'])
+
+# Parse JSON string
+json_string = '{"name": "Bob", "age": 30}'
+data = json.loads(json_string)
+print(data)</code>
+
+                <h4>Pretty Print JSON:</h4>
+                <code>import json
+
+data = {"name": "Alice", "age": 25, "skills": ["Python", "SQL"]}
+
+# Pretty print with indentation
+print(json.dumps(data, indent=4))
+
+# Sort keys
+print(json.dumps(data, indent=4, sort_keys=True))</code>
+            </section>
+
+            <section id="exception-handling">
+                <h3>File Exception Handling</h3>
+                
+                <h4>Common File Exceptions:</h4>
+                <code># FileNotFoundError
+try:
+    with open('nonexistent.txt', 'r') as file:
+        content = file.read()
+except FileNotFoundError:
+    print("File not found!")
+
+# PermissionError
+try:
+    with open('readonly.txt', 'w') as file:
+        file.write("Data")
+except PermissionError:
+    print("Permission denied!")
+
+# IsADirectoryError
+try:
+    with open('folder', 'r') as file:
+        content = file.read()
+except IsADirectoryError:
+    print("Cannot read directory as file!")
+
+# Multiple exceptions
+try:
+    with open('file.txt', 'r') as file:
+        content = file.read()
+except FileNotFoundError:
+    print("File not found!")
+except PermissionError:
+    print("Permission denied!")
+except Exception as e:
+    print(f"An error occurred: {e}")</code>
+
+                <h4>Complete Example with Error Handling:</h4>
+                <code>def read_file_safe(filename):
+    """Safely read file with error handling"""
+    try:
+        with open(filename, 'r') as file:
+            return file.read()
+    except FileNotFoundError:
+        print(f"Error: {filename} not found")
+        return None
+    except PermissionError:
+        print(f"Error: No permission to read {filename}")
+        return None
+    except Exception as e:
+        print(f"Unexpected error: {e}")
+        return None
+
+content = read_file_safe('example.txt')
+if content:
+    print(content)</code>
+            </section>
+
+            <section id="practical-examples">
+                <h3>Practical File Handling Examples</h3>
+                
+                <h4>Example 1: Count Lines, Words, Characters</h4>
+                <code>def file_stats(filename):
+    """Count lines, words, and characters in file"""
+    try:
+        with open(filename, 'r') as file:
+            lines = file.readlines()
+            line_count = len(lines)
+            word_count = sum(len(line.split()) for line in lines)
+            char_count = sum(len(line) for line in lines)
+            
+            print(f"Lines: {line_count}")
+            print(f"Words: {word_count}")
+            print(f"Characters: {char_count}")
+    except FileNotFoundError:
+        print(f"File {filename} not found")
+
+file_stats('example.txt')</code>
+
+                <h4>Example 2: Search for Word in File</h4>
+                <code>def search_in_file(filename, search_word):
+    """Search for word in file and show line numbers"""
+    try:
+        with open(filename, 'r') as file:
+            for line_num, line in enumerate(file, 1):
+                if search_word.lower() in line.lower():
+                    print(f"Line {line_num}: {line.strip()}")
+    except FileNotFoundError:
+        print(f"File {filename} not found")
+
+search_in_file('example.txt', 'python')</code>
+
+                <h4>Example 3: Copy File with Progress</h4>
+                <code>def copy_file(source, destination, chunk_size=1024):
+    """Copy file in chunks"""
+    try:
+        with open(source, 'rb') as src:
+            with open(destination, 'wb') as dst:
+                while True:
+                    chunk = src.read(chunk_size)
+                    if not chunk:
+                        break
+                    dst.write(chunk)
+        print(f"Copied {source} to {destination}")
+    except FileNotFoundError:
+        print(f"Source file {source} not found")
+    except Exception as e:
+        print(f"Error: {e}")
+
+copy_file('large_file.bin', 'backup.bin')</code>
+
+                <h4>Example 4: Merge Multiple Text Files</h4>
+                <code>def merge_files(input_files, output_file):
+    """Merge multiple files into one"""
+    try:
+        with open(output_file, 'w') as outfile:
+            for fname in input_files:
+                try:
+                    with open(fname, 'r') as infile:
+                        outfile.write(f"\n--- Content from {fname} ---\n")
+                        outfile.write(infile.read())
+                        outfile.write("\n")
+                except FileNotFoundError:
+                    print(f"Warning: {fname} not found, skipping...")
+        print(f"Files merged into {output_file}")
+    except Exception as e:
+        print(f"Error: {e}")
+
+files = ['file1.txt', 'file2.txt', 'file3.txt']
+merge_files(files, 'merged.txt')</code>
+
+                <h4>Example 5: Replace Text in File</h4>
+                <code>def replace_in_file(filename, old_text, new_text):
+    """Replace all occurrences of text in file"""
+    try:
+        # Read file
+        with open(filename, 'r') as file:
+            content = file.read()
+        
+        # Replace text
+        new_content = content.replace(old_text, new_text)
+        
+        # Write back
+        with open(filename, 'w') as file:
+            file.write(new_content)
+        
+        print(f"Replaced '{old_text}' with '{new_text}' in {filename}")
+    except FileNotFoundError:
+        print(f"File {filename} not found")
+    except Exception as e:
+        print(f"Error: {e}")
+
+replace_in_file('example.txt', 'old', 'new')</code>
+
+                <h4>Example 6: Read File in Reverse</h4>
+                <code>def read_file_reverse(filename):
+    """Read file from bottom to top"""
+    try:
+        with open(filename, 'r') as file:
+            lines = file.readlines()
+            for line in reversed(lines):
+                print(line.strip())
+    except FileNotFoundError:
+        print(f"File {filename} not found")
+
+read_file_reverse('example.txt')</code>
+
+                <h4>Example 7: Filter Large Files</h4>
+                <code>def filter_large_file(input_file, output_file, condition):
+    """Filter large files line by line (memory efficient)"""
+    try:
+        with open(input_file, 'r') as infile:
+            with open(output_file, 'w') as outfile:
+                for line in infile:
+                    if condition(line):
+                        outfile.write(line)
+        print(f"Filtered data saved to {output_file}")
+    except FileNotFoundError:
+        print(f"File {input_file} not found")
+
+# Example: Keep only lines containing 'Python'
+filter_large_file('large.txt', 'filtered.txt', 
+                  lambda line: 'Python' in line)</code>
+
+                <h4>Example 8: Log File Analyzer</h4>
+                <code>def analyze_log(log_file):
+    """Analyze log file for errors and warnings"""
+    error_count = 0
+    warning_count = 0
+    info_count = 0
+    
+    try:
+        with open(log_file, 'r') as file:
+            for line in file:
+                if 'ERROR' in line:
+                    error_count += 1
+                elif 'WARNING' in line:
+                    warning_count += 1
+                elif 'INFO' in line:
+                    info_count += 1
+        
+        print(f"Errors: {error_count}")
+        print(f"Warnings: {warning_count}")
+        print(f"Info: {info_count}")
+    except FileNotFoundError:
+        print(f"Log file {log_file} not found")
+
+analyze_log('app.log')</code>
+            </section>
+
+            <section id="interview-tips">
+                <h3>Interview Quick Tips</h3>
+                <ul>
+                    <li>✅ Always use <strong>with</strong> statement for automatic file closing</li>
+                    <li>✅ <strong>'r'</strong> mode is default (read only)</li>
+                    <li>✅ <strong>'w'</strong> mode overwrites, <strong>'a'</strong> mode appends</li>
+                    <li>✅ Add <strong>'b'</strong> for binary mode (images, videos, etc.)</li>
+                    <li>✅ <strong>read()</strong> reads entire file, <strong>readline()</strong> reads one line</li>
+                    <li>✅ <strong>readlines()</strong> returns list of lines</li>
+                    <li>✅ Iterating over file object is most memory efficient</li>
+                    <li>✅ <strong>write()</strong> doesn't add newline automatically</li>
+                    <li>✅ Use <strong>pathlib</strong> for modern, object-oriented path handling</li>
+                    <li>✅ <strong>os.path.join()</strong> creates platform-independent paths</li>
+                    <li>✅ <strong>shutil</strong> for copying and moving files</li>
+                    <li>✅ CSV module for reading/writing CSV files</li>
+                    <li>✅ JSON module for reading/writing JSON files</li>
+                    <li>✅ Always handle <strong>FileNotFoundError</strong> and <strong>PermissionError</strong></li>
+                    <li>✅ Use <strong>seek(0)</strong> to move cursor to beginning</li>
+                    <li>✅ <strong>tell()</strong> returns current cursor position</li>
+                    <li>✅ Text files: encoding='utf-8' for special characters</li>
+                    <li>✅ Binary files: no encoding parameter</li>
+                </ul>
+            </section>
+
+            <section id="practice-questions">
+                <h3>Practice Questions with Solutions</h3>
+                
+                <h4>Question 1: Write a program to count vowels in a file</h4>
+                <p><strong>Solution:</strong></p>
+                <code>def count_vowels(filename):
+    """Count vowels in a file"""
+    vowels = 'aeiouAEIOU'
+    count = 0
+    
+    try:
+        with open(filename, 'r') as file:
+            for line in file:
+                for char in line:
+                    if char in vowels:
+                        count += 1
+        print(f"Total vowels: {count}")
+        return count
+    except FileNotFoundError:
+        print(f"File {filename} not found")
+        return 0
+
+count_vowels('example.txt')</code>
+
+                <h4>Question 2: Copy only even-numbered lines from one file to another</h4>
+                <p><strong>Solution:</strong></p>
+                <code>def copy_even_lines(source, destination):
+    """Copy even-numbered lines"""
+    try:
+        with open(source, 'r') as src:
+            with open(destination, 'w') as dst:
+                for line_num, line in enumerate(src, 1):
+                    if line_num % 2 == 0:
+                        dst.write(line)
+        print(f"Even lines copied to {destination}")
+    except FileNotFoundError:
+        print(f"File {source} not found")
+
+copy_even_lines('input.txt', 'output.txt')</code>
+
+                <h4>Question 3: Find the longest word in a file</h4>
+                <p><strong>Solution:</strong></p>
+                <code>def find_longest_word(filename):
+    """Find the longest word in file"""
+    longest = ""
+    
+    try:
+        with open(filename, 'r') as file:
+            for line in file:
+                words = line.split()
+                for word in words:
+                    # Remove punctuation
+                    clean_word = ''.join(c for c in word if c.isalnum())
+                    if len(clean_word) > len(longest):
+                        longest = clean_word
+        
+        print(f"Longest word: {longest} ({len(longest)} characters)")
+        return longest
+    except FileNotFoundError:
+        print(f"File {filename} not found")
+        return ""
+
+find_longest_word('example.txt')</code>
+
+                <h4>Question 4: Remove duplicate lines from a file</h4>
+                <p><strong>Solution:</strong></p>
+                <code>def remove_duplicates(input_file, output_file):
+    """Remove duplicate lines from file"""
+    try:
+        seen = set()
+        with open(input_file, 'r') as infile:
+            with open(output_file, 'w') as outfile:
+                for line in infile:
+                    if line not in seen:
+                        outfile.write(line)
+                        seen.add(line)
+        print(f"Duplicates removed. Output saved to {output_file}")
+    except FileNotFoundError:
+        print(f"File {input_file} not found")
+
+remove_duplicates('input.txt', 'output.txt')</code>
+
+                <h4>Question 5: Calculate average from numbers in file</h4>
+                <p><strong>Solution:</strong></p>
+                <code>def calculate_average(filename):
+    """Calculate average of numbers in file"""
+    numbers = []
+    
+    try:
+        with open(filename, 'r') as file:
+            for line in file:
+                try:
+                    num = float(line.strip())
+                    numbers.append(num)
+                except ValueError:
+                    continue  # Skip non-numeric lines
+        
+        if numbers:
+            average = sum(numbers) / len(numbers)
+            print(f"Average: {average:.2f}")
+            return average
+        else:
+            print("No numbers found in file")
+            return 0
+    except FileNotFoundError:
+        print(f"File {filename} not found")
+        return 0
+
+calculate_average('numbers.txt')</code>
+
+                <h4>Question 6: Create a student database with CSV</h4>
+                <p><strong>Solution:</strong></p>
+                <code>import csv
+
+def add_student(filename, student_data):
+    """Add student to CSV file"""
+    with open(filename, 'a', newline='') as file:
+        writer = csv.writer(file)
+        writer.writerow(student_data)
+
+def view_students(filename):
+    """View all students"""
+    try:
+        with open(filename, 'r') as file:
+            reader = csv.DictReader(file)
+            for row in reader:
+                print(f"Name: {row['name']}, Age: {row['age']}, Grade: {row['grade']}")
+    except FileNotFoundError:
+        print("Database file not found")
+
+def search_student(filename, name):
+    """Search for student by name"""
+    try:
+        with open(filename, 'r') as file:
+            reader = csv.DictReader(file)
+            for row in reader:
+                if row['name'].lower() == name.lower():
+                    print(f"Found: {row}")
+                    return row
+        print(f"Student {name} not found")
+        return None
+    except FileNotFoundError:
+        print("Database file not found")
+
+# Usage
+add_student('students.csv', ['Alice', 20, 'A'])
+view_students('students.csv')
+search_student('students.csv', 'Alice')</code>
+
+                <h4>Question 7: Read JSON config file</h4>
+                <p><strong>Solution:</strong></p>
+                <code>import json
+
+def load_config(config_file):
+    """Load configuration from JSON file"""
+    try:
+        with open(config_file, 'r') as file:
+            config = json.load(file)
+            return config
+    except FileNotFoundError:
+        print(f"Config file {config_file} not found")
+        return {}
+    except json.JSONDecodeError:
+        print(f"Invalid JSON in {config_file}")
+        return {}
+
+def save_config(config_file, config_data):
+    """Save configuration to JSON file"""
+    with open(config_file, 'w') as file:
+        json.dump(config_data, file, indent=4)
+    print(f"Configuration saved to {config_file}")
+
+# Usage
+config = {
+    "database": {
+        "host": "localhost",
+        "port": 5432,
+        "name": "mydb"
+    },
+    "debug": True,
+    "max_connections": 100
+}
+
+save_config('config.json', config)
+loaded_config = load_config('config.json')
+print(loaded_config['database']['host'])</code>
+
+                <h4>Question 8: Find and replace text in all files in directory</h4>
+                <p><strong>Solution:</strong></p>
+                <code>import os
+
+def replace_in_all_files(directory, old_text, new_text, extension='.txt'):
+    """Replace text in all files with given extension"""
+    count = 0
+    
+    for filename in os.listdir(directory):
+        if filename.endswith(extension):
+            filepath = os.path.join(directory, filename)
+            try:
+                with open(filepath, 'r') as file:
+                    content = file.read()
+                
+                if old_text in content:
+                    new_content = content.replace(old_text, new_text)
+                    with open(filepath, 'w') as file:
+                        file.write(new_content)
+                    count += 1
+                    print(f"Updated: {filename}")
+            except Exception as e:
+                print(f"Error processing {filename}: {e}")
+    
+    print(f"Total files updated: {count}")
+
+replace_in_all_files('.', 'old_word', 'new_word', '.txt')</code>
+
+                <h4>Question 9: Create backup of file with timestamp</h4>
+                <p><strong>Solution:</strong></p>
+                <code>import shutil
+from datetime import datetime
+
+def create_backup(filename):
+    """Create backup of file with timestamp"""
+    try:
+        # Get current timestamp
+        timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+        
+        # Create backup filename
+        name, ext = filename.rsplit('.', 1)
+        backup_name = f"{name}_backup_{timestamp}.{ext}"
+        
+        # Copy file
+        shutil.copy2(filename, backup_name)
+        print(f"Backup created: {backup_name}")
+        return backup_name
+    except FileNotFoundError:
+        print(f"File {filename} not found")
+        return None
+
+create_backup('important.txt')</code>
+
+                <h4>Question 10: Monitor file for new lines (like tail -f)</h4>
+                <p><strong>Solution:</strong></p>
+                <code>import time
+
+def tail_file(filename, interval=1):
+    """Monitor file for new lines"""
+    try:
+        with open(filename, 'r') as file:
+            # Go to end of file
+            file.seek(0, 2)
+            
+            print(f"Monitoring {filename} for changes...")
+            while True:
+                line = file.readline()
+                if line:
+                    print(line.strip())
+                else:
+                    time.sleep(interval)
+    except FileNotFoundError:
+        print(f"File {filename} not found")
+    except KeyboardInterrupt:
+        print("\nStopped monitoring")
+
+# Usage (press Ctrl+C to stop)
+# tail_file('app.log')</code>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <a href="modules-packages.html" class="nav-btn prev">← Previous: Modules and Packages</a>
+            <a href="index.html" class="nav-btn next">Back to Index →</a>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Python Learning Hub | Made with ❤️ for Python learners</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
