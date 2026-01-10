@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functions in Python - Python Learning Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="expandCollapseBtn" class="expand-collapse-btn" onclick="toggleAllSections()" title="Expand All">▼</button>
+    <a href="index.html" class="back-to-index-btn" title="Back to Index">🏠</a>
+    
+    <div class="container">
+        <header>
+            <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" title="Switch to Dark Mode">🌙</button>
+            <h1>🐍 Python Learning Hub</h1>
+        </header>
+
+        <main class="topic-content">
+            <h2>Functions in Python</h2>
+            
+            <section id="what-are-functions">
+                <h3>What are Functions?</h3>
+                <p>A function is a reusable block of code that performs a specific task. Functions help organize code, make it more readable, and avoid repetition.</p>
+                
+                <p><strong>Benefits of Functions:</strong></p>
+                <ul>
+                    <li><strong>Code Reusability:</strong> Write once, use many times</li>
+                    <li><strong>Modularity:</strong> Break complex problems into smaller parts</li>
+                    <li><strong>Maintainability:</strong> Easy to update and fix code</li>
+                    <li><strong>Readability:</strong> Code becomes more organized and clear</li>
+                    <li><strong>Testing:</strong> Easy to test individual functions</li>
+                </ul>
+            </section>
+
+            <section id="function-syntax">
+                <h3>Function Syntax</h3>
+                <p>Functions in Python are defined using the <strong>def</strong> keyword.</p>
+                
+                <code># Basic Syntax
+def function_name(parameters):
+    """Docstring - describes what function does"""
+    # Function body
+    # Code to execute
+    return value  # Optional</code>
+
+                <h4>Simple Function Example:</h4>
+                <code># Function without parameters
+def greet():
+    print("Hello, World!")
+
+# Call the function
+greet()  # Output: Hello, World!</code>
+
+                <h4>Function with Parameters:</h4>
+                <code># Function with parameters
+def greet_person(name):
+    print(f"Hello, {name}!")
+
+greet_person("Alice")  # Output: Hello, Alice!
+greet_person("Bob")    # Output: Hello, Bob!</code>
+
+                <h4>Function with Return Value:</h4>
+                <code># Function that returns a value
+def add_numbers(a, b):
+    result = a + b
+    return result
+
+sum_result = add_numbers(5, 3)
+print(sum_result)  # Output: 8</code>
+            </section>
+
+            <section id="function-parameters">
+                <h3>Function Parameters and Arguments</h3>
+                
+                <h4>1. Positional Arguments:</h4>
+                <p>Arguments passed in order based on position.</p>
+                <code>def describe_person(name, age, city):
+    print(f"{name} is {age} years old and lives in {city}")
+
+describe_person("Alice", 25, "New York")
+# Output: Alice is 25 years old and lives in New York</code>
+
+                <h4>2. Keyword Arguments:</h4>
+                <p>Arguments passed by parameter name.</p>
+                <code>def describe_person(name, age, city):
+    print(f"{name} is {age} years old and lives in {city}")
+
+describe_person(age=25, city="New York", name="Alice")
+# Output: Alice is 25 years old and lives in New York</code>
+
+                <h4>3. Default Parameters:</h4>
+                <p>Parameters with default values if not provided.</p>
+                <code>def greet(name, greeting="Hello"):
+    print(f"{greeting}, {name}!")
+
+greet("Alice")              # Output: Hello, Alice!
+greet("Bob", "Hi")          # Output: Hi, Bob!
+greet("Charlie", "Hey")     # Output: Hey, Charlie!</code>
+
+                <h4>4. Variable Length Arguments (*args):</h4>
+                <p>Accept any number of positional arguments as a tuple.</p>
+                <code>def add_all(*numbers):
+    total = 0
+    for num in numbers:
+        total += num
+    return total
+
+print(add_all(1, 2, 3))           # Output: 6
+print(add_all(5, 10, 15, 20))     # Output: 50
+print(add_all(2, 4, 6, 8, 10))    # Output: 30</code>
+
+                <h4>5. Keyword Variable Length Arguments (**kwargs):</h4>
+                <p>Accept any number of keyword arguments as a dictionary.</p>
+                <code>def print_info(**info):
+    for key, value in info.items():
+        print(f"{key}: {value}")
+
+print_info(name="Alice", age=25, city="New York")
+# Output:
+# name: Alice
+# age: 25
+# city: New York</code>
+
+                <h4>6. Combining All Argument Types:</h4>
+                <code>def complex_function(a, b, c=10, *args, **kwargs):
+    print(f"a={a}, b={b}, c={c}")
+    print(f"args={args}")
+    print(f"kwargs={kwargs}")
+
+complex_function(1, 2, 3, 4, 5, name="Alice", age=25)
+# Output:
+# a=1, b=2, c=3
+# args=(4, 5)
+# kwargs={'name': 'Alice', 'age': 25}</code>
+            </section>
+
+            <section id="return-statement">
+                <h3>Return Statement</h3>
+                
+                <h4>Single Return Value:</h4>
+                <code>def square(num):
+    return num ** 2
+
+result = square(5)
+print(result)  # Output: 25</code>
+
+                <h4>Multiple Return Values (Tuple):</h4>
+                <code>def get_min_max(numbers):
+    return min(numbers), max(numbers)
+
+minimum, maximum = get_min_max([1, 5, 3, 9, 2])
+print(f"Min: {minimum}, Max: {maximum}")  # Output: Min: 1, Max: 9</code>
+
+                <h4>Return None (No Return Statement):</h4>
+                <code>def print_message(msg):
+    print(msg)
+    # No return statement
+
+result = print_message("Hello")
+print(result)  # Output: None</code>
+
+                <h4>Early Return:</h4>
+                <code>def check_positive(num):
+    if num <= 0:
+        return "Number must be positive"
+    return f"{num} is positive"
+
+print(check_positive(-5))  # Output: Number must be positive
+print(check_positive(10))  # Output: 10 is positive</code>
+            </section>
+
+            <section id="docstrings">
+                <h3>Docstrings</h3>
+                <p>Docstrings are documentation strings that describe what a function does.</p>
+                
+                <code>def calculate_area(length, width):
+    """
+    Calculate the area of a rectangle.
+    
+    Parameters:
+    length (float): Length of the rectangle
+    width (float): Width of the rectangle
+    
+    Returns:
+    float: Area of the rectangle
+    """
+    return length * width
+
+# Access docstring
+print(calculate_area.__doc__)</code>
+            </section>
+
+            <section id="scope">
+                <h3>Variable Scope</h3>
+                
+                <h4>Local Scope:</h4>
+                <p>Variables defined inside a function are local to that function.</p>
+                <code>def my_function():
+    local_var = 10  # Local variable
+    print(local_var)
+
+my_function()  # Output: 10
+# print(local_var)  # Error: local_var is not defined</code>
+
+                <h4>Global Scope:</h4>
+                <p>Variables defined outside functions are global.</p>
+                <code>global_var = 20  # Global variable
+
+def my_function():
+    print(global_var)  # Can access global variable
+
+my_function()  # Output: 20
+print(global_var)  # Output: 20</code>
+
+                <h4>Modifying Global Variables:</h4>
+                <code>counter = 0
+
+def increment():
+    global counter  # Declare we're using global variable
+    counter += 1
+
+increment()
+increment()
+print(counter)  # Output: 2</code>
+
+                <h4>Nonlocal Keyword (Nested Functions):</h4>
+                <code>def outer():
+    x = 10
+    
+    def inner():
+        nonlocal x  # Refers to x in outer function
+        x = 20
+    
+    inner()
+    print(x)  # Output: 20
+
+outer()</code>
+            </section>
+
+            <section id="function-examples">
+                <h3>Practical Function Examples</h3>
+                
+                <h4>Example 1: Check Even or Odd</h4>
+                <code>def is_even(num):
+    """Check if number is even"""
+    return num % 2 == 0
+
+print(is_even(4))   # True
+print(is_even(7))   # False</code>
+
+                <h4>Example 2: Calculate Factorial</h4>
+                <code>def factorial(n):
+    """Calculate factorial of n"""
+    if n == 0 or n == 1:
+        return 1
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+
+print(factorial(5))  # Output: 120</code>
+
+                <h4>Example 3: Find Prime Number</h4>
+                <code>def is_prime(num):
+    """Check if number is prime"""
+    if num < 2:
+        return False
+    for i in range(2, int(num ** 0.5) + 1):
+        if num % i == 0:
+            return False
+    return True
+
+print(is_prime(17))  # True
+print(is_prime(20))  # False</code>
+
+                <h4>Example 4: Reverse a String</h4>
+                <code>def reverse_string(text):
+    """Reverse the given string"""
+    return text[::-1]
+
+print(reverse_string("Python"))  # Output: nohtyP</code>
+
+                <h4>Example 5: Count Vowels</h4>
+                <code>def count_vowels(text):
+    """Count vowels in a string"""
+    vowels = "aeiouAEIOU"
+    count = 0
+    for char in text:
+        if char in vowels:
+            count += 1
+    return count
+
+print(count_vowels("Hello World"))  # Output: 3</code>
+
+                <h4>Example 6: Find Maximum in List</h4>
+                <code>def find_max(numbers):
+    """Find maximum number in list"""
+    if not numbers:
+        return None
+    max_num = numbers[0]
+    for num in numbers:
+        if num > max_num:
+            max_num = num
+    return max_num
+
+print(find_max([3, 7, 2, 9, 1]))  # Output: 9</code>
+
+                <h4>Example 7: Temperature Converter</h4>
+                <code>def celsius_to_fahrenheit(celsius):
+    """Convert Celsius to Fahrenheit"""
+    return (celsius * 9/5) + 32
+
+def fahrenheit_to_celsius(fahrenheit):
+    """Convert Fahrenheit to Celsius"""
+    return (fahrenheit - 32) * 5/9
+
+print(celsius_to_fahrenheit(25))    # Output: 77.0
+print(fahrenheit_to_celsius(77))    # Output: 25.0</code>
+
+                <h4>Example 8: Calculate Average</h4>
+                <code>def calculate_average(numbers):
+    """Calculate average of numbers"""
+    if not numbers:
+        return 0
+    return sum(numbers) / len(numbers)
+
+print(calculate_average([10, 20, 30, 40]))  # Output: 25.0</code>
+            </section>
+
+            <section id="recursion">
+                <h3>Recursive Functions</h3>
+                <p>A recursive function is a function that calls itself.</p>
+                
+                <h4>Example 1: Factorial using Recursion</h4>
+                <code>def factorial(n):
+    """Calculate factorial recursively"""
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))  # Output: 120
+# 5 * factorial(4) → 5 * 4 * factorial(3) → ... → 5 * 4 * 3 * 2 * 1</code>
+
+                <h4>Example 2: Fibonacci Sequence</h4>
+                <code>def fibonacci(n):
+    """Return nth Fibonacci number"""
+    if n <= 1:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+
+print(fibonacci(6))  # Output: 8
+# Sequence: 0, 1, 1, 2, 3, 5, 8</code>
+
+                <h4>Example 3: Sum of Digits</h4>
+                <code>def sum_of_digits(n):
+    """Calculate sum of digits recursively"""
+    if n == 0:
+        return 0
+    return n % 10 + sum_of_digits(n // 10)
+
+print(sum_of_digits(12345))  # Output: 15</code>
+
+                <p class="info-box">
+                    <strong>⚠️ Caution:</strong> Recursive functions can cause stack overflow if recursion is too deep. Always have a base case to stop recursion.
+                </p>
+            </section>
+
+            <section id="lambda-functions">
+                <h3>Lambda Functions (Anonymous Functions)</h3>
+                <p>Lambda functions are small, anonymous functions defined using the <strong>lambda</strong> keyword. They can have any number of parameters but only one expression.</p>
+                
+                <h4>Syntax:</h4>
+                <code># Syntax: lambda parameters: expression
+
+# Normal function
+def square(x):
+    return x ** 2
+
+# Lambda function (equivalent)
+square_lambda = lambda x: x ** 2
+
+print(square(5))        # Output: 25
+print(square_lambda(5)) # Output: 25</code>
+
+                <h4>Lambda with Multiple Parameters:</h4>
+                <code># Lambda with two parameters
+add = lambda a, b: a + b
+print(add(3, 5))  # Output: 8
+
+# Lambda with three parameters
+multiply = lambda x, y, z: x * y * z
+print(multiply(2, 3, 4))  # Output: 24</code>
+
+                <h4>Lambda with Conditional Expression:</h4>
+                <code># Check if number is even
+is_even = lambda x: "Even" if x % 2 == 0 else "Odd"
+print(is_even(4))  # Output: Even
+print(is_even(7))  # Output: Odd
+
+# Find maximum of two numbers
+max_of_two = lambda a, b: a if a > b else b
+print(max_of_two(10, 20))  # Output: 20</code>
+
+                <h4>Lambda in Sorting:</h4>
+                <code># Sort list of tuples by second element
+students = [("Alice", 85), ("Bob", 75), ("Charlie", 90)]
+students.sort(key=lambda x: x[1])
+print(students)
+# Output: [('Bob', 75), ('Alice', 85), ('Charlie', 90)]
+
+# Sort strings by length
+words = ["python", "is", "awesome", "language"]
+words.sort(key=lambda x: len(x))
+print(words)  # Output: ['is', 'python', 'awesome', 'language']</code>
+
+                <h4>Lambda with List Comprehension:</h4>
+                <code># Square all numbers
+numbers = [1, 2, 3, 4, 5]
+squared = list(map(lambda x: x ** 2, numbers))
+print(squared)  # Output: [1, 4, 9, 16, 25]</code>
+
+                <p class="info-box">
+                    <strong>💡 When to Use Lambda:</strong> Use lambda for simple, short operations. For complex logic, use regular functions with def.
+                </p>
+            </section>
+
+            <section id="map-function">
+                <h3>Map Function</h3>
+                <p>The <strong>map()</strong> function applies a given function to all items in an iterable (like list, tuple) and returns a map object (iterator).</p>
+                
+                <h4>Syntax:</h4>
+                <code>map(function, iterable)</code>
+
+                <h4>Example 1: Square Numbers</h4>
+                <code>numbers = [1, 2, 3, 4, 5]
+
+# Using regular function
+def square(x):
+    return x ** 2
+
+result = map(square, numbers)
+print(list(result))  # Output: [1, 4, 9, 16, 25]
+
+# Using lambda
+result = map(lambda x: x ** 2, numbers)
+print(list(result))  # Output: [1, 4, 9, 16, 25]</code>
+
+                <h4>Example 2: Convert to Uppercase</h4>
+                <code>words = ["hello", "world", "python"]
+result = map(str.upper, words)
+print(list(result))  # Output: ['HELLO', 'WORLD', 'PYTHON']
+
+# Or using lambda
+result = map(lambda x: x.upper(), words)
+print(list(result))  # Output: ['HELLO', 'WORLD', 'PYTHON']</code>
+
+                <h4>Example 3: Multiple Iterables</h4>
+                <code># Add two lists element-wise
+list1 = [1, 2, 3, 4]
+list2 = [10, 20, 30, 40]
+result = map(lambda x, y: x + y, list1, list2)
+print(list(result))  # Output: [11, 22, 33, 44]</code>
+
+                <h4>Example 4: Convert Strings to Integers</h4>
+                <code>str_numbers = ["1", "2", "3", "4", "5"]
+int_numbers = list(map(int, str_numbers))
+print(int_numbers)  # Output: [1, 2, 3, 4, 5]</code>
+
+                <h4>Example 5: Calculate Length of Strings</h4>
+                <code>words = ["Python", "is", "awesome"]
+lengths = list(map(len, words))
+print(lengths)  # Output: [6, 2, 7]</code>
+
+                <h4>Example 6: Round Floating Numbers</h4>
+                <code>numbers = [1.23, 4.56, 7.89, 3.14]
+rounded = list(map(round, numbers))
+print(rounded)  # Output: [1, 5, 8, 3]
+
+# Round to 1 decimal place
+rounded = list(map(lambda x: round(x, 1), numbers))
+print(rounded)  # Output: [1.2, 4.6, 7.9, 3.1]</code>
+
+                <h4>Map vs List Comprehension:</h4>
+                <code>numbers = [1, 2, 3, 4, 5]
+
+# Using map
+result_map = list(map(lambda x: x ** 2, numbers))
+
+# Using list comprehension
+result_comp = [x ** 2 for x in numbers]
+
+print(result_map)   # [1, 4, 9, 16, 25]
+print(result_comp)  # [1, 4, 9, 16, 25]</code>
+            </section>
+
+            <section id="filter-function">
+                <h3>Filter Function</h3>
+                <p>The <strong>filter()</strong> function filters elements from an iterable based on a condition (function that returns True or False).</p>
+                
+                <h4>Syntax:</h4>
+                <code>filter(function, iterable)</code>
+
+                <h4>Example 1: Filter Even Numbers</h4>
+                <code>numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+# Using regular function
+def is_even(x):
+    return x % 2 == 0
+
+result = filter(is_even, numbers)
+print(list(result))  # Output: [2, 4, 6, 8, 10]
+
+# Using lambda
+result = filter(lambda x: x % 2 == 0, numbers)
+print(list(result))  # Output: [2, 4, 6, 8, 10]</code>
+
+                <h4>Example 2: Filter Positive Numbers</h4>
+                <code>numbers = [-5, -2, 0, 3, 7, -1, 10]
+positive = list(filter(lambda x: x > 0, numbers))
+print(positive)  # Output: [3, 7, 10]</code>
+
+                <h4>Example 3: Filter Long Words</h4>
+                <code>words = ["hi", "hello", "world", "python", "is", "awesome"]
+long_words = list(filter(lambda x: len(x) > 4, words))
+print(long_words)  # Output: ['hello', 'world', 'python', 'awesome']</code>
+
+                <h4>Example 4: Filter Empty Strings</h4>
+                <code>strings = ["hello", "", "world", "", "python"]
+non_empty = list(filter(lambda x: x != "", strings))
+print(non_empty)  # Output: ['hello', 'world', 'python']
+
+# Or simply use filter(None, strings) to remove all falsy values
+non_empty = list(filter(None, strings))
+print(non_empty)  # Output: ['hello', 'world', 'python']</code>
+
+                <h4>Example 5: Filter by Multiple Conditions</h4>
+                <code>numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+# Filter numbers that are even AND greater than 5
+result = list(filter(lambda x: x % 2 == 0 and x > 5, numbers))
+print(result)  # Output: [6, 8, 10]</code>
+
+                <h4>Example 6: Filter Students by Grade</h4>
+                <code>students = [
+    {"name": "Alice", "grade": 85},
+    {"name": "Bob", "grade": 65},
+    {"name": "Charlie", "grade": 90},
+    {"name": "David", "grade": 70}
+]
+
+# Filter students with grade >= 75
+passed = list(filter(lambda s: s["grade"] >= 75, students))
+print(passed)
+# Output: [{'name': 'Alice', 'grade': 85}, {'name': 'Charlie', 'grade': 90}]</code>
+
+                <h4>Filter vs List Comprehension:</h4>
+                <code>numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+# Using filter
+result_filter = list(filter(lambda x: x % 2 == 0, numbers))
+
+# Using list comprehension
+result_comp = [x for x in numbers if x % 2 == 0]
+
+print(result_filter)  # [2, 4, 6, 8, 10]
+print(result_comp)    # [2, 4, 6, 8, 10]</code>
+            </section>
+
+            <section id="reduce-function">
+                <h3>Reduce Function</h3>
+                <p>The <strong>reduce()</strong> function applies a function cumulatively to items of an iterable, reducing it to a single value. It's part of the <strong>functools</strong> module.</p>
+                
+                <h4>Syntax:</h4>
+                <code>from functools import reduce
+reduce(function, iterable, initial_value)</code>
+
+                <h4>Example 1: Sum of All Numbers</h4>
+                <code>from functools import reduce
+
+numbers = [1, 2, 3, 4, 5]
+total = reduce(lambda x, y: x + y, numbers)
+print(total)  # Output: 15
+# (((1 + 2) + 3) + 4) + 5 = 15</code>
+
+                <h4>Example 2: Product of All Numbers</h4>
+                <code>from functools import reduce
+
+numbers = [1, 2, 3, 4, 5]
+product = reduce(lambda x, y: x * y, numbers)
+print(product)  # Output: 120
+# (((1 * 2) * 3) * 4) * 5 = 120</code>
+
+                <h4>Example 3: Find Maximum</h4>
+                <code>from functools import reduce
+
+numbers = [3, 7, 2, 9, 1, 5]
+maximum = reduce(lambda x, y: x if x > y else y, numbers)
+print(maximum)  # Output: 9</code>
+
+                <h4>Example 4: Concatenate Strings</h4>
+                <code>from functools import reduce
+
+words = ["Python", "is", "awesome"]
+sentence = reduce(lambda x, y: x + " " + y, words)
+print(sentence)  # Output: Python is awesome</code>
+
+                <h4>Example 5: With Initial Value</h4>
+                <code>from functools import reduce
+
+numbers = [1, 2, 3, 4, 5]
+# Sum with initial value of 10
+total = reduce(lambda x, y: x + y, numbers, 10)
+print(total)  # Output: 25 (10 + 1 + 2 + 3 + 4 + 5)</code>
+            </section>
+
+            <section id="built-in-functions">
+                <h3>Important Built-in Functions</h3>
+                
+                <h4>1. all() - Check if all elements are True</h4>
+                <code>numbers = [2, 4, 6, 8]
+all_even = all(x % 2 == 0 for x in numbers)
+print(all_even)  # True
+
+numbers = [2, 4, 5, 8]
+all_even = all(x % 2 == 0 for x in numbers)
+print(all_even)  # False</code>
+
+                <h4>2. any() - Check if any element is True</h4>
+                <code>numbers = [1, 3, 5, 6]
+has_even = any(x % 2 == 0 for x in numbers)
+print(has_even)  # True
+
+numbers = [1, 3, 5, 7]
+has_even = any(x % 2 == 0 for x in numbers)
+print(has_even)  # False</code>
+
+                <h4>3. sorted() - Sort iterable</h4>
+                <code>numbers = [3, 1, 4, 1, 5, 9, 2]
+sorted_nums = sorted(numbers)
+print(sorted_nums)  # [1, 1, 2, 3, 4, 5, 9]
+
+# Reverse sort
+sorted_nums = sorted(numbers, reverse=True)
+print(sorted_nums)  # [9, 5, 4, 3, 2, 1, 1]</code>
+
+                <h4>4. zip() - Combine iterables</h4>
+                <code>names = ["Alice", "Bob", "Charlie"]
+ages = [25, 30, 35]
+combined = list(zip(names, ages))
+print(combined)  # [('Alice', 25), ('Bob', 30), ('Charlie', 35)]</code>
+
+                <h4>5. enumerate() - Add counter to iterable</h4>
+                <code>fruits = ["apple", "banana", "cherry"]
+for index, fruit in enumerate(fruits):
+    print(f"{index}: {fruit}")
+# Output:
+# 0: apple
+# 1: banana
+# 2: cherry</code>
+            </section>
+
+            <section id="function-decorators">
+                <h3>Function Decorators (Advanced)</h3>
+                <p>Decorators are functions that modify the behavior of other functions.</p>
+                
+                <h4>Simple Decorator Example:</h4>
+                <code>def my_decorator(func):
+    def wrapper():
+        print("Before function call")
+        func()
+        print("After function call")
+    return wrapper
+
+@my_decorator
+def say_hello():
+    print("Hello!")
+
+say_hello()
+# Output:
+# Before function call
+# Hello!
+# After function call</code>
+
+                <h4>Decorator with Arguments:</h4>
+                <code>def repeat(times):
+    def decorator(func):
+        def wrapper(*args, **kwargs):
+            for _ in range(times):
+                func(*args, **kwargs)
+        return wrapper
+    return decorator
+
+@repeat(3)
+def greet(name):
+    print(f"Hello, {name}!")
+
+greet("Alice")
+# Output:
+# Hello, Alice!
+# Hello, Alice!
+# Hello, Alice!</code>
+            </section>
+
+            <section id="interview-tips">
+                <h3>Interview Quick Tips</h3>
+                <ul>
+                    <li>✅ Functions make code <strong>reusable</strong> and <strong>modular</strong></li>
+                    <li>✅ Use <strong>*args</strong> for variable positional arguments (tuple)</li>
+                    <li>✅ Use <strong>**kwargs</strong> for variable keyword arguments (dictionary)</li>
+                    <li>✅ <strong>Lambda</strong> functions are one-line anonymous functions</li>
+                    <li>✅ <strong>map()</strong> applies a function to all elements (transformation)</li>
+                    <li>✅ <strong>filter()</strong> selects elements based on condition</li>
+                    <li>✅ <strong>reduce()</strong> reduces iterable to single value (from functools)</li>
+                    <li>✅ <strong>Default parameters</strong> must come after positional parameters</li>
+                    <li>✅ Functions can return <strong>multiple values</strong> as tuples</li>
+                    <li>✅ Use <strong>docstrings</strong> to document functions</li>
+                    <li>✅ <strong>global</strong> keyword modifies global variables inside functions</li>
+                    <li>✅ <strong>nonlocal</strong> keyword accesses variables in outer (but not global) scope</li>
+                    <li>✅ Recursive functions must have a <strong>base case</strong> to stop recursion</li>
+                    <li>✅ List comprehensions are often more readable than map/filter</li>
+                    <li>✅ Functions are <strong>first-class objects</strong> - can be passed as arguments</li>
+                </ul>
+            </section>
+
+            <section id="practice-questions">
+                <h3>Practice Questions</h3>
+                
+                <h4>Question 1: What will be the output?</h4>
+                <code>def modify_list(lst):
+    lst.append(4)
+    return lst
+
+numbers = [1, 2, 3]
+result = modify_list(numbers)
+print(numbers)  # ?
+print(result)   # ?</code>
+                <p><strong>Answer:</strong> [1, 2, 3, 4] and [1, 2, 3, 4]. Lists are mutable and passed by reference.</p>
+
+                <h4>Question 2: What will be the output?</h4>
+                <code>def outer():
+    x = 10
+    def inner():
+        x = 20
+    inner()
+    return x
+
+print(outer())  # ?</code>
+                <p><strong>Answer:</strong> 10. inner() creates a new local variable x, doesn't modify outer's x.</p>
+
+                <h4>Question 3: What will be the output?</h4>
+                <code>numbers = [1, 2, 3, 4, 5]
+result = list(map(lambda x: x ** 2, filter(lambda x: x % 2 == 0, numbers)))
+print(result)  # ?</code>
+                <p><strong>Answer:</strong> [4, 16]. Filter gets even numbers [2, 4], then map squares them.</p>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <a href="data-structures.html" class="nav-btn prev">← Previous: Data Structures</a>
+            <a href="index.html" class="nav-btn next">Back to Index →</a>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Python Learning Hub | Made with ❤️ for Python learners</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

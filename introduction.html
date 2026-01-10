@@ -499,6 +499,300 @@ t = tuple([1, 2, 3])  # (1, 2, 3)
 s = set([1, 2, 2, 3]) # {1, 2, 3}</code>
             </section>
 
+            <section id="string-methods">
+                <h3>String Methods (Complete Reference)</h3>
+                <p>Strings in Python are <strong>immutable</strong> sequences of characters. Here are all available string methods with descriptions and examples:</p>
+
+                <h4>1. capitalize()</h4>
+                <p>Converts the first character to uppercase and rest to lowercase.</p>
+                <code>text = "hello WORLD"
+result = text.capitalize()
+print(result)  # "Hello world"</code>
+
+                <h4>2. casefold()</h4>
+                <p>Converts string to lowercase, more aggressive than lower() for case-insensitive comparisons.</p>
+                <code>text = "HELLO"
+result = text.casefold()
+print(result)  # "hello"</code>
+
+                <h4>3. center(width, fillchar)</h4>
+                <p>Returns a centered string of specified width, padded with fillchar (default is space).</p>
+                <code>text = "Python"
+result = text.center(20, "*")
+print(result)  # "*******Python*******"</code>
+
+                <h4>4. count(substring, start, end)</h4>
+                <p>Returns the number of occurrences of substring in the string.</p>
+                <code>text = "hello world"
+result = text.count("o")
+print(result)  # 2</code>
+
+                <h4>5. encode(encoding, errors)</h4>
+                <p>Encodes the string using the specified encoding (default is 'utf-8').</p>
+                <code>text = "Python"
+result = text.encode('utf-8')
+print(result)  # b'Python'</code>
+
+                <h4>6. endswith(suffix, start, end)</h4>
+                <p>Returns True if string ends with the specified suffix.</p>
+                <code>text = "hello.py"
+result = text.endswith(".py")
+print(result)  # True</code>
+
+                <h4>7. expandtabs(tabsize)</h4>
+                <p>Replaces tab characters with spaces. Default tabsize is 8.</p>
+                <code>text = "Name\tAge\tCity"
+result = text.expandtabs(4)
+print(result)  # "Name    Age City"</code>
+
+                <h4>8. find(substring, start, end)</h4>
+                <p>Returns the lowest index where substring is found. Returns -1 if not found.</p>
+                <code>text = "hello world"
+result = text.find("world")
+print(result)  # 6</code>
+
+                <h4>9. format(*args, **kwargs)</h4>
+                <p>Formats the string by replacing placeholders with values.</p>
+                <code>text = "My name is {} and I am {} years old"
+result = text.format("Alice", 25)
+print(result)  # "My name is Alice and I am 25 years old"</code>
+
+                <h4>10. format_map(mapping)</h4>
+                <p>Similar to format() but takes a dictionary for formatting.</p>
+                <code>data = {"name": "Bob", "age": 30}
+text = "My name is {name} and I am {age}"
+result = text.format_map(data)
+print(result)  # "My name is Bob and I am 30"</code>
+
+                <h4>11. index(substring, start, end)</h4>
+                <p>Like find() but raises ValueError if substring is not found.</p>
+                <code>text = "hello world"
+result = text.index("world")
+print(result)  # 6</code>
+
+                <h4>12. isalnum()</h4>
+                <p>Returns True if all characters are alphanumeric (letters and numbers).</p>
+                <code>text = "Python3"
+result = text.isalnum()
+print(result)  # True</code>
+
+                <h4>13. isalpha()</h4>
+                <p>Returns True if all characters are alphabetic letters.</p>
+                <code>text = "Python"
+result = text.isalpha()
+print(result)  # True</code>
+
+                <h4>14. isascii()</h4>
+                <p>Returns True if all characters are ASCII characters.</p>
+                <code>text = "Hello"
+result = text.isascii()
+print(result)  # True</code>
+
+                <h4>15. isdecimal()</h4>
+                <p>Returns True if all characters are decimal digits (0-9).</p>
+                <code>text = "12345"
+result = text.isdecimal()
+print(result)  # True</code>
+
+                <h4>16. isdigit()</h4>
+                <p>Returns True if all characters are digits.</p>
+                <code>text = "123"
+result = text.isdigit()
+print(result)  # True</code>
+
+                <h4>17. isidentifier()</h4>
+                <p>Returns True if string is a valid Python identifier.</p>
+                <code>text = "variable_name"
+result = text.isidentifier()
+print(result)  # True</code>
+
+                <h4>18. islower()</h4>
+                <p>Returns True if all characters are lowercase.</p>
+                <code>text = "hello"
+result = text.islower()
+print(result)  # True</code>
+
+                <h4>19. isnumeric()</h4>
+                <p>Returns True if all characters are numeric.</p>
+                <code>text = "123"
+result = text.isnumeric()
+print(result)  # True</code>
+
+                <h4>20. isprintable()</h4>
+                <p>Returns True if all characters are printable.</p>
+                <code>text = "Hello World"
+result = text.isprintable()
+print(result)  # True</code>
+
+                <h4>21. isspace()</h4>
+                <p>Returns True if all characters are whitespace.</p>
+                <code>text = "   "
+result = text.isspace()
+print(result)  # True</code>
+
+                <h4>22. istitle()</h4>
+                <p>Returns True if string is in title case (each word starts with uppercase).</p>
+                <code>text = "Hello World"
+result = text.istitle()
+print(result)  # True</code>
+
+                <h4>23. isupper()</h4>
+                <p>Returns True if all characters are uppercase.</p>
+                <code>text = "HELLO"
+result = text.isupper()
+print(result)  # True</code>
+
+                <h4>24. join(iterable)</h4>
+                <p>Joins elements of an iterable with the string as separator.</p>
+                <code>words = ["Python", "is", "awesome"]
+result = " ".join(words)
+print(result)  # "Python is awesome"</code>
+
+                <h4>25. ljust(width, fillchar)</h4>
+                <p>Left-aligns the string in a field of given width.</p>
+                <code>text = "Python"
+result = text.ljust(20, "-")
+print(result)  # "Python--------------"</code>
+
+                <h4>26. lower()</h4>
+                <p>Converts all characters to lowercase.</p>
+                <code>text = "HELLO WORLD"
+result = text.lower()
+print(result)  # "hello world"</code>
+
+                <h4>27. lstrip(chars)</h4>
+                <p>Removes leading characters (default is whitespace).</p>
+                <code>text = "   Hello"
+result = text.lstrip()
+print(result)  # "Hello"</code>
+
+                <h4>28. maketrans(x, y, z)</h4>
+                <p>Returns a translation table for use with translate().</p>
+                <code>trans = str.maketrans("abc", "123")
+text = "abc"
+result = text.translate(trans)
+print(result)  # "123"</code>
+
+                <h4>29. partition(separator)</h4>
+                <p>Splits string into 3-tuple: before separator, separator, after separator.</p>
+                <code>text = "hello-world-python"
+result = text.partition("-")
+print(result)  # ('hello', '-', 'world-python')</code>
+
+                <h4>30. removeprefix(prefix)</h4>
+                <p>Removes prefix from string if it exists (Python 3.9+).</p>
+                <code>text = "HelloWorld"
+result = text.removeprefix("Hello")
+print(result)  # "World"</code>
+
+                <h4>31. removesuffix(suffix)</h4>
+                <p>Removes suffix from string if it exists (Python 3.9+).</p>
+                <code>text = "example.txt"
+result = text.removesuffix(".txt")
+print(result)  # "example"</code>
+
+                <h4>32. replace(old, new, count)</h4>
+                <p>Replaces occurrences of old substring with new substring.</p>
+                <code>text = "hello world"
+result = text.replace("world", "Python")
+print(result)  # "hello Python"</code>
+
+                <h4>33. rfind(substring, start, end)</h4>
+                <p>Returns the highest index where substring is found. Returns -1 if not found.</p>
+                <code>text = "hello world hello"
+result = text.rfind("hello")
+print(result)  # 12</code>
+
+                <h4>34. rindex(substring, start, end)</h4>
+                <p>Like rfind() but raises ValueError if substring is not found.</p>
+                <code>text = "hello world hello"
+result = text.rindex("hello")
+print(result)  # 12</code>
+
+                <h4>35. rjust(width, fillchar)</h4>
+                <p>Right-aligns the string in a field of given width.</p>
+                <code>text = "Python"
+result = text.rjust(20, "*")
+print(result)  # "**************Python"</code>
+
+                <h4>36. rpartition(separator)</h4>
+                <p>Splits string at last occurrence of separator into 3-tuple.</p>
+                <code>text = "hello-world-python"
+result = text.rpartition("-")
+print(result)  # ('hello-world', '-', 'python')</code>
+
+                <h4>37. rsplit(separator, maxsplit)</h4>
+                <p>Splits string from the right at specified separator.</p>
+                <code>text = "a-b-c-d"
+result = text.rsplit("-", 2)
+print(result)  # ['a-b', 'c', 'd']</code>
+
+                <h4>38. rstrip(chars)</h4>
+                <p>Removes trailing characters (default is whitespace).</p>
+                <code>text = "Hello   "
+result = text.rstrip()
+print(result)  # "Hello"</code>
+
+                <h4>39. split(separator, maxsplit)</h4>
+                <p>Splits string into a list at specified separator.</p>
+                <code>text = "apple,banana,cherry"
+result = text.split(",")
+print(result)  # ['apple', 'banana', 'cherry']</code>
+
+                <h4>40. splitlines(keepends)</h4>
+                <p>Splits string at line breaks into a list.</p>
+                <code>text = "Hello\nWorld\nPython"
+result = text.splitlines()
+print(result)  # ['Hello', 'World', 'Python']</code>
+
+                <h4>41. startswith(prefix, start, end)</h4>
+                <p>Returns True if string starts with the specified prefix.</p>
+                <code>text = "hello world"
+result = text.startswith("hello")
+print(result)  # True</code>
+
+                <h4>42. strip(chars)</h4>
+                <p>Removes leading and trailing characters (default is whitespace).</p>
+                <code>text = "   Hello   "
+result = text.strip()
+print(result)  # "Hello"</code>
+
+                <h4>43. swapcase()</h4>
+                <p>Swaps uppercase to lowercase and vice versa.</p>
+                <code>text = "Hello WORLD"
+result = text.swapcase()
+print(result)  # "hELLO world"</code>
+
+                <h4>44. title()</h4>
+                <p>Converts string to title case (first letter of each word capitalized).</p>
+                <code>text = "hello world"
+result = text.title()
+print(result)  # "Hello World"</code>
+
+                <h4>45. translate(table)</h4>
+                <p>Uses translation table to replace characters in string.</p>
+                <code>trans = str.maketrans("aeiou", "12345")
+text = "hello"
+result = text.translate(trans)
+print(result)  # "h2ll4"</code>
+
+                <h4>46. upper()</h4>
+                <p>Converts all characters to uppercase.</p>
+                <code>text = "hello world"
+result = text.upper()
+print(result)  # "HELLO WORLD"</code>
+
+                <h4>47. zfill(width)</h4>
+                <p>Pads string with zeros on the left to fill specified width.</p>
+                <code>text = "42"
+result = text.zfill(5)
+print(result)  # "00042"</code>
+
+                <p class="info-box">
+                    <strong>💡 Important:</strong> All string methods return a <strong>new string</strong> because strings are immutable. The original string is never modified.
+                </p>
+            </section>
+
             <section id="input-output">
                 <h3>Input & Output in Python</h3>
                 <h4>Input Function:</h4>
