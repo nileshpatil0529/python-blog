@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOPS Concepts - Python Learning Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="expandCollapseBtn" class="expand-collapse-btn" onclick="toggleAllSections()" title="Expand All">▼</button>
+    <a href="index.html" class="back-to-index-btn" title="Back to Index">🏠</a>
+    
+    <div class="container">
+        <header>
+            <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" title="Switch to Dark Mode">🌙</button>
+            <h1>🐍 Python Learning Hub</h1>
+        </header>
+
+        <main class="topic-content">
+            <h2>OOPS Concepts with Classes and Objects</h2>
+            
+            <section id="what-is-oop">
+                <h3>What is Object-Oriented Programming (OOP)?</h3>
+                <p>Object-Oriented Programming is a programming style that organizes code around <strong>objects</strong> rather than functions. It's like thinking in terms of real-world things!</p>
+                
+                <p><strong>Real-World Example:</strong><br>
+                Think of a <strong>Car</strong>:<br>
+                • A car has <strong>properties</strong>: color, brand, model, speed<br>
+                • A car can <strong>perform actions</strong>: start, stop, accelerate, brake</p>
+
+                <p>In OOP, we create a blueprint (called a <strong>Class</strong>) for a car, and then create actual cars (called <strong>Objects</strong>) from that blueprint!</p>
+
+                <h4>Why Use OOP?</h4>
+                <ul>
+                    <li>✅ <strong>Organized Code:</strong> Easy to understand and maintain</li>
+                    <li>✅ <strong>Reusable:</strong> Write once, use many times</li>
+                    <li>✅ <strong>Real-World Modeling:</strong> Code matches real-world concepts</li>
+                    <li>✅ <strong>Easy to Modify:</strong> Changes in one place don't break everything</li>
+                    <li>✅ <strong>Secure:</strong> Hide internal details, show only what's needed</li>
+                    <li>✅ <strong>Scalable:</strong> Easy to add new features</li>
+                </ul>
+
+                <h4>Four Pillars of OOP:</h4>
+                <ol>
+                    <li><strong>Encapsulation:</strong> Bundling data and methods together</li>
+                    <li><strong>Inheritance:</strong> Creating new classes from existing ones</li>
+                    <li><strong>Polymorphism:</strong> Same action, different behaviors</li>
+                    <li><strong>Abstraction:</strong> Hiding complex details, showing only essentials</li>
+                </ol>
+            </section>
+
+            <section id="classes-and-objects">
+                <h3>Classes and Objects in Python</h3>
+                
+                <h4>What is a Class?</h4>
+                <p>A <strong>Class</strong> is a blueprint or template for creating objects. It defines what properties and actions an object will have.</p>
+                
+                <p><strong>Analogy:</strong> A class is like a cookie cutter, objects are the actual cookies!</p>
+
+                <h4>What is an Object?</h4>
+                <p>An <strong>Object</strong> is an instance (actual example) created from a class. It has actual values for the properties defined in the class.</p>
+
+                <h4>Creating a Simple Class:</h4>
+                <code>class Dog:
+    """A simple Dog class"""
+    pass  # Empty class for now
+
+# Creating an object (instance) of Dog class
+my_dog = Dog()
+print(my_dog)  # Output: <__main__.Dog object at 0x...>
+print(type(my_dog))  # Output: <class '__main__.Dog'></code>
+
+                <h4>Class with Properties (Attributes):</h4>
+                <code>class Dog:
+    # Class attribute (shared by all dogs)
+    species = "Canis familiaris"
+    
+    def __init__(self, name, age):
+        # Instance attributes (unique to each dog)
+        self.name = name
+        self.age = age
+
+# Creating objects
+dog1 = Dog("Buddy", 3)
+dog2 = Dog("Max", 5)
+
+print(dog1.name)      # Output: Buddy
+print(dog1.age)       # Output: 3
+print(dog2.name)      # Output: Max
+print(dog1.species)   # Output: Canis familiaris
+print(dog2.species)   # Output: Canis familiaris</code>
+
+                <h4>Understanding __init__ Method:</h4>
+                <p>The <code>__init__</code> method is called a <strong>constructor</strong>. It automatically runs when you create a new object.</p>
+                
+                <code># __init__ is like giving birth to an object!
+class Person:
+    def __init__(self, name, age):
+        print(f"A new person is created: {name}")
+        self.name = name
+        self.age = age
+
+# When we create an object, __init__ runs automatically
+person1 = Person("Alice", 25)
+# Output: A new person is created: Alice
+
+print(person1.name)  # Output: Alice
+print(person1.age)   # Output: 25</code>
+
+                <h4>Understanding 'self' Parameter:</h4>
+                <p><code>self</code> refers to the current object (instance). It's like saying "this specific object".</p>
+                
+                <code>class Car:
+    def __init__(self, color):
+        self.color = color  # self.color means "this car's color"
+    
+    def show_color(self):
+        print(f"This car is {self.color}")
+
+car1 = Car("Red")
+car2 = Car("Blue")
+
+car1.show_color()  # Output: This car is Red
+car2.show_color()  # Output: This car is Blue
+
+# 'self' helps each car know its own color!</code>
+            </section>
+
+            <section id="attributes-methods">
+                <h3>Attributes and Methods</h3>
+                
+                <h4>Types of Attributes:</h4>
+                
+                <h5>1. Instance Attributes (Different for each object):</h5>
+                <code>class Student:
+    def __init__(self, name, grade):
+        self.name = name    # Instance attribute
+        self.grade = grade  # Instance attribute
+
+student1 = Student("Alice", "A")
+student2 = Student("Bob", "B")
+
+print(student1.name)   # Output: Alice
+print(student2.name)   # Output: Bob
+# Each student has their own name!</code>
+
+                <h5>2. Class Attributes (Same for all objects):</h5>
+                <code>class Student:
+    school_name = "ABC High School"  # Class attribute (shared)
+    
+    def __init__(self, name, grade):
+        self.name = name    # Instance attribute (unique)
+        self.grade = grade
+
+student1 = Student("Alice", "A")
+student2 = Student("Bob", "B")
+
+print(student1.school_name)  # Output: ABC High School
+print(student2.school_name)  # Output: ABC High School
+# All students share the same school name!
+
+# Changing class attribute affects all objects
+Student.school_name = "XYZ High School"
+print(student1.school_name)  # Output: XYZ High School
+print(student2.school_name)  # Output: XYZ High School</code>
+
+                <h4>Types of Methods:</h4>
+                
+                <h5>1. Instance Methods (Work on individual objects):</h5>
+                <code>class Calculator:
+    def __init__(self, number):
+        self.number = number
+    
+    def double(self):
+        """Instance method - uses self"""
+        return self.number * 2
+    
+    def add(self, other):
+        """Instance method with parameter"""
+        return self.number + other
+
+calc = Calculator(5)
+print(calc.double())      # Output: 10
+print(calc.add(3))        # Output: 8</code>
+
+                <h5>2. Class Methods (Work on the class itself):</h5>
+                <code>class Employee:
+    company = "TechCorp"  # Class attribute
+    employee_count = 0
+    
+    def __init__(self, name):
+        self.name = name
+        Employee.employee_count += 1
+    
+    @classmethod
+    def get_employee_count(cls):
+        """Class method - uses cls instead of self"""
+        return cls.employee_count
+    
+    @classmethod
+    def change_company(cls, new_name):
+        """Class method to modify class attribute"""
+        cls.company = new_name
+
+emp1 = Employee("Alice")
+emp2 = Employee("Bob")
+
+print(Employee.get_employee_count())  # Output: 2
+print(Employee.company)                # Output: TechCorp
+
+Employee.change_company("NewTech")
+print(Employee.company)                # Output: NewTech</code>
+
+                <h5>3. Static Methods (Don't use self or cls):</h5>
+                <code>class MathOperations:
+    @staticmethod
+    def add(a, b):
+        """Static method - no self or cls"""
+        return a + b
+    
+    @staticmethod
+    def multiply(a, b):
+        return a * b
+
+# Call static methods directly on class or object
+print(MathOperations.add(5, 3))       # Output: 8
+print(MathOperations.multiply(4, 2))  # Output: 8
+
+# Can also call on object
+math = MathOperations()
+print(math.add(10, 20))               # Output: 30</code>
+
+                <h4>Comparison of Method Types:</h4>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Method Type</th>
+                                <th>First Parameter</th>
+                                <th>Can Access</th>
+                                <th>Use Case</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Instance Method</strong></td>
+                                <td>self</td>
+                                <td>Instance & class attributes</td>
+                                <td>Work with specific object data</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Class Method</strong></td>
+                                <td>cls</td>
+                                <td>Only class attributes</td>
+                                <td>Modify class-level data</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Static Method</strong></td>
+                                <td>None</td>
+                                <td>Neither</td>
+                                <td>Utility functions</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="encapsulation">
+                <h3>Encapsulation</h3>
+                <p><strong>Encapsulation</strong> means bundling data (attributes) and methods together, and controlling access to them.</p>
+                
+                <p><strong>Real-World Example:</strong> A TV remote. You press buttons (public interface), but don't know the complex internal circuits (private details).</p>
+
+                <h4>Access Modifiers in Python:</h4>
+                
+                <h5>1. Public (Default - Accessible everywhere):</h5>
+                <code>class Person:
+    def __init__(self, name):
+        self.name = name  # Public attribute
+    
+    def greet(self):      # Public method
+        return f"Hello, I'm {self.name}"
+
+person = Person("Alice")
+print(person.name)        # ✓ Accessible
+print(person.greet())     # ✓ Accessible</code>
+
+                <h5>2. Protected (Single underscore _ - Meant for internal use):</h5>
+                <code>class BankAccount:
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self._balance = balance  # Protected (by convention)
+    
+    def _calculate_interest(self):  # Protected method
+        return self._balance * 0.05
+
+account = BankAccount("Alice", 1000)
+print(account._balance)  # ✓ Still accessible, but shouldn't be used
+# It's a convention - Python doesn't enforce it</code>
+
+                <h5>3. Private (Double underscore __ - Name mangling):</h5>
+                <code>class BankAccount:
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self.__balance = balance  # Private attribute
+    
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+            return f"Deposited ${amount}. New balance: ${self.__balance}"
+    
+    def get_balance(self):  # Public method to access private data
+        return self.__balance
+    
+    def __update_log(self):  # Private method
+        print("Log updated")
+
+account = BankAccount("Alice", 1000)
+print(account.owner)           # ✓ Public - accessible
+print(account.get_balance())   # ✓ Access private through public method
+
+# print(account.__balance)     # ✗ Error! Private attribute
+# But you can still access using name mangling (not recommended)
+print(account._BankAccount__balance)  # Output: 1000</code>
+
+                <h4>Why Use Encapsulation?</h4>
+                <code>class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance  # Private
+    
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+            return f"Deposited ${amount}"
+        return "Invalid amount!"
+    
+    def withdraw(self, amount):
+        if amount > 0 and amount <= self.__balance:
+            self.__balance -= amount
+            return f"Withdrawn ${amount}"
+        return "Insufficient funds or invalid amount!"
+    
+    def get_balance(self):
+        return self.__balance
+
+account = BankAccount(1000)
+
+# Safe operations through methods
+print(account.deposit(500))     # Output: Deposited $500
+print(account.withdraw(200))    # Output: Withdrawn $200
+print(account.get_balance())    # Output: 1300
+
+# Can't directly set negative balance!
+# account.__balance = -1000  # Doesn't work!
+# This protects data integrity!</code>
+
+                <h4>Getters and Setters (Properties):</h4>
+                <code>class Temperature:
+    def __init__(self, celsius):
+        self.__celsius = celsius
+    
+    # Getter - Read the value
+    @property
+    def celsius(self):
+        return self.__celsius
+    
+    # Setter - Set the value with validation
+    @celsius.setter
+    def celsius(self, value):
+        if value < -273.15:  # Absolute zero
+            raise ValueError("Temperature below absolute zero!")
+        self.__celsius = value
+    
+    # Calculated property
+    @property
+    def fahrenheit(self):
+        return (self.__celsius * 9/5) + 32
+
+temp = Temperature(25)
+print(temp.celsius)      # Output: 25 (using getter)
+print(temp.fahrenheit)   # Output: 77.0
+
+temp.celsius = 30        # Using setter
+print(temp.celsius)      # Output: 30
+
+# temp.celsius = -300    # Raises ValueError: Temperature below absolute zero!</code>
+            </section>
+
+            <section id="inheritance">
+                <h3>Inheritance</h3>
+                <p><strong>Inheritance</strong> allows a class to inherit properties and methods from another class. It promotes code reusability!</p>
+                
+                <p><strong>Real-World Example:</strong> You inherit traits from your parents (eye color, height, etc.), but you're still your own unique person!</p>
+
+                <h4>Basic Inheritance:</h4>
+                <code>class Animal:  # Parent class (Base class)
+    def __init__(self, name):
+        self.name = name
+    
+    def speak(self):
+        return "Some sound"
+    
+    def eat(self):
+        return f"{self.name} is eating"
+
+class Dog(Animal):  # Child class (Derived class)
+    def speak(self):  # Override parent method
+        return "Woof!"
+    
+    def fetch(self):  # New method specific to Dog
+        return f"{self.name} is fetching the ball"
+
+class Cat(Animal):  # Another child class
+    def speak(self):  # Override parent method
+        return "Meow!"
+    
+    def scratch(self):  # New method specific to Cat
+        return f"{self.name} is scratching"
+
+# Using the classes
+dog = Dog("Buddy")
+cat = Cat("Whiskers")
+
+print(dog.name)        # Output: Buddy (inherited)
+print(dog.speak())     # Output: Woof! (overridden)
+print(dog.eat())       # Output: Buddy is eating (inherited)
+print(dog.fetch())     # Output: Buddy is fetching the ball
+
+print(cat.speak())     # Output: Meow! (overridden)
+print(cat.scratch())   # Output: Whiskers is scratching</code>
+
+                <h4>Using super() Function:</h4>
+                <p><code>super()</code> lets you call methods from the parent class.</p>
+                
+                <code>class Vehicle:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+    
+    def info(self):
+        return f"{self.brand} {self.model}"
+
+class Car(Vehicle):
+    def __init__(self, brand, model, doors):
+        super().__init__(brand, model)  # Call parent's __init__
+        self.doors = doors
+    
+    def info(self):
+        parent_info = super().info()  # Call parent's info
+        return f"{parent_info}, {self.doors} doors"
+
+car = Car("Toyota", "Camry", 4)
+print(car.info())  # Output: Toyota Camry, 4 doors</code>
+
+                <h4>Types of Inheritance:</h4>
+                
+                <h5>1. Single Inheritance (One parent, one child):</h5>
+                <code>class Parent:
+    def parent_method(self):
+        return "I'm from parent"
+
+class Child(Parent):
+    def child_method(self):
+        return "I'm from child"
+
+obj = Child()
+print(obj.parent_method())  # Output: I'm from parent
+print(obj.child_method())   # Output: I'm from child</code>
+
+                <h5>2. Multiple Inheritance (Multiple parents, one child):</h5>
+                <code>class Father:
+    def skills(self):
+        return "Gardening"
+
+class Mother:
+    def skills(self):
+        return "Cooking"
+
+class Child(Father, Mother):  # Inherits from both
+    def child_skill(self):
+        return "Programming"
+
+child = Child()
+print(child.skills())        # Output: Gardening (from Father - first in list)
+print(child.child_skill())   # Output: Programming</code>
+
+                <h5>3. Multilevel Inheritance (Chain: Grandparent → Parent → Child):</h5>
+                <code>class Grandparent:
+    def grandparent_method(self):
+        return "I'm grandparent"
+
+class Parent(Grandparent):
+    def parent_method(self):
+        return "I'm parent"
+
+class Child(Parent):
+    def child_method(self):
+        return "I'm child"
+
+obj = Child()
+print(obj.grandparent_method())  # Output: I'm grandparent
+print(obj.parent_method())       # Output: I'm parent
+print(obj.child_method())        # Output: I'm child</code>
+
+                <h5>4. Hierarchical Inheritance (One parent, multiple children):</h5>
+                <code>class Animal:
+    def eat(self):
+        return "Eating"
+
+class Dog(Animal):
+    def bark(self):
+        return "Woof!"
+
+class Cat(Animal):
+    def meow(self):
+        return "Meow!"
+
+dog = Dog()
+cat = Cat()
+print(dog.eat())   # Output: Eating (inherited)
+print(cat.eat())   # Output: Eating (inherited)
+print(dog.bark())  # Output: Woof!
+print(cat.meow())  # Output: Meow!</code>
+
+                <h4>Method Resolution Order (MRO):</h4>
+                <p>MRO determines the order in which Python looks for methods in inheritance.</p>
+                
+                <code>class A:
+    def show(self):
+        return "A"
+
+class B(A):
+    def show(self):
+        return "B"
+
+class C(A):
+    def show(self):
+        return "C"
+
+class D(B, C):  # Multiple inheritance
+    pass
+
+obj = D()
+print(obj.show())  # Output: B (MRO: D → B → C → A)
+
+# Check MRO
+print(D.mro())
+# Output: [<class 'D'>, <class 'B'>, <class 'C'>, <class 'A'>, <class 'object'>]</code>
+            </section>
+
+            <section id="polymorphism">
+                <h3>Polymorphism</h3>
+                <p><strong>Polymorphism</strong> means "many forms". The same method name can behave differently in different classes.</p>
+                
+                <p><strong>Real-World Example:</strong> A button on a phone. The same "press" action does different things: power button turns on/off, volume button changes sound, home button goes to home screen!</p>
+
+                <h4>Method Overriding (Runtime Polymorphism):</h4>
+                <code>class Animal:
+    def speak(self):
+        return "Some sound"
+
+class Dog(Animal):
+    def speak(self):  # Same method name, different behavior
+        return "Woof!"
+
+class Cat(Animal):
+    def speak(self):  # Same method name, different behavior
+        return "Meow!"
+
+class Bird(Animal):
+    def speak(self):  # Same method name, different behavior
+        return "Chirp!"
+
+# Same method, different results!
+animals = [Dog(), Cat(), Bird()]
+for animal in animals:
+    print(animal.speak())
+# Output:
+# Woof!
+# Meow!
+# Chirp!</code>
+
+                <h4>Operator Overloading:</h4>
+                <p>We can change how operators (+, -, *, etc.) work with our objects.</p>
+                
+                <code>class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+    
+    def __add__(self, other):  # Overload + operator
+        return Point(self.x + other.x, self.y + other.y)
+    
+    def __str__(self):  # Overload str() function
+        return f"Point({self.x}, {self.y})"
+
+p1 = Point(1, 2)
+p2 = Point(3, 4)
+p3 = p1 + p2  # Using + operator!
+
+print(p3)  # Output: Point(4, 6)</code>
+
+                <h4>Common Magic Methods for Operator Overloading:</h4>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Magic Method</th>
+                                <th>Operator</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>__add__(self, other)</td>
+                                <td>+</td>
+                                <td>a + b</td>
+                            </tr>
+                            <tr>
+                                <td>__sub__(self, other)</td>
+                                <td>-</td>
+                                <td>a - b</td>
+                            </tr>
+                            <tr>
+                                <td>__mul__(self, other)</td>
+                                <td>*</td>
+                                <td>a * b</td>
+                            </tr>
+                            <tr>
+                                <td>__truediv__(self, other)</td>
+                                <td>/</td>
+                                <td>a / b</td>
+                            </tr>
+                            <tr>
+                                <td>__eq__(self, other)</td>
+                                <td>==</td>
+                                <td>a == b</td>
+                            </tr>
+                            <tr>
+                                <td>__lt__(self, other)</td>
+                                <td><</td>
+                                <td>a < b</td>
+                            </tr>
+                            <tr>
+                                <td>__gt__(self, other)</td>
+                                <td>></td>
+                                <td>a > b</td>
+                            </tr>
+                            <tr>
+                                <td>__len__(self)</td>
+                                <td>len()</td>
+                                <td>len(a)</td>
+                            </tr>
+                            <tr>
+                                <td>__str__(self)</td>
+                                <td>str()</td>
+                                <td>str(a)</td>
+                            </tr>
+                            <tr>
+                                <td>__repr__(self)</td>
+                                <td>repr()</td>
+                                <td>repr(a)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Example: Custom Vector Class</h4>
+                <code>class Vector:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+    
+    def __add__(self, other):
+        return Vector(self.x + other.x, self.y + other.y)
+    
+    def __sub__(self, other):
+        return Vector(self.x - other.x, self.y - other.y)
+    
+    def __mul__(self, scalar):  # Multiply by number
+        return Vector(self.x * scalar, self.y * scalar)
+    
+    def __eq__(self, other):  # Check equality
+        return self.x == other.x and self.y == other.y
+    
+    def __str__(self):
+        return f"Vector({self.x}, {self.y})"
+    
+    def __repr__(self):
+        return f"Vector({self.x}, {self.y})"
+
+v1 = Vector(2, 3)
+v2 = Vector(1, 1)
+
+print(v1 + v2)       # Output: Vector(3, 4)
+print(v1 - v2)       # Output: Vector(1, 2)
+print(v1 * 3)        # Output: Vector(6, 9)
+print(v1 == v2)      # Output: False
+print(v1 == Vector(2, 3))  # Output: True</code>
+
+                <h4>Duck Typing (If it walks like a duck...):</h4>
+                <p>Python doesn't care about the type, only about behavior!</p>
+                
+                <code>class Dog:
+    def speak(self):
+        return "Woof!"
+
+class Cat:
+    def speak(self):
+        return "Meow!"
+
+class Car:
+    def speak(self):
+        return "Beep beep!"
+
+def make_it_speak(thing):
+    """This works with anything that has a speak() method"""
+    print(thing.speak())
+
+# All different types, but all have speak() method
+make_it_speak(Dog())   # Output: Woof!
+make_it_speak(Cat())   # Output: Meow!
+make_it_speak(Car())   # Output: Beep beep!</code>
+            </section>
+
+            <section id="abstraction">
+                <h3>Abstraction</h3>
+                <p><strong>Abstraction</strong> means hiding complex implementation details and showing only the essential features.</p>
+                
+                <p><strong>Real-World Example:</strong> When you drive a car, you use the steering wheel and pedals (simple interface). You don't need to know how the engine works internally (complex details)!</p>
+
+                <h4>Abstract Classes (Using ABC module):</h4>
+                <code>from abc import ABC, abstractmethod
+
+class Shape(ABC):  # Abstract class
+    @abstractmethod
+    def area(self):
+        """Every shape must implement area calculation"""
+        pass
+    
+    @abstractmethod
+    def perimeter(self):
+        """Every shape must implement perimeter calculation"""
+        pass
+    
+    def description(self):  # Concrete method (has implementation)
+        return "I am a shape"
+
+# shape = Shape()  # ✗ Error! Can't create object of abstract class
+
+class Rectangle(Shape):
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+    
+    def area(self):  # Must implement
+        return self.width * self.height
+    
+    def perimeter(self):  # Must implement
+        return 2 * (self.width + self.height)
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+    
+    def area(self):  # Must implement
+        return 3.14159 * self.radius ** 2
+    
+    def perimeter(self):  # Must implement
+        return 2 * 3.14159 * self.radius
+
+# Now we can create objects
+rect = Rectangle(5, 3)
+circle = Circle(4)
+
+print(f"Rectangle area: {rect.area()}")           # Output: 15
+print(f"Rectangle perimeter: {rect.perimeter()}")  # Output: 16
+print(f"Circle area: {circle.area():.2f}")        # Output: 50.27
+print(circle.description())                        # Output: I am a shape</code>
+
+                <h4>Why Use Abstract Classes?</h4>
+                <ul>
+                    <li>✅ <strong>Enforce Rules:</strong> Child classes MUST implement certain methods</li>
+                    <li>✅ <strong>Structure:</strong> Provides a clear template for child classes</li>
+                    <li>✅ <strong>Consistency:</strong> Ensures all subclasses have required methods</li>
+                    <li>✅ <strong>Documentation:</strong> Shows what methods a class should have</li>
+                </ul>
+
+                <h4>Example: Payment System</h4>
+                <code>from abc import ABC, abstractmethod
+
+class PaymentMethod(ABC):
+    """Abstract base class for payment methods"""
+    
+    @abstractmethod
+    def pay(self, amount):
+        """Process payment"""
+        pass
+    
+    @abstractmethod
+    def refund(self, amount):
+        """Process refund"""
+        pass
+
+class CreditCard(PaymentMethod):
+    def __init__(self, card_number):
+        self.card_number = card_number
+    
+    def pay(self, amount):
+        return f"Paid ${amount} using Credit Card ending in {self.card_number[-4:]}"
+    
+    def refund(self, amount):
+        return f"Refunded ${amount} to Credit Card"
+
+class PayPal(PaymentMethod):
+    def __init__(self, email):
+        self.email = email
+    
+    def pay(self, amount):
+        return f"Paid ${amount} using PayPal ({self.email})"
+    
+    def refund(self, amount):
+        return f"Refunded ${amount} to PayPal account"
+
+class Cash(PaymentMethod):
+    def pay(self, amount):
+        return f"Paid ${amount} in Cash"
+    
+    def refund(self, amount):
+        return f"Refunded ${amount} in Cash"
+
+# Using different payment methods
+def process_payment(payment_method, amount):
+    print(payment_method.pay(amount))
+
+cc = CreditCard("1234567890123456")
+pp = PayPal("user@example.com")
+cash = Cash()
+
+process_payment(cc, 100)    # Output: Paid $100 using Credit Card ending in 3456
+process_payment(pp, 50)     # Output: Paid $50 using PayPal (user@example.com)
+process_payment(cash, 25)   # Output: Paid $25 in Cash</code>
+            </section>
+
+            <section id="magic-methods">
+                <h3>Magic Methods (Dunder Methods)</h3>
+                <p>Magic methods (also called dunder methods) have double underscores before and after their names. They give special abilities to your classes!</p>
+                
+                <h4>Common Magic Methods:</h4>
+                
+                <h5>1. __init__ - Constructor</h5>
+                <code>class Person:
+    def __init__(self, name, age):
+        """Called when object is created"""
+        self.name = name
+        self.age = age
+
+person = Person("Alice", 25)  # __init__ is called here</code>
+
+                <h5>2. __str__ and __repr__ - String Representation</h5>
+                <code>class Book:
+    def __init__(self, title, author):
+        self.title = title
+        self.author = author
+    
+    def __str__(self):
+        """For end users (print, str())"""
+        return f"'{self.title}' by {self.author}"
+    
+    def __repr__(self):
+        """For developers (repr(), debugging)"""
+        return f"Book('{self.title}', '{self.author}')"
+
+book = Book("Python 101", "John Doe")
+print(book)        # Output: 'Python 101' by John Doe (uses __str__)
+print(repr(book))  # Output: Book('Python 101', 'John Doe') (uses __repr__)</code>
+
+                <h5>3. __len__ - Length</h5>
+                <code>class Playlist:
+    def __init__(self):
+        self.songs = []
+    
+    def add_song(self, song):
+        self.songs.append(song)
+    
+    def __len__(self):
+        """Make len() work with our object"""
+        return len(self.songs)
+
+playlist = Playlist()
+playlist.add_song("Song 1")
+playlist.add_song("Song 2")
+playlist.add_song("Song 3")
+
+print(len(playlist))  # Output: 3</code>
+
+                <h5>4. __getitem__ and __setitem__ - Indexing</h5>
+                <code>class MyList:
+    def __init__(self):
+        self.items = []
+    
+    def add(self, item):
+        self.items.append(item)
+    
+    def __getitem__(self, index):
+        """Make obj[index] work"""
+        return self.items[index]
+    
+    def __setitem__(self, index, value):
+        """Make obj[index] = value work"""
+        self.items[index] = value
+    
+    def __len__(self):
+        return len(self.items)
+
+my_list = MyList()
+my_list.add(10)
+my_list.add(20)
+my_list.add(30)
+
+print(my_list[0])      # Output: 10 (uses __getitem__)
+my_list[1] = 25        # Uses __setitem__
+print(my_list[1])      # Output: 25
+
+# Can even use in loops!
+for item in my_list:
+    print(item)        # Output: 10, 25, 30</code>
+
+                <h5>5. __call__ - Make Objects Callable</h5>
+                <code>class Multiplier:
+    def __init__(self, factor):
+        self.factor = factor
+    
+    def __call__(self, number):
+        """Make object callable like a function"""
+        return number * self.factor
+
+# Create object
+times_five = Multiplier(5)
+
+# Use object like a function!
+print(times_five(10))  # Output: 50
+print(times_five(7))   # Output: 35</code>
+
+                <h5>6. __enter__ and __exit__ - Context Manager</h5>
+                <code>class FileManager:
+    def __init__(self, filename, mode):
+        self.filename = filename
+        self.mode = mode
+        self.file = None
+    
+    def __enter__(self):
+        """Called when entering 'with' block"""
+        print(f"Opening file: {self.filename}")
+        self.file = open(self.filename, self.mode)
+        return self.file
+    
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        """Called when exiting 'with' block"""
+        print(f"Closing file: {self.filename}")
+        if self.file:
+            self.file.close()
+
+# Use with 'with' statement
+with FileManager("test.txt", "w") as f:
+    f.write("Hello, World!")
+# File automatically closed!
+# Output:
+# Opening file: test.txt
+# Closing file: test.txt</code>
+
+                <h4>Complete Example with Multiple Magic Methods:</h4>
+                <code>class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+        self.transactions = []
+    
+    def __str__(self):
+        return f"Account owner: {self.owner}, Balance: ${self.balance}"
+    
+    def __repr__(self):
+        return f"BankAccount('{self.owner}', {self.balance})"
+    
+    def __len__(self):
+        """Return number of transactions"""
+        return len(self.transactions)
+    
+    def __add__(self, amount):
+        """Deposit money using +"""
+        self.balance += amount
+        self.transactions.append(f"Deposit: +${amount}")
+        return self
+    
+    def __sub__(self, amount):
+        """Withdraw money using -"""
+        if amount <= self.balance:
+            self.balance -= amount
+            self.transactions.append(f"Withdrawal: -${amount}")
+        return self
+    
+    def __eq__(self, other):
+        """Compare balances"""
+        return self.balance == other.balance
+    
+    def __lt__(self, other):
+        """Check if balance is less than"""
+        return self.balance < other.balance
+    
+    def __getitem__(self, index):
+        """Get transaction by index"""
+        return self.transactions[index]
+
+# Using the class
+account = BankAccount("Alice", 1000)
+print(account)  # Output: Account owner: Alice, Balance: $1000
+
+account = account + 500  # Deposit using +
+account = account - 200  # Withdraw using -
+print(account)  # Output: Account owner: Alice, Balance: $1300
+
+print(f"Transactions: {len(account)}")  # Output: Transactions: 2
+print(account[0])  # Output: Deposit: +$500
+print(account[1])  # Output: Withdrawal: -$200
+
+# Compare accounts
+account2 = BankAccount("Bob", 1500)
+print(account < account2)  # Output: True
+print(account == account2)  # Output: False</code>
+            </section>
+
+            <section id="iterators-generators">
+                <h3>Iterators and Generators</h3>
+                
+                <h4>What are Iterators?</h4>
+                <p>An <strong>iterator</strong> is an object that allows you to go through all elements in a collection (like a list) one by one. It implements two methods: <code>__iter__()</code> and <code>__next__()</code>.</p>
+                
+                <p><strong>Real-World Analogy:</strong> Think of a playlist. An iterator is like the "next song" button - it gives you one song at a time from the list.</p>
+
+                <h4>How Iterators Work:</h4>
+                <code># Behind the scenes of a for loop
+numbers = [1, 2, 3, 4, 5]
+
+# What actually happens:
+iterator = iter(numbers)  # Get iterator from list
+print(next(iterator))     # Output: 1
+print(next(iterator))     # Output: 2
+print(next(iterator))     # Output: 3
+print(next(iterator))     # Output: 4
+print(next(iterator))     # Output: 5
+# print(next(iterator))   # Raises StopIteration error</code>
+
+                <h4>Creating Custom Iterator:</h4>
+                <code>class Countdown:
+    """Iterator that counts down from a number"""
+    def __init__(self, start):
+        self.current = start
+    
+    def __iter__(self):
+        """Return the iterator object (self)"""
+        return self
+    
+    def __next__(self):
+        """Return the next value"""
+        if self.current <= 0:
+            raise StopIteration
+        
+        value = self.current
+        self.current -= 1
+        return value
+
+# Using our custom iterator
+countdown = Countdown(5)
+for number in countdown:
+    print(number)
+# Output: 5, 4, 3, 2, 1</code>
+
+                <h4>What are Generators?</h4>
+                <p>A <strong>generator</strong> is a simpler way to create iterators using the <code>yield</code> keyword. It's a function that returns values one at a time and remembers its state.</p>
+                
+                <p><strong>Why Use Generators?</strong></p>
+                <ul>
+                    <li>✅ <strong>Memory Efficient:</strong> Don't create entire list in memory</li>
+                    <li>✅ <strong>Easy to Write:</strong> Simpler than creating iterator classes</li>
+                    <li>✅ <strong>Lazy Evaluation:</strong> Compute values only when needed</li>
+                    <li>✅ <strong>Infinite Sequences:</strong> Can represent infinite data streams</li>
+                </ul>
+
+                <h4>Generator Example:</h4>
+                <code>def countdown_generator(start):
+    """Generator that counts down from a number"""
+    while start > 0:
+        yield start
+        start -= 1
+
+# Using generator
+for number in countdown_generator(5):
+    print(number)
+# Output: 5, 4, 3, 2, 1
+
+# Generator creates values on-demand
+gen = countdown_generator(3)
+print(next(gen))  # Output: 3
+print(next(gen))  # Output: 2
+print(next(gen))  # Output: 1
+# print(next(gen))  # Raises StopIteration</code>
+
+                <h4>yield vs return:</h4>
+                <code># return: returns once and exits
+def get_numbers_with_return():
+    return [1, 2, 3, 4, 5]  # Creates entire list in memory
+
+# yield: returns one value at a time, remembers state
+def get_numbers_with_yield():
+    yield 1
+    yield 2
+    yield 3
+    yield 4
+    yield 5  # Only one value exists in memory at a time
+
+# Using return
+numbers = get_numbers_with_return()
+print(numbers)  # Output: [1, 2, 3, 4, 5]
+
+# Using yield
+gen = get_numbers_with_yield()
+for num in gen:
+    print(num)  # Output: 1, 2, 3, 4, 5 (one at a time)</code>
+
+                <h4>Real-Time Example: Reading Large Files</h4>
+                <p>Imagine you need to process a huge log file (1GB). Loading the entire file into memory would crash your program!</p>
+                
+                <code>def read_large_file(file_path):
+    """
+    Generator to read large files line by line
+    Memory efficient - only one line in memory at a time
+    """
+    with open(file_path, 'r') as file:
+        for line in file:
+            yield line.strip()
+
+# Real-time use case: Processing server logs
+def process_server_logs(log_file):
+    """Process server logs to find errors"""
+    error_count = 0
+    
+    for line in read_large_file(log_file):
+        if 'ERROR' in line:
+            error_count += 1
+            print(f"Found error: {line}")
+    
+    return error_count
+
+# Usage (works even with GB-sized files!)
+# total_errors = process_server_logs('server.log')
+# print(f"Total errors found: {total_errors}")
+
+# Without generator (BAD for large files):
+# lines = file.read().splitlines()  # Loads entire file into memory!</code>
+
+                <h4>Real-Time Example: Data Pipeline</h4>
+                <code>def read_data_stream():
+    """Simulate reading data from a sensor or API"""
+    data = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+    for value in data:
+        yield value
+
+def filter_data(data_stream, threshold):
+    """Filter data above threshold"""
+    for value in data_stream:
+        if value > threshold:
+            yield value
+
+def transform_data(data_stream):
+    """Transform data (e.g., convert to Celsius)"""
+    for value in data_stream:
+        yield (value - 32) * 5/9
+
+# Build data pipeline (memory efficient!)
+raw_data = read_data_stream()
+filtered_data = filter_data(raw_data, 50)
+transformed_data = transform_data(filtered_data)
+
+# Process data one value at a time
+print("Processed data:")
+for value in transformed_data:
+    print(f"{value:.2f}")
+# Output: Filtered and transformed values</code>
+
+                <h4>Generator Expressions:</h4>
+                <p>Like list comprehensions, but with parentheses () instead of brackets [].</p>
+                
+                <code># List comprehension (creates entire list in memory)
+numbers_list = [x * x for x in range(1000000)]  # Uses lots of memory!
+
+# Generator expression (creates values on-demand)
+numbers_gen = (x * x for x in range(1000000))   # Memory efficient!
+
+# Usage
+print(next(numbers_gen))  # Output: 0
+print(next(numbers_gen))  # Output: 1
+print(next(numbers_gen))  # Output: 4
+
+# Common use case: Sum of large sequence
+total = sum(x * x for x in range(1000000))  # Memory efficient!
+print(total)</code>
+
+                <h4>Real-Time Example: Fibonacci Sequence</h4>
+                <code>def fibonacci_generator(limit):
+    """
+    Generate Fibonacci sequence up to limit
+    Real use case: Mathematical computations, patterns
+    """
+    a, b = 0, 1
+    while a <= limit:
+        yield a
+        a, b = b, a + b
+
+# Generate Fibonacci numbers up to 100
+print("Fibonacci numbers up to 100:")
+for num in fibonacci_generator(100):
+    print(num, end=" ")
+# Output: 0 1 1 2 3 5 8 13 21 34 55 89
+
+# Infinite Fibonacci generator
+def fibonacci_infinite():
+    """Generate infinite Fibonacci sequence"""
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+
+# Get first 10 Fibonacci numbers
+fib = fibonacci_infinite()
+first_10 = [next(fib) for _ in range(10)]
+print(f"\n\nFirst 10 Fibonacci: {first_10}")
+# Output: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]</code>
+
+                <h4>Practical Benefits - Memory Comparison:</h4>
+                <code>import sys
+
+# List: Creates everything in memory
+numbers_list = [x for x in range(1000000)]
+print(f"List size: {sys.getsizeof(numbers_list)} bytes")
+# Output: List size: 8000056 bytes (8 MB!)
+
+# Generator: Creates values on-demand
+numbers_gen = (x for x in range(1000000))
+print(f"Generator size: {sys.getsizeof(numbers_gen)} bytes")
+# Output: Generator size: 112 bytes (tiny!)
+
+# For 1 million numbers:
+# List: ~8 MB in memory
+# Generator: ~112 bytes in memory
+# That's 70,000 times more memory efficient!</code>
+
+                <p class="info-box">
+                    <strong>💡 Key Takeaway:</strong> Use <strong>generators</strong> when dealing with large datasets, reading files, processing streams, or working with infinite sequences. They save memory and improve performance!
+                </p>
+            </section>
+
+            <section id="decorators">
+                <h3>Decorators in Python</h3>
+                
+                <h4>What are Decorators?</h4>
+                <p>A <strong>decorator</strong> is a function that modifies or enhances another function without changing its code. It "wraps" a function to add extra functionality.</p>
+                
+                <p><strong>Real-World Analogy:</strong> Think of decorating a gift. The gift (function) stays the same, but you add wrapping paper (decorator) to make it special!</p>
+
+                <h4>Why Use Decorators?</h4>
+                <ul>
+                    <li>✅ <strong>Code Reusability:</strong> Add same functionality to multiple functions</li>
+                    <li>✅ <strong>Cleaner Code:</strong> Separate concerns (logging, timing, authentication)</li>
+                    <li>✅ <strong>DRY Principle:</strong> Don't Repeat Yourself</li>
+                    <li>✅ <strong>Maintainability:</strong> Change behavior without modifying original code</li>
+                </ul>
+
+                <h4>Simple Decorator Example:</h4>
+                <code>def my_decorator(func):
+    """A simple decorator"""
+    def wrapper():
+        print("Something before the function")
+        func()  # Call the original function
+        print("Something after the function")
+    return wrapper
+
+# Using decorator with @ syntax
+@my_decorator
+def say_hello():
+    print("Hello!")
+
+# Call the decorated function
+say_hello()
+# Output:
+# Something before the function
+# Hello!
+# Something after the function</code>
+
+                <h4>How Decorators Work (Behind the Scenes):</h4>
+                <code># This:
+@my_decorator
+def say_hello():
+    print("Hello!")
+
+# Is equivalent to:
+def say_hello():
+    print("Hello!")
+say_hello = my_decorator(say_hello)</code>
+
+                <h4>Decorator with Arguments:</h4>
+                <code>def repeat(times):
+    """Decorator that repeats function execution"""
+    def decorator(func):
+        def wrapper(*args, **kwargs):
+            for _ in range(times):
+                func(*args, **kwargs)
+        return wrapper
+    return decorator
+
+@repeat(times=3)
+def greet(name):
+    print(f"Hello, {name}!")
+
+greet("Alice")
+# Output:
+# Hello, Alice!
+# Hello, Alice!
+# Hello, Alice!</code>
+
+                <h4>Custom Decorator Example 1: Timing Decorator</h4>
+                <code>import time
+
+def timer_decorator(func):
+    """
+    Measures execution time of a function
+    Real use case: Performance monitoring, optimization
+    """
+    def wrapper(*args, **kwargs):
+        start_time = time.time()
+        result = func(*args, **kwargs)
+        end_time = time.time()
+        execution_time = end_time - start_time
+        print(f"Function '{func.__name__}' took {execution_time:.4f} seconds")
+        return result
+    return wrapper
+
+@timer_decorator
+def slow_function():
+    """Simulate slow operation"""
+    time.sleep(2)
+    return "Done!"
+
+@timer_decorator
+def calculate_sum(n):
+    """Calculate sum of numbers"""
+    total = sum(range(n))
+    return total
+
+# Usage
+result = slow_function()
+# Output: Function 'slow_function' took 2.0023 seconds
+
+result = calculate_sum(1000000)
+# Output: Function 'calculate_sum' took 0.0234 seconds
+print(f"Sum: {result}")</code>
+
+                <h4>Custom Decorator Example 2: Logging Decorator</h4>
+                <code>def log_decorator(func):
+    """
+    Logs function calls with arguments
+    Real use case: Debugging, monitoring, audit trails
+    """
+    def wrapper(*args, **kwargs):
+        print(f"[LOG] Calling function: {func.__name__}")
+        print(f"[LOG] Arguments: args={args}, kwargs={kwargs}")
+        result = func(*args, **kwargs)
+        print(f"[LOG] Function returned: {result}")
+        return result
+    return wrapper
+
+@log_decorator
+def add(a, b):
+    return a + b
+
+@log_decorator
+def greet(name, greeting="Hello"):
+    return f"{greeting}, {name}!"
+
+# Usage
+result = add(5, 3)
+# Output:
+# [LOG] Calling function: add
+# [LOG] Arguments: args=(5, 3), kwargs={}
+# [LOG] Function returned: 8
+
+message = greet("Alice", greeting="Hi")
+# Output:
+# [LOG] Calling function: greet
+# [LOG] Arguments: args=('Alice',), kwargs={'greeting': 'Hi'}
+# [LOG] Function returned: Hi, Alice!</code>
+
+                <h4>Custom Decorator Example 3: Validation Decorator</h4>
+                <code>def validate_positive(func):
+    """
+    Ensures function arguments are positive numbers
+    Real use case: Input validation, data integrity
+    """
+    def wrapper(*args, **kwargs):
+        for arg in args:
+            if isinstance(arg, (int, float)) and arg < 0:
+                raise ValueError(f"All arguments must be positive! Got: {arg}")
+        result = func(*args, **kwargs)
+        return result
+    return wrapper
+
+@validate_positive
+def calculate_area(length, width):
+    return length * width
+
+@validate_positive
+def calculate_discount(price, discount_percent):
+    return price - (price * discount_percent / 100)
+
+# Valid usage
+area = calculate_area(5, 3)
+print(f"Area: {area}")  # Output: Area: 15
+
+# Invalid usage
+try:
+    area = calculate_area(-5, 3)
+except ValueError as e:
+    print(f"Error: {e}")
+# Output: Error: All arguments must be positive! Got: -5</code>
+
+                <h4>Custom Decorator Example 4: Cache/Memoization Decorator</h4>
+                <code>def cache_decorator(func):
+    """
+    Caches function results to avoid recomputation
+    Real use case: Expensive computations, API calls
+    """
+    cache = {}
+    
+    def wrapper(*args):
+        if args in cache:
+            print(f"[CACHE HIT] Returning cached result for {args}")
+            return cache[args]
+        
+        print(f"[CACHE MISS] Computing result for {args}")
+        result = func(*args)
+        cache[args] = result
+        return result
+    
+    return wrapper
+
+@cache_decorator
+def fibonacci(n):
+    """Calculate nth Fibonacci number (slow without cache)"""
+    if n <= 1:
+        return n
+    return fibonacci(n-1) + fibonacci(n-2)
+
+@cache_decorator
+def expensive_calculation(x, y):
+    """Simulate expensive computation"""
+    time.sleep(1)  # Simulate delay
+    return x ** y
+
+# Usage
+print(f"Fib(5) = {fibonacci(5)}")
+print(f"Fib(5) = {fibonacci(5)}")  # Returns instantly from cache!
+# Output:
+# [CACHE MISS] Computing result for (5,)
+# ...
+# Fib(5) = 5
+# [CACHE HIT] Returning cached result for (5,)
+# Fib(5) = 5
+
+result1 = expensive_calculation(2, 10)  # Takes 1 second
+result2 = expensive_calculation(2, 10)  # Instant! (from cache)</code>
+
+                <h4>Multiple Decorators (Stacking):</h4>
+                <code>@timer_decorator
+@log_decorator
+def multiply(a, b):
+    return a * b
+
+# This is equivalent to:
+# multiply = timer_decorator(log_decorator(multiply))
+
+result = multiply(4, 5)
+# Output:
+# [LOG] Calling function: multiply
+# [LOG] Arguments: args=(4, 5), kwargs={}
+# [LOG] Function returned: 20
+# Function 'wrapper' took 0.0001 seconds</code>
+
+                <h4>Preserving Function Metadata (functools.wraps):</h4>
+                <code>from functools import wraps
+
+def better_decorator(func):
+    """Decorator that preserves original function metadata"""
+    @wraps(func)  # This preserves func.__name__, __doc__, etc.
+    def wrapper(*args, **kwargs):
+        print(f"Calling {func.__name__}")
+        return func(*args, **kwargs)
+    return wrapper
+
+@better_decorator
+def example_function():
+    """This is the example function"""
+    pass
+
+print(example_function.__name__)  # Output: example_function
+print(example_function.__doc__)   # Output: This is the example function</code>
+
+                <h4>Real-World Use Cases:</h4>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Decorator Type</th>
+                                <th>Use Case</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>@timer</strong></td>
+                                <td>Performance monitoring</td>
+                                <td>Measure API response time</td>
+                            </tr>
+                            <tr>
+                                <td><strong>@login_required</strong></td>
+                                <td>Authentication</td>
+                                <td>Protect web routes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>@cache</strong></td>
+                                <td>Optimization</td>
+                                <td>Cache database queries</td>
+                            </tr>
+                            <tr>
+                                <td><strong>@retry</strong></td>
+                                <td>Error handling</td>
+                                <td>Retry failed API calls</td>
+                            </tr>
+                            <tr>
+                                <td><strong>@validate</strong></td>
+                                <td>Input validation</td>
+                                <td>Check function arguments</td>
+                            </tr>
+                            <tr>
+                                <td><strong>@log</strong></td>
+                                <td>Debugging</td>
+                                <td>Track function calls</td>
+                            </tr>
+                            <tr>
+                                <td><strong>@rate_limit</strong></td>
+                                <td>API protection</td>
+                                <td>Limit requests per minute</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Complete Custom Decorator: Authentication Decorator</h4>
+                <code>def require_authentication(func):
+    """
+    Real-world decorator: Check if user is authenticated
+    Use case: Web applications, APIs
+    """
+    @wraps(func)
+    def wrapper(user, *args, **kwargs):
+        if not hasattr(user, 'is_authenticated') or not user.is_authenticated:
+            raise PermissionError(f"User must be authenticated to access {func.__name__}")
+        
+        print(f"[AUTH] User {user.name} is authenticated. Access granted.")
+        return func(user, *args, **kwargs)
+    
+    return wrapper
+
+# User class
+class User:
+    def __init__(self, name, is_authenticated=False):
+        self.name = name
+        self.is_authenticated = is_authenticated
+
+@require_authentication
+def view_profile(user):
+    return f"Profile of {user.name}"
+
+@require_authentication
+def delete_account(user):
+    return f"Account of {user.name} deleted"
+
+# Usage
+authenticated_user = User("Alice", is_authenticated=True)
+guest_user = User("Guest", is_authenticated=False)
+
+# Works for authenticated user
+print(view_profile(authenticated_user))
+# Output:
+# [AUTH] User Alice is authenticated. Access granted.
+# Profile of Alice
+
+# Fails for guest user
+try:
+    print(view_profile(guest_user))
+except PermissionError as e:
+    print(f"Error: {e}")
+# Output: Error: User must be authenticated to access view_profile</code>
+
+                <p class="info-box">
+                    <strong>💡 Key Takeaway:</strong> Decorators are powerful tools for adding functionality to functions without modifying their code. Use them for logging, timing, validation, authentication, caching, and more!
+                </p>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <a href="exception-handling.html" class="nav-btn prev">← Previous: Exception Handling</a>
+            <a href="index.html" class="nav-btn next">Back to Index →</a>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Python Learning Hub | Made with ❤️ for Python learners</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

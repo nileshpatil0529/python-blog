@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exception Handling - Python Learning Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button id="expandCollapseBtn" class="expand-collapse-btn" onclick="toggleAllSections()" title="Expand All">▼</button>
+    <a href="index.html" class="back-to-index-btn" title="Back to Index">🏠</a>
+    
+    <div class="container">
+        <header>
+            <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" title="Switch to Dark Mode">🌙</button>
+            <h1>🐍 Python Learning Hub</h1>
+        </header>
+
+        <main class="topic-content">
+            <h2>Exception Handling in Python</h2>
+            
+            <section id="what-are-exceptions">
+                <h3>What are Exceptions?</h3>
+                <p>An exception is an error that happens during program execution. When Python encounters an error, it stops the program and shows an error message. Exception handling lets us catch and handle these errors gracefully without stopping the program.</p>
+                
+                <p><strong>Why Exception Handling is Important:</strong></p>
+                <ul>
+                    <li><strong>Prevent Crashes:</strong> Program continues running even after errors</li>
+                    <li><strong>User-Friendly:</strong> Show helpful error messages instead of scary error codes</li>
+                    <li><strong>Debugging:</strong> Find and fix problems easily</li>
+                    <li><strong>Resource Cleanup:</strong> Properly close files, connections, etc.</li>
+                    <li><strong>Robust Applications:</strong> Handle unexpected situations gracefully</li>
+                </ul>
+
+                <h4>Example Without Exception Handling:</h4>
+                <code># This will crash the program
+num = int(input("Enter a number: "))  # User enters "abc"
+print(10 / num)
+# Program stops with error!</code>
+
+                <h4>Example With Exception Handling:</h4>
+                <code># This will handle the error gracefully
+try:
+    num = int(input("Enter a number: "))
+    result = 10 / num
+    print(f"Result: {result}")
+except:
+    print("Oops! Something went wrong. Please enter a valid number.")
+# Program continues running!</code>
+            </section>
+
+            <section id="try-except">
+                <h3>try-except Block</h3>
+                <p>The basic structure of exception handling in Python.</p>
+                
+                <h4>Syntax:</h4>
+                <code>try:
+    # Code that might cause an error
+    risky_code()
+except:
+    # Code to run if error occurs
+    handle_error()</code>
+
+                <h4>Example 1: Division by Zero</h4>
+                <code>try:
+    a = 10
+    b = 0
+    result = a / b  # This causes error
+    print(result)
+except:
+    print("Cannot divide by zero!")
+# Output: Cannot divide by zero!</code>
+
+                <h4>Example 2: Invalid Input</h4>
+                <code>try:
+    age = int(input("Enter your age: "))  # User enters "twenty"
+    print(f"You are {age} years old")
+except:
+    print("Please enter a valid number for age!")</code>
+
+                <h4>Example 3: File Not Found</h4>
+                <code>try:
+    file = open("nonexistent.txt", "r")
+    content = file.read()
+    print(content)
+except:
+    print("File not found!")</code>
+            </section>
+
+            <section id="specific-exceptions">
+                <h3>Catching Specific Exceptions</h3>
+                <p>Instead of catching all errors, we can catch specific types of errors and handle them differently.</p>
+                
+                <h4>Common Built-in Exceptions:</h4>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Exception</th>
+                                <th>When it Occurs</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>ZeroDivisionError</strong></td>
+                                <td>Dividing by zero</td>
+                                <td>10 / 0</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ValueError</strong></td>
+                                <td>Wrong value type</td>
+                                <td>int("abc")</td>
+                            </tr>
+                            <tr>
+                                <td><strong>TypeError</strong></td>
+                                <td>Wrong operation for type</td>
+                                <td>"hello" + 5</td>
+                            </tr>
+                            <tr>
+                                <td><strong>KeyError</strong></td>
+                                <td>Key not found in dictionary</td>
+                                <td>dict["missing_key"]</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IndexError</strong></td>
+                                <td>Index out of range</td>
+                                <td>list[100] when list has 10 items</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FileNotFoundError</strong></td>
+                                <td>File doesn't exist</td>
+                                <td>open("missing.txt")</td>
+                            </tr>
+                            <tr>
+                                <td><strong>AttributeError</strong></td>
+                                <td>Attribute doesn't exist</td>
+                                <td>object.invalid_method()</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ImportError</strong></td>
+                                <td>Cannot import module</td>
+                                <td>import nonexistent_module</td>
+                            </tr>
+                            <tr>
+                                <td><strong>NameError</strong></td>
+                                <td>Variable not defined</td>
+                                <td>print(undefined_variable)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IndentationError</strong></td>
+                                <td>Wrong indentation</td>
+                                <td>Incorrect spacing in code</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4>Example: Catching Specific Exception</h4>
+                <code>try:
+    number = int(input("Enter a number: "))
+    result = 10 / number
+    print(f"Result: {result}")
+except ValueError:
+    print("That's not a valid number!")
+except ZeroDivisionError:
+    print("You cannot divide by zero!")
+
+# Output depends on input:
+# If user enters "abc": That's not a valid number!
+# If user enters "0": You cannot divide by zero!
+# If user enters "5": Result: 2.0</code>
+
+                <h4>Example: Multiple Exceptions in One Block</h4>
+                <code>try:
+    my_list = [1, 2, 3]
+    index = int(input("Enter index: "))
+    value = my_list[index]
+    print(f"Value at index {index}: {value}")
+except (ValueError, IndexError):
+    print("Invalid index or value!")
+
+# Both ValueError and IndexError handled together</code>
+
+                <h4>Example: Dictionary KeyError</h4>
+                <code>student = {
+    "name": "Alice",
+    "age": 20,
+    "grade": "A"
+}
+
+try:
+    print(student["marks"])  # Key doesn't exist
+except KeyError:
+    print("This information is not available!")
+# Output: This information is not available!</code>
+            </section>
+
+            <section id="try-except-else">
+                <h3>try-except-else Block</h3>
+                <p>The <strong>else</strong> block runs only if no exception occurred in the try block.</p>
+                
+                <h4>Syntax:</h4>
+                <code>try:
+    # Code that might cause error
+except:
+    # Runs if error occurs
+else:
+    # Runs if NO error occurs</code>
+
+                <h4>Example: Safe Division</h4>
+                <code>try:
+    num1 = int(input("Enter first number: "))
+    num2 = int(input("Enter second number: "))
+    result = num1 / num2
+except ValueError:
+    print("Please enter valid numbers!")
+except ZeroDivisionError:
+    print("Cannot divide by zero!")
+else:
+    print(f"Division successful! Result: {result}")
+
+# If successful:
+# Enter first number: 10
+# Enter second number: 2
+# Division successful! Result: 5.0</code>
+
+                <h4>Example: File Processing</h4>
+                <code>try:
+    file = open("data.txt", "r")
+    data = file.read()
+except FileNotFoundError:
+    print("File not found!")
+else:
+    print("File read successfully!")
+    print(f"Content length: {len(data)} characters")
+    file.close()</code>
+            </section>
+
+            <section id="try-except-finally">
+                <h3>try-except-finally Block</h3>
+                <p>The <strong>finally</strong> block ALWAYS runs, whether an error occurred or not. Perfect for cleanup operations like closing files.</p>
+                
+                <h4>Syntax:</h4>
+                <code>try:
+    # Code that might cause error
+except:
+    # Runs if error occurs
+finally:
+    # ALWAYS runs (error or no error)</code>
+
+                <h4>Example: File Handling</h4>
+                <code>try:
+    file = open("data.txt", "r")
+    content = file.read()
+    print(content)
+except FileNotFoundError:
+    print("File not found!")
+finally:
+    print("Cleanup: Closing file operation")
+    # This runs whether file was found or not</code>
+
+                <h4>Example: Database Connection</h4>
+                <code>connection = None
+try:
+    connection = connect_to_database()  # Imagine this connects
+    data = connection.query("SELECT * FROM users")
+    print(data)
+except Exception as e:
+    print(f"Database error: {e}")
+finally:
+    if connection:
+        connection.close()
+        print("Database connection closed")
+    # This ensures connection is always closed</code>
+
+                <h4>Example: Complete Structure</h4>
+                <code>try:
+    num = int(input("Enter a number: "))
+    result = 100 / num
+except ValueError:
+    print("Invalid input!")
+except ZeroDivisionError:
+    print("Cannot divide by zero!")
+else:
+    print(f"Result is: {result}")
+finally:
+    print("Program execution completed!")
+
+# With input "5":
+# Enter a number: 5
+# Result is: 20.0
+# Program execution completed!
+
+# With input "0":
+# Enter a number: 0
+# Cannot divide by zero!
+# Program execution completed!</code>
+            </section>
+
+            <section id="raising-exceptions">
+                <h3>Raising Exceptions (raise keyword)</h3>
+                <p>We can manually create and throw exceptions using the <strong>raise</strong> keyword.</p>
+                
+                <h4>Basic Syntax:</h4>
+                <code>raise ExceptionType("Error message")</code>
+
+                <h4>Example 1: Age Validation</h4>
+                <code>def check_age(age):
+    if age < 0:
+        raise ValueError("Age cannot be negative!")
+    if age < 18:
+        raise ValueError("You must be 18 or older!")
+    print(f"Access granted. Age: {age}")
+
+try:
+    check_age(15)
+except ValueError as e:
+    print(f"Error: {e}")
+# Output: Error: You must be 18 or older!</code>
+
+                <h4>Example 2: Password Validation</h4>
+                <code>def validate_password(password):
+    if len(password) < 8:
+        raise ValueError("Password must be at least 8 characters!")
+    if not any(char.isdigit() for char in password):
+        raise ValueError("Password must contain at least one number!")
+    print("Password is valid!")
+
+try:
+    validate_password("hello")
+except ValueError as e:
+    print(f"Invalid password: {e}")
+# Output: Invalid password: Password must be at least 8 characters!</code>
+
+                <h4>Example 3: Division Function</h4>
+                <code>def safe_divide(a, b):
+    if b == 0:
+        raise ZeroDivisionError("Division by zero is not allowed!")
+    return a / b
+
+try:
+    result = safe_divide(10, 0)
+except ZeroDivisionError as e:
+    print(f"Error: {e}")
+# Output: Error: Division by zero is not allowed!</code>
+
+                <h4>Example 4: Re-raising Exception</h4>
+                <code>try:
+    number = int(input("Enter a number: "))
+    if number < 0:
+        raise ValueError("Negative numbers not allowed!")
+except ValueError:
+    print("Caught an error, re-raising it...")
+    raise  # Re-raises the same exception
+
+# This will show the error and stop program</code>
+            </section>
+
+            <section id="custom-exceptions">
+                <h3>Custom Exceptions</h3>
+                <p>We can create our own exception types by creating a class that inherits from Exception.</p>
+                
+                <h4>Creating Custom Exception:</h4>
+                <code>class CustomError(Exception):
+    """My custom exception"""
+    pass
+
+# Using it
+raise CustomError("Something went wrong!")</code>
+
+                <h4>Example 1: Age Exception</h4>
+                <code>class InvalidAgeError(Exception):
+    """Exception for invalid age"""
+    pass
+
+def set_age(age):
+    if age < 0 or age > 150:
+        raise InvalidAgeError(f"Invalid age: {age}")
+    print(f"Age set to: {age}")
+
+try:
+    set_age(200)
+except InvalidAgeError as e:
+    print(f"Error: {e}")
+# Output: Error: Invalid age: 200</code>
+
+                <h4>Example 2: Balance Exception</h4>
+                <code>class InsufficientBalanceError(Exception):
+    """Exception when balance is insufficient"""
+    def __init__(self, balance, amount):
+        self.balance = balance
+        self.amount = amount
+        message = f"Insufficient balance! Balance: ${balance}, Required: ${amount}"
+        super().__init__(message)
+
+def withdraw(balance, amount):
+    if amount > balance:
+        raise InsufficientBalanceError(balance, amount)
+    return balance - amount
+
+try:
+    new_balance = withdraw(100, 150)
+except InsufficientBalanceError as e:
+    print(f"Transaction failed: {e}")
+# Output: Transaction failed: Insufficient balance! Balance: $100, Required: $150</code>
+
+                <h4>Example 3: Grade Exception</h4>
+                <code>class InvalidGradeError(Exception):
+    """Exception for invalid grade"""
+    pass
+
+def assign_grade(marks):
+    if marks < 0 or marks > 100:
+        raise InvalidGradeError(f"Marks must be between 0 and 100, got {marks}")
+    
+    if marks >= 90:
+        return "A"
+    elif marks >= 80:
+        return "B"
+    elif marks >= 70:
+        return "C"
+    else:
+        return "D"
+
+try:
+    grade = assign_grade(110)
+    print(f"Grade: {grade}")
+except InvalidGradeError as e:
+    print(f"Error: {e}")
+# Output: Error: Marks must be between 0 and 100, got 110</code>
+
+                <h4>Example 4: Multiple Custom Exceptions</h4>
+                <code>class EmailError(Exception):
+    """Base exception for email errors"""
+    pass
+
+class InvalidEmailError(EmailError):
+    """Email format is invalid"""
+    pass
+
+class EmailAlreadyExistsError(EmailError):
+    """Email already registered"""
+    pass
+
+def register_email(email, existing_emails):
+    if "@" not in email:
+        raise InvalidEmailError("Email must contain @")
+    if email in existing_emails:
+        raise EmailAlreadyExistsError(f"{email} is already registered")
+    print(f"Email {email} registered successfully!")
+
+existing = ["john@example.com", "jane@example.com"]
+
+try:
+    register_email("invalidemail", existing)
+except InvalidEmailError as e:
+    print(f"Invalid format: {e}")
+except EmailAlreadyExistsError as e:
+    print(f"Duplicate: {e}")
+# Output: Invalid format: Email must contain @</code>
+            </section>
+
+            <section id="assert-statement">
+                <h3>Assert Statement</h3>
+                <p>The <strong>assert</strong> statement is used to check if a condition is True. If False, it raises AssertionError.</p>
+                
+                <h4>Syntax:</h4>
+                <code>assert condition, "Error message"</code>
+
+                <h4>Example 1: Basic Assert</h4>
+                <code>age = 15
+assert age >= 18, "You must be 18 or older!"
+# This will raise AssertionError: You must be 18 or older!</code>
+
+                <h4>Example 2: Testing Function</h4>
+                <code>def calculate_average(numbers):
+    assert len(numbers) > 0, "List cannot be empty!"
+    return sum(numbers) / len(numbers)
+
+# This works fine
+print(calculate_average([10, 20, 30]))  # Output: 20.0
+
+# This raises error
+try:
+    calculate_average([])
+except AssertionError as e:
+    print(f"Error: {e}")
+# Output: Error: List cannot be empty!</code>
+
+                <h4>Example 3: Type Checking</h4>
+                <code>def add_numbers(a, b):
+    assert isinstance(a, (int, float)), "First argument must be a number!"
+    assert isinstance(b, (int, float)), "Second argument must be a number!"
+    return a + b
+
+try:
+    result = add_numbers(10, "20")
+except AssertionError as e:
+    print(f"Error: {e}")
+# Output: Error: Second argument must be a number!</code>
+
+                <h4>Example 4: Range Validation</h4>
+                <code>def set_volume(level):
+    assert 0 <= level <= 100, "Volume must be between 0 and 100!"
+    print(f"Volume set to {level}")
+
+try:
+    set_volume(150)
+except AssertionError as e:
+    print(f"Error: {e}")
+# Output: Error: Volume must be between 0 and 100!</code>
+
+                <p class="info-box">
+                    <strong>💡 Note:</strong> Use <strong>assert</strong> for debugging and testing during development. Use <strong>if + raise</strong> for production error handling.
+                </p>
+            </section>
+
+            <section id="best-practices">
+                <h3>Exception Handling Best Practices</h3>
+                
+                <ul>
+                    <li>✅ <strong>Catch specific exceptions:</strong> Don't use bare <code>except:</code></li>
+                    <li>✅ <strong>Order matters:</strong> Catch specific exceptions before general ones</li>
+                    <li>✅ <strong>Use finally for cleanup:</strong> Close files, connections, etc.</li>
+                    <li>✅ <strong>Don't hide errors:</strong> Log or display meaningful error messages</li>
+                    <li>✅ <strong>Fail fast:</strong> Catch errors early where they occur</li>
+                    <li>✅ <strong>Use custom exceptions:</strong> For application-specific errors</li>
+                    <li>✅ <strong>Document exceptions:</strong> Tell users what exceptions functions can raise</li>
+                    <li>❌ <strong>Don't catch everything:</strong> Let some errors crash to find bugs</li>
+                    <li>❌ <strong>Don't use exceptions for flow control:</strong> Use if/else instead</li>
+                    <li>❌ <strong>Don't ignore exceptions:</strong> Always handle or log them</li>
+                </ul>
+
+                <h4>Good Exception Handling:</h4>
+                <code>def divide_numbers(a, b):
+    """
+    Divide two numbers.
+    
+    Raises:
+        TypeError: If arguments are not numbers
+        ZeroDivisionError: If b is zero
+    """
+    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+        raise TypeError("Both arguments must be numbers")
+    if b == 0:
+        raise ZeroDivisionError("Cannot divide by zero")
+    return a / b
+
+try:
+    result = divide_numbers(10, 2)
+    print(f"Result: {result}")
+except (TypeError, ZeroDivisionError) as e:
+    print(f"Error: {e}")</code>
+
+                <h4>Bad Exception Handling:</h4>
+                <code># DON'T DO THIS!
+try:
+    result = divide_numbers(10, 2)
+    print(result)
+except:  # Too broad! Catches EVERYTHING
+    pass  # Ignoring the error - very bad!</code>
+            </section>
+        </main>
+
+        <div class="navigation">
+            <a href="file-handling.html" class="nav-btn prev">← Previous: File Handling</a>
+            <a href="index.html" class="nav-btn next">Back to Index →</a>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Python Learning Hub | Made with ❤️ for Python learners</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
